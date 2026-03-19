@@ -1,11 +1,13 @@
 package com.capstone.be.global.api.response;
 
-import com.CS_Hub.global.api.error.ErrorDetail;
+
+import com.capstone.be.global.api.error.ErrorDetail;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 import java.time.LocalDateTime;
 import java.util.List;
+
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({"success", "code", "message", "data", "errors", "timestamp"})

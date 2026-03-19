@@ -1,8 +1,9 @@
 package com.capstone.be.global.api.exception;
 
-import com.CS_Hub.global.api.error.BaseErrorCode;
-import com.CS_Hub.global.api.error.GeneralErrorCode;
-import com.CS_Hub.global.api.response.CommonResponse;
+
+import com.capstone.be.global.api.error.BaseErrorCode;
+import com.capstone.be.global.api.error.GeneralErrorCode;
+import com.capstone.be.global.api.response.CommonResponse;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;

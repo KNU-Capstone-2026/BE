@@ -1,7 +1,7 @@
 package com.capstone.be.global.api.exception;
 
 
-import com.CS_Hub.global.api.error.BaseErrorCode;
+import com.capstone.be.global.api.error.BaseErrorCode;
 import lombok.Getter;
 
 @Getter
