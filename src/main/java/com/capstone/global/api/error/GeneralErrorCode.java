@@ -1,4 +1,4 @@
-package com.capstone.be.global.api.error;
+package com.capstone.global.api.error;
 
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;

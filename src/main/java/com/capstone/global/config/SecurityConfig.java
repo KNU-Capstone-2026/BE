@@ -1,4 +1,4 @@
-package com.capstone.be.global.config;
+package com.capstone.global.config;
 
 import lombok.RequiredArgsConstructor;
 
@@ -23,9 +23,9 @@ public class SecurityConfig {
 //    private final JwtSecurityConfig jwtSecurityConfig;
 //    private final OAuth2SecurityConfig oAuth2SecurityConfig;
 //    private final SecurityExceptionConfig securityExceptionConfig;
-    private final CorsConfigurationSource corsConfigurationSource;
-
 //    private final SecurityAuditLogger securityAuditLogger;
+
+    private final CorsConfigurationSource corsConfigurationSource;
 
     private static final String[] PUBLIC_URLS = {
             "/", "/v3/api-docs/**", "/swagger-ui.html",
