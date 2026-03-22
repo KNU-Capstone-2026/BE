@@ -4,9 +4,9 @@ import com.capstone.be.user.enums.Part;
 
 import java.time.LocalDate;
 
-public record MyProfileResponse(
+public record UserProfileResponse(
 
-        int userId,
+        Long userId,
         String nickName,
         String description,
         String email,
