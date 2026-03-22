@@ -20,6 +20,9 @@ public class User extends BaseEntity {
     private String nickName;
 
     @Column(nullable = false)
+    private String description;
+
+    @Column(nullable = false)
     private String email;
 
     @Enumerated(EnumType.STRING)
@@ -28,5 +31,13 @@ public class User extends BaseEntity {
 
     @Column(nullable = false)
     private String providerId;
+
+    @Builder.Default
+    @Column(nullable = false)
+    private int followers = 0;
+
+    @Builder.Default
+    @Column(nullable = false)
+    private int following = 0;
 
 }
