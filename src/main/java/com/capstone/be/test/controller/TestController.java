@@ -1,7 +1,7 @@
 package com.capstone.be.test.controller;
 
-import com.capstone.be.global.api.error.GeneralErrorCode;
-import com.capstone.be.global.api.response.CommonResponse;
+import com.capstone.global.api.error.GeneralErrorCode;
+import com.capstone.global.api.response.CommonResponse;
 import com.capstone.be.test.converter.TestConverter;
 import com.capstone.be.test.dto.res.TestResDTO;
 import com.capstone.be.test.service.TestQueryService;
