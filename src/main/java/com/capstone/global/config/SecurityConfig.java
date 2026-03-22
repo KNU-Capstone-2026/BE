@@ -1,4 +1,4 @@
-package com.capstone.be.global.config;
+package com.capstone.global.config;
 
 import lombok.RequiredArgsConstructor;
 
