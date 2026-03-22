@@ -1,7 +1,7 @@
-package com.capstone.be.global.api.response;
+package com.capstone.global.api.response;
 
 
-import com.capstone.be.global.api.error.ErrorDetail;
+import com.capstone.global.api.error.ErrorDetail;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
