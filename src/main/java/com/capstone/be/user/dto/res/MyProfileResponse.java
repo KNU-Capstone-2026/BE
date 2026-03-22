@@ -1,2 +1,6 @@
-package com.capstone.be.user.dto.res;public class MyProfileResponse {
+package com.capstone.be.user.dto.res;
+
+public record MyProfileResponse(
+
+){
 }
