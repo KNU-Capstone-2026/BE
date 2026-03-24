@@ -1,5 +1,6 @@
 package com.capstone.be.post.entity;
 
+import com.capstone.global.entity.BaseEntity;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -16,7 +17,7 @@ import lombok.NoArgsConstructor;
     }
 )
 @Builder
-public class PostTag {
+public class PostTag extends BaseEntity {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "post_id", nullable = false)

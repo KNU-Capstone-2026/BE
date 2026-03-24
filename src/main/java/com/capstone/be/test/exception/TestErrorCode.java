@@ -10,10 +10,13 @@ import org.springframework.http.HttpStatus;
 @AllArgsConstructor
 public enum TestErrorCode implements BaseErrorCode {
 
-    GENERAL_EXCEPTION(HttpStatus.BAD_REQUEST, "TEST400_1", "이거는 테스트");
+    GENERAL_EXCEPTION(
+            HttpStatus.BAD_REQUEST,
+            400,
+            "이거는 테스트");
 
     private final HttpStatus status;
-    private final String code;
+    private final int code;
     private final String message;
 
 }
