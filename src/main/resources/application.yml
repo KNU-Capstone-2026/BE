@@ -3,9 +3,9 @@ spring:
   # MySQL
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://localhost:3306/{DB name}
-    username: root
-    password:
+    url: jdbc:mysql://localhost:3306/{$DB_NAME}
+    username: {$DB_USER}
+    password: {$DB_PASSWORD}
 
   # --- JPA & Hibernate Configuration ---
   jpa:
