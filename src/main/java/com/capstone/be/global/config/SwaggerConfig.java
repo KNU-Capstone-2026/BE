@@ -15,7 +15,7 @@ public class SwaggerConfig {
     public OpenAPI swagger() {
         Info info = new Info()
                 .title("CS-Hub API")
-                .description("Cs 프로젝트 백엔드 API 명세서입니다.")
+                .description("HELLO WORLD 프로젝트 백엔드 API 명세서입니다.")
                 .version("0.0.1");
 
         String securityScheme = "bearerAuth";
