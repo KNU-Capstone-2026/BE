@@ -14,7 +14,7 @@ public class SwaggerConfig {
     @Bean
     public OpenAPI swagger() {
         Info info = new Info()
-                .title("CS-Hub API")
+                .title("HELLO WORLD API")
                 .description("HELLO WORLD 프로젝트 백엔드 API 명세서입니다.")
                 .version("0.0.1");
 
