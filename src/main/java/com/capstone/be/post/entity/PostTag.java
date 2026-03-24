@@ -1,6 +1,6 @@
 package com.capstone.be.post.entity;
 
-import com.capstone.global.entity.BaseEntity;
+import com.capstone.be.global.entity.BaseEntity;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;

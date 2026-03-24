@@ -1,7 +1,7 @@
 package com.capstone.be.test.exception;
 
 
-import com.capstone.global.api.error.BaseErrorCode;
+import com.capstone.be.global.api.error.BaseErrorCode;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import org.springframework.http.HttpStatus;

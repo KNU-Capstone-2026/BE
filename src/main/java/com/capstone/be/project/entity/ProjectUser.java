@@ -5,7 +5,7 @@ import com.capstone.be.project.enums.ProjectRole;
 import com.capstone.be.project.enums.ProjectUserStatus;
 import com.capstone.be.user.entity.User;
 import com.capstone.be.user.enums.Part;
-import com.capstone.global.entity.BaseEntity;
+import com.capstone.be.global.entity.BaseEntity;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;

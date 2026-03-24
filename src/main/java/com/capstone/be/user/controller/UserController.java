@@ -1,7 +1,7 @@
 package com.capstone.be.user.controller;
 
 import com.capstone.be.user.enums.Part;
-import com.capstone.global.api.response.CommonResponse;
+import com.capstone.be.global.api.response.CommonResponse;
 import com.capstone.be.user.dto.res.UserProfileResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;

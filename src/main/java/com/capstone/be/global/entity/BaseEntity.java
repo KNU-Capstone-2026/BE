@@ -1,4 +1,4 @@
-package com.capstone.global.entity;
+package com.capstone.be.global.entity;
 
 import jakarta.persistence.*;
 import lombok.Getter;

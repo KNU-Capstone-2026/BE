@@ -1,6 +1,6 @@
 package com.capstone.be.test.service;
 
-import com.capstone.global.api.exception.BusinessException;
+import com.capstone.be.global.api.exception.BusinessException;
 import com.capstone.be.test.exception.TestErrorCode;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
