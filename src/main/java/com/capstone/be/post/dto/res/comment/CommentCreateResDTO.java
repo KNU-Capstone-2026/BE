@@ -1,0 +1,12 @@
+package com.capstone.be.post.dto.res.comment;
+
+import java.time.LocalDateTime;
+
+public record CommentCreateResDTO(
+        Long commentId,
+        Long postId,
+        String content,
+        String type,
+        String writer,
+        LocalDateTime createdAt
+) {}
