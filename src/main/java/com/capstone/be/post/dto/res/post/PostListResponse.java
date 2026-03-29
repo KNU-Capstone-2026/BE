@@ -2,7 +2,7 @@ package com.capstone.be.post.dto.res.post;
 
 import java.time.LocalDateTime;
 
-public record PostListResDTO(
+public record PostListResponse(
         Long postId,
         String title,
         String contentPreview,

@@ -2,14 +2,14 @@ package com.capstone.be.post.controller;
 
 import com.capstone.be.global.api.response.CommonResponse;
 import com.capstone.be.global.api.response.PageResponse;
-import com.capstone.be.post.dto.req.comment.CommentCreateReqDTO;
-import com.capstone.be.post.dto.req.comment.CommentUpdateReqDTO;
-import com.capstone.be.post.dto.req.post.PostCreateReqDTO;
-import com.capstone.be.post.dto.req.post.PostShareReqDTO;
-import com.capstone.be.post.dto.req.post.PostUpdateReqDTO;
-import com.capstone.be.post.dto.res.comment.CommentCreateResDTO;
-import com.capstone.be.post.dto.res.comment.CommentDeleteResDTO;
-import com.capstone.be.post.dto.res.comment.CommentUpdateResDTO;
+import com.capstone.be.post.dto.req.comment.CommentCreateRequest;
+import com.capstone.be.post.dto.req.comment.CommentUpdateRequest;
+import com.capstone.be.post.dto.req.post.PostCreateRequest;
+import com.capstone.be.post.dto.req.post.PostShareRequest;
+import com.capstone.be.post.dto.req.post.PostUpdateRequest;
+import com.capstone.be.post.dto.res.comment.CommentCreateResponse;
+import com.capstone.be.post.dto.res.comment.CommentDeleteResponse;
+import com.capstone.be.post.dto.res.comment.CommentUpdateResponse;
 import com.capstone.be.post.dto.res.post.*;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -30,23 +30,23 @@ public class PostController {
 
     @Operation(summary = "게시물 작성",description = "게시물 작성 api")
     @PostMapping
-    public ResponseEntity<CommonResponse<PostCreateResDTO>> createPost(
-            @RequestBody PostCreateReqDTO postCreateReqDTO
+    public ResponseEntity<CommonResponse<PostCreateResponse>> createPost(
+            @RequestBody PostCreateRequest postCreateReqDTO
     ) {
-        PostCreateResDTO result = new PostCreateResDTO(1L);
+        PostCreateResponse result = new PostCreateResponse(1L);
         return ResponseEntity.ok(CommonResponse.onSuccess(result));
     }
 
     @Operation(summary = "게시물 조회", description = "userId, category 조건으로 게시글을 조회합니다.")
     @GetMapping
-    public ResponseEntity<CommonResponse<PageResponse<PostListResDTO>>> getPosts(
+    public ResponseEntity<CommonResponse<PageResponse<PostListResponse>>> getPosts(
             @RequestParam(required = false) Long userId,
             @RequestParam(required = false) String category,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size
     ) {
-        List<PostListResDTO> posts = List.of(
-                new PostListResDTO(
+        List<PostListResponse> posts = List.of(
+                new PostListResponse(
                         1L,
                         "게시글 제목1",
                         "게시글 내용 미리보기1",
@@ -56,7 +56,7 @@ public class PostController {
                         3,
                         LocalDateTime.now()
                 ),
-                new PostListResDTO(
+                new PostListResponse(
                         2L,
                         "게시글 제목2",
                         "게시글 내용 미리보기2",
@@ -68,14 +68,14 @@ public class PostController {
                 )
         );
 
-        Page<PostListResDTO> postPage = new PageImpl<>(
+        Page<PostListResponse> postPage = new PageImpl<>(
                 posts,
                 PageRequest.of(page, size),
                 posts.size()
         );
 
         // post -> postdetailDTO 변환
-        PageResponse<PostListResDTO> result = PageResponse.of(postPage, post -> post);
+        PageResponse<PostListResponse> result = PageResponse.of(postPage, post -> post);
 
         return ResponseEntity.ok(CommonResponse.onSuccess(result));
     }
@@ -83,11 +83,11 @@ public class PostController {
 
     @Operation(summary = "게시물 상세 조회", description = "게시물 ID로 상세 정보를 조회합니다.")
     @GetMapping("/{postId}")
-    public ResponseEntity<CommonResponse<PostDetailResDTO>> getPostDetail(
+    public ResponseEntity<CommonResponse<PostDetailResponse>> getPostDetail(
             @Parameter(description = "게시물 ID", example = "1")
             @PathVariable Long postId
     ) {
-        PostDetailResDTO result = new PostDetailResDTO(
+        PostDetailResponse result = new PostDetailResponse(
                 postId,
                 "게시글 제목",
                 "게시글 상세 내용입니다.",
@@ -107,48 +107,48 @@ public class PostController {
 
     @Operation(summary = "게시물 수정",description = "게시물 수정 api")
     @PatchMapping("/{postId}")
-    public ResponseEntity<CommonResponse<PostUpdateResDTO>> updatePost(
+    public ResponseEntity<CommonResponse<PostUpdateResponse>> updatePost(
             @PathVariable Long postId,
-            @RequestBody PostUpdateReqDTO postUpdateReqDTO
+            @RequestBody PostUpdateRequest postUpdateReqDTO
     ) {
-        PostUpdateResDTO result = new PostUpdateResDTO(postId);
+        PostUpdateResponse result = new PostUpdateResponse(postId);
         return ResponseEntity.ok(CommonResponse.onSuccess(result));
     }
 
     @Operation(summary = "게시물 삭제", description = "게시물 삭제 api")
     @DeleteMapping("/{postId}")
-    public ResponseEntity<CommonResponse<PostDeleteResDTO>> deletePost(
+    public ResponseEntity<CommonResponse<PostDeleteResponse>> deletePost(
             @PathVariable Long postId
     ) {
-        PostDeleteResDTO result = new PostDeleteResDTO(postId);
+        PostDeleteResponse result = new PostDeleteResponse(postId);
         return ResponseEntity.ok(CommonResponse.onSuccess(result));
     }
 
     @Operation(summary = "게시물 좋아요", description = "게시물 좋아요 api")
     @PostMapping("/{postId}/likes")
-    public ResponseEntity<CommonResponse<PostLikeResDTO>> likePost(
+    public ResponseEntity<CommonResponse<PostLikeResponse>> likePost(
             @PathVariable Long postId
     ) {
-        PostLikeResDTO result = new PostLikeResDTO(postId, true, 6);
+        PostLikeResponse result = new PostLikeResponse(postId, true, 6);
         return ResponseEntity.ok(CommonResponse.onSuccess(result));
     }
 
     @Operation(summary = "게시물 좋아요 취소", description = "게시물 좋아요 취소 api")
     @DeleteMapping("/{postId}/likes")
-    public ResponseEntity<CommonResponse<PostLikeResDTO>> unlikePost(
+    public ResponseEntity<CommonResponse<PostLikeResponse>> unlikePost(
             @PathVariable Long postId
     ) {
-        PostLikeResDTO result = new PostLikeResDTO(postId, false, 5);
+        PostLikeResponse result = new PostLikeResponse(postId, false, 5);
         return ResponseEntity.ok(CommonResponse.onSuccess(result));
     }
 
     @Operation(summary = "게시물 공유", description = "게시물을 채팅방으로 공유합니다.")
     @PostMapping("/{postId}/shares")
-    public ResponseEntity<CommonResponse<PostShareResDTO>> sharePost(
+    public ResponseEntity<CommonResponse<PostShareResponse>> sharePost(
             @PathVariable Long postId,
-            @RequestBody PostShareReqDTO postShareReqDTO
+            @RequestBody PostShareRequest postShareReqDTO
     ) {
-        PostShareResDTO result = new PostShareResDTO(
+        PostShareResponse result = new PostShareResponse(
                 postId,
                 postShareReqDTO.chatRoomId(),
                 true
@@ -158,11 +158,11 @@ public class PostController {
 
     @Operation(summary = "댓글 작성", description = "댓글 작성 api")
     @PostMapping("/{postId}/comments")
-    public ResponseEntity<CommonResponse<CommentCreateResDTO>> createComment(
+    public ResponseEntity<CommonResponse<CommentCreateResponse>> createComment(
             @PathVariable Long postId,
-            @RequestBody CommentCreateReqDTO commentCreateReqDTO
+            @RequestBody CommentCreateRequest commentCreateReqDTO
     ) {
-        CommentCreateResDTO result = new CommentCreateResDTO(
+        CommentCreateResponse result = new CommentCreateResponse(
                 1L,
                 postId,
                 commentCreateReqDTO.content(),
@@ -175,12 +175,12 @@ public class PostController {
 
     @Operation(summary = "댓글 수정", description = "댓글 수정 api")
     @PatchMapping("/{postId}/comments/{commentId}")
-    public ResponseEntity<CommonResponse<CommentUpdateResDTO>> updateComment(
+    public ResponseEntity<CommonResponse<CommentUpdateResponse>> updateComment(
             @PathVariable Long postId,
             @PathVariable Long commentId,
-            @RequestBody CommentUpdateReqDTO commentUpdateReqDTO
+            @RequestBody CommentUpdateRequest commentUpdateReqDTO
     ) {
-        CommentUpdateResDTO result = new CommentUpdateResDTO(
+        CommentUpdateResponse result = new CommentUpdateResponse(
                 commentId,
                 postId,
                 commentUpdateReqDTO.content(),
@@ -192,11 +192,11 @@ public class PostController {
 
     @Operation(summary = "댓글 삭제", description = "댓글 삭제 api")
     @DeleteMapping("/{postId}/comments/{commentId}")
-    public ResponseEntity<CommonResponse<CommentDeleteResDTO>> deleteComment(
+    public ResponseEntity<CommonResponse<CommentDeleteResponse>> deleteComment(
             @PathVariable Long postId,
             @PathVariable Long commentId
     ) {
-        CommentDeleteResDTO result = new CommentDeleteResDTO(commentId, postId);
+        CommentDeleteResponse result = new CommentDeleteResponse(commentId, postId);
         return ResponseEntity.ok(CommonResponse.onSuccess(result));
     }
 }

@@ -1,6 +1,6 @@
 package com.capstone.be.post.dto.req.comment;
 
-public record CommentCreateReqDTO(
+public record CommentUpdateRequest(
         String content,
         String type
 ) {}

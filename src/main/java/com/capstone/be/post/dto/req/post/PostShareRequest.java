@@ -1,5 +1,5 @@
 package com.capstone.be.post.dto.req.post;
 
-public record PostShareReqDTO(
+public record PostShareRequest(
         Long chatRoomId
 ) {}

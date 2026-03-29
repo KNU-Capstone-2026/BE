@@ -1,6 +1,6 @@
 package com.capstone.be.post.dto.req.post;
 
-public record PostCreateReqDTO(
+public record PostCreateRequest(
         Long writerId,
         String title,
         String content,

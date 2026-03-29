@@ -1,6 +1,6 @@
 package com.capstone.be.post.dto.res.post;
 
-public record PostLikeResDTO(
+public record PostLikeResponse(
         Long postId,
         Boolean liked,
         Integer likeCount

@@ -1,6 +1,6 @@
 package com.capstone.be.post.dto.res.post;
 
-public record PostShareResDTO(
+public record PostShareResponse(
         Long postId,
         Long chatRoomId,
         Boolean shared

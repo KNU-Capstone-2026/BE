@@ -2,11 +2,10 @@ package com.capstone.be.post.dto.res.comment;
 
 import java.time.LocalDateTime;
 
-public record CommentCreateResDTO(
+public record CommentUpdateResponse(
         Long commentId,
         Long postId,
         String content,
         String type,
-        String writer,
-        LocalDateTime createdAt
+        LocalDateTime updatedAt
 ) {}

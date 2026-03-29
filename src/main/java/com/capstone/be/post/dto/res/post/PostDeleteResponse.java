@@ -1,5 +1,5 @@
 package com.capstone.be.post.dto.res.post;
 
-public record PostCreateResDTO(
+public record PostDeleteResponse(
         Long postId
 ) {}
