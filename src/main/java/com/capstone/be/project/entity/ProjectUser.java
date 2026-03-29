@@ -2,7 +2,7 @@ package com.capstone.be.project.entity;
 
 
 import com.capstone.be.project.enums.ProjectRole;
-import com.capstone.be.project.enums.ProjectUserStatus;
+import com.capstone.be.project.enums.ProjectApplicationStatus;
 import com.capstone.be.user.entity.User;
 import com.capstone.be.user.enums.Part;
 import com.capstone.be.global.entity.BaseEntity;
@@ -25,12 +25,15 @@ import lombok.NoArgsConstructor;
 public class ProjectUser extends BaseEntity {
 
     @Column(nullable = false)
+    private String motivation;
+
+    @Column(nullable = false)
     private Part part;
 
     @Builder.Default
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private ProjectUserStatus status = ProjectUserStatus.PENDING;
+    private ProjectApplicationStatus status = ProjectApplicationStatus.PENDING;
 
     @Builder.Default
     @Column(nullable = false)
