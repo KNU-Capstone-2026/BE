@@ -11,8 +11,8 @@ public record ApplicationStatusResponse (
 
         Part part,
 
-        LocalDateTime localDateTime,
+        ProjectApplicationStatus status,
 
-        ProjectApplicationStatus status
+        LocalDateTime updateAt
 
 ){ }
