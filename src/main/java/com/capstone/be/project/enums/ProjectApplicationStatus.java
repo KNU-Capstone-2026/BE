@@ -1,6 +1,6 @@
 package com.capstone.be.project.enums;
 
-public enum ProjectUserStatus {
+public enum ProjectApplicationStatus {
     APPROVED,
     REJECTED,
     PENDING

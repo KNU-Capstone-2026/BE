@@ -23,16 +23,16 @@ public class Project extends BaseEntity {
     private String description;
 
     @Column(nullable = false)
-    private int beMembers;
+    private int maxBeMembers;
 
     @Column(nullable = false)
-    private int feMembers;
+    private int maxFeMembers;
 
     @Column(nullable = false)
-    private int deMembers;
+    private int maxDeMembers;
 
     @Column(nullable = false)
-    private int pmMembers;
+    private int maxPmMembers;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
