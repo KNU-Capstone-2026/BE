@@ -89,7 +89,7 @@ public class ApplicationController {
     }
 
 
-    @PatchMapping("/{projectId}/applications/{applicationId/status}")
+    @PatchMapping("/{projectId}/applications/{applicationId}/status")
     public ResponseEntity<CommonResponse<ApplicationStatusResponse>> updateProjectApplication(
             @PathVariable Long projectId,
             @PathVariable Long applicationId,
