@@ -2,6 +2,7 @@ package com.capstone.be.user.entity;
 
 import com.capstone.be.user.enums.Part;
 import com.capstone.be.global.entity.BaseEntity;
+import com.capstone.be.user.enums.UserRole;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -16,18 +17,18 @@ import lombok.NoArgsConstructor;
 @Builder
 public class User extends BaseEntity {
 
-    @Column(nullable = false)
     private String nickName;
 
-    @Column(nullable = false)
     private String description;
 
     @Column(nullable = false)
     private String email;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
     private Part part;
+
+    @Column(nullable = false)
+    private String provider;
 
     @Column(nullable = false)
     private String providerId;
@@ -40,4 +41,8 @@ public class User extends BaseEntity {
     @Column(nullable = false)
     private int following = 0;
 
+    @Builder.Default
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private UserRole role = UserRole.ROLE_USER;
 }
