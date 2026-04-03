@@ -1,4 +1,4 @@
-package com.capstone.be.global.oauth.domain.info;
+package com.capstone.be.global.security.oauth.domain.info;
 
 
 import lombok.Builder;
