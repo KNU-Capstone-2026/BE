@@ -1,5 +1,7 @@
 package com.capstone.be.global.config;
 
+import com.capstone.be.global.security.oauth.application.CustomOAuth2UserService;
+import com.capstone.be.global.security.oauth.handler.OAuth2AuthenticationSuccessHandler;
 import lombok.RequiredArgsConstructor;
 
 import org.springframework.boot.security.autoconfigure.web.servlet.PathRequest;
@@ -12,6 +14,7 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.annotation.web.configurers.HeadersConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.web.cors.CorsConfigurationSource;
 
@@ -21,15 +24,19 @@ import org.springframework.web.cors.CorsConfigurationSource;
 @RequiredArgsConstructor
 public class SecurityConfig {
 //    private final JwtSecurityConfig jwtSecurityConfig;
-//    private final OAuth2SecurityConfig oAuth2SecurityConfig;
 //    private final SecurityExceptionConfig securityExceptionConfig;
 //    private final SecurityAuditLogger securityAuditLogger;
+
+//    private final OAuth2SecurityConfig oAuth2SecurityConfig;
+
+    private final CustomOAuth2UserService customOAuth2UserService;
+    private final OAuth2AuthenticationSuccessHandler oAuth2AuthenticationSuccessHandler;
 
     private final CorsConfigurationSource corsConfigurationSource;
 
     private static final String[] PUBLIC_URLS = {
             "/", "/v3/api-docs/**", "/swagger-ui.html",
-            "/swagger-ui/**", "/api/auth/**", "/oauth2/**", "/favicon.ico"
+            "/swagger-ui/**", "/api/auth/**", "/oauth2/**","/favicon.ico"
     };
 
     @Bean
@@ -56,14 +63,18 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(PUBLIC_URLS).permitAll()
                         .requestMatchers(PathRequest.toStaticResources().atCommonLocations()).permitAll()
-                        .requestMatchers("/actuator/**").hasRole("ADMIN")
                         .anyRequest().authenticated()
                 )
+                .oauth2Login(oauth -> oauth
+                        .userInfoEndpoint(user -> user
+                                .userService(customOAuth2UserService)
+                        )
+                        .successHandler(oAuth2AuthenticationSuccessHandler)
+                );
+//                )
 //                .exceptionHandling(securityExceptionConfig::configure)
-//                .oauth2Login(oAuth2SecurityConfig::configure)
 //                .apply(jwtSecurityConfig)
 //                .addFilterBefore(securityAuditLogger, AuthorizationFilter.class)
-        ;
 
         return http.build();
     }
