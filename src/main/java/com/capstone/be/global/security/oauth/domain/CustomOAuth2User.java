@@ -4,7 +4,6 @@ import com.capstone.be.user.entity.User;
 import lombok.Getter;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.oauth2.core.user.OAuth2User;
 
 import java.util.Collection;
@@ -12,7 +11,7 @@ import java.util.List;
 import java.util.Map;
 
 @Getter
-public class CustomOAuth2User implements OAuth2User, UserDetails {
+public class CustomOAuth2User implements OAuth2User{
 
     private final User user;
 
@@ -20,8 +19,14 @@ public class CustomOAuth2User implements OAuth2User, UserDetails {
         this.user = user;
     }
 
+
     @Override
-    public Map<String, Object> getAttributes() { return null; }
+    public Map<String, Object> getAttributes() {
+        return Map.of(
+                "email", user.getEmail(),
+                "id", user.getId()
+        );
+    }
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
@@ -35,16 +40,6 @@ public class CustomOAuth2User implements OAuth2User, UserDetails {
         return user.getEmail();
     }
 
-
-    @Override
-    public String getUsername() {
-        return user.getEmail();
-    }
-
-    @Override
-    public String getPassword() {
-        return "";
-    }
 
     public Long getUserId() {
         return user.getId();

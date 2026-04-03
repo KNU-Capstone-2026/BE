@@ -35,7 +35,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         String token = resolveToken(request);
         String requestURI = request.getRequestURI();
 
-        if (StringUtils.hasText(token) && jwtUtil.isTokenExpired(token)) {
+        if (StringUtils.hasText(token) && !jwtUtil.isTokenExpired(token)) {
 
             UsernamePasswordAuthenticationToken authentication =
                     new UsernamePasswordAuthenticationToken(
