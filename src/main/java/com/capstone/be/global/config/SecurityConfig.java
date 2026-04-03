@@ -36,7 +36,8 @@ public class SecurityConfig {
 
     private static final String[] PUBLIC_URLS = {
             "/", "/v3/api-docs/**", "/swagger-ui.html",
-            "/swagger-ui/**", "/api/auth/**", "/oauth2/**","/favicon.ico"
+            "/swagger-ui/**", "/api/auth/**",
+            "/login/oauth2/**", "/oauth2/**","/favicon.ico"
     };
 
     @Bean
