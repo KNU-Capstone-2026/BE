@@ -1,4 +1,4 @@
-package com.capstone.be.user.controller;
+package com.capstone.be.user.api;
 
 import com.capstone.be.global.api.response.CommonResponse;
 import com.capstone.be.user.dto.res.FollowListResponse;

@@ -10,8 +10,8 @@ public record UserProfileResponse(
         String nickName,
         String description,
         String email,
-        Part part,
-        LocalDate createAt
+        Part part
+//        LocalDate createAt
 
 ){
 }
