@@ -1,6 +1,7 @@
 package com.capstone.be.global.security.redis;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 
@@ -12,12 +13,18 @@ public class RedisService {
 
     private final RedisTemplate<String, String> redisTemplate;
 
-    private static final String PREFIX = "refresh:";
+    @Value("${spring.jwt.refresh-token.expire-time}") // 1000 * 60 * 60 * 24 * 7 = 7일
+    private Long REFRESH_TOKEN_EXPIRE_TIME;
+
+    private final String PREFIX = "refresh:";
 
 
-    public void set(String userId, String refreshToken) {
+    public void set(Long userId, String refreshToken) {
+
+        String key = PREFIX + userId;
+
         redisTemplate.opsForValue()
-                .set(PREFIX + userId, refreshToken, Duration.ofDays(7));
+                .set(key, refreshToken, REFRESH_TOKEN_EXPIRE_TIME);
     }
 
 
