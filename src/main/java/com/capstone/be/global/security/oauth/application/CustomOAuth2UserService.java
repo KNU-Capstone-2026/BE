@@ -23,11 +23,7 @@ public class CustomOAuth2UserService extends DefaultOAuth2UserService {
     @Override
     public OAuth2User loadUser(OAuth2UserRequest request){
 
-        log.info("OAuth2 LoadUser 진입");
-
         OAuth2User oAuth2User = super.loadUser(request);
-
-        log.info("OAuth2 LoadUser 통과");
 
         String registrationId = request.getClientRegistration().getRegistrationId();
 
