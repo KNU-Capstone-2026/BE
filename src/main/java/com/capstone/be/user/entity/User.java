@@ -1,5 +1,6 @@
 package com.capstone.be.user.entity;
 
+import com.capstone.be.user.dto.res.UserProfileResponse;
 import com.capstone.be.user.enums.Part;
 import com.capstone.be.global.entity.BaseEntity;
 import com.capstone.be.user.enums.UserRole;
@@ -45,4 +46,14 @@ public class User extends BaseEntity {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private UserRole role = UserRole.ROLE_USER;
+
+    public static UserProfileResponse of(User user) {
+        return new UserProfileResponse(
+                user.getId(),
+                user.getNickName(),
+                user.getDescription(),
+                user.email,
+                user.getPart()
+        );
+    }
 }
