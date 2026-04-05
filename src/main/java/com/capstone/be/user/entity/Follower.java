@@ -14,7 +14,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @Table(name = "user_follow",
     uniqueConstraints = {
-        @UniqueConstraint(columnNames = {"follwer_id", "following_id"})
+        @UniqueConstraint(columnNames = {"follower_id", "following_id"})
     })
 @Builder
 public class Follower extends BaseEntity {
