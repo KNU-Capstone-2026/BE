@@ -2,12 +2,9 @@ package com.capstone.be.project.api;
 
 
 import com.capstone.be.global.api.response.CommonResponse;
-import com.capstone.be.project.api.dto.req.ApplicationRequest;
-import com.capstone.be.project.api.dto.req.ApplicationStatusRequest;
 import com.capstone.be.project.api.dto.req.ProjectRequest;
 import com.capstone.be.project.api.dto.res.*;
 import com.capstone.be.project.enums.MemberCount;
-import com.capstone.be.project.enums.ProjectApplicationStatus;
 import com.capstone.be.project.enums.ProjectStatus;
 import com.capstone.be.user.enums.Part;
 import lombok.RequiredArgsConstructor;
