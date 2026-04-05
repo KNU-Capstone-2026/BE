@@ -2,6 +2,7 @@ package com.capstone.be.global.security.oauth.handler;
 
 import com.capstone.be.global.security.jwt.JwtUtil;
 import com.capstone.be.global.security.oauth.domain.CustomOAuth2User;
+import com.capstone.be.global.security.redis.RedisService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
@@ -19,6 +20,7 @@ import java.io.IOException;
 public class OAuth2AuthenticationSuccessHandler implements AuthenticationSuccessHandler {
 
     private final JwtUtil jwtUtil;
+    private final RedisService redisService;
 
     @Override
     public void onAuthenticationSuccess(
@@ -27,20 +29,16 @@ public class OAuth2AuthenticationSuccessHandler implements AuthenticationSuccess
             Authentication authentication) throws IOException {
 
 
-        log.info("OAuth2 성공 핸들러 실행");
-
-        CustomOAuth2User userDetails = (CustomOAuth2User) authentication.getPrincipal();
-
-        log.info("OAuth2 성공 핸들러 실행 2");
+        CustomOAuth2User user = (CustomOAuth2User) authentication.getPrincipal();
 
         String accessToken = jwtUtil.createAccessToken(
-                userDetails.getUserId(),
-                userDetails.getAuthorities().toString()
+                user.getUserId(),
+                user.getAuthorities().toString()
         );
 
         String refreshToken = jwtUtil.createRefreshToken(
-                userDetails.getUserId(),
-                userDetails.getAuthorities().toString()
+                user.getUserId(),
+                user.getAuthorities().toString()
         );
 
         // JSON 응답 설정
@@ -49,10 +47,14 @@ public class OAuth2AuthenticationSuccessHandler implements AuthenticationSuccess
         // Swagger 테스트용 헤더
         response.addHeader("Authorization", "Bearer " + accessToken);
 
+
+
         String json = String.format(
                 "{\"accessToken\":\"%s\",\"refreshToken\":\"%s\"}",
                 accessToken, refreshToken
         );
+
+        redisService.set(user.getUserId(), refreshToken);
 
         response.getWriter().write(json);
     }
