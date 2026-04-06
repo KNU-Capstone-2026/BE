@@ -1,5 +1,6 @@
 package com.capstone.be.user.entity;
 
+import com.capstone.be.user.dto.req.UserProfileRequest;
 import com.capstone.be.user.dto.res.UserProfileResponse;
 import com.capstone.be.user.enums.Part;
 import com.capstone.be.global.entity.BaseEntity;
@@ -55,5 +56,12 @@ public class User extends BaseEntity {
                 user.email,
                 user.getPart()
         );
+    }
+
+    public void updateProfile(UserProfileRequest profileRequest) {
+        this.nickName = profileRequest.nickName();
+        this.description = profileRequest.description();
+        this.email = profileRequest.email();
+        this.part = profileRequest.part();
     }
 }
