@@ -1,6 +1,7 @@
 package com.capstone.be.user.api;
 
 import com.capstone.be.user.application.UserService;
+import com.capstone.be.user.dto.req.UserProfileRequest;
 import com.capstone.be.user.enums.Part;
 import com.capstone.be.global.api.response.CommonResponse;
 import com.capstone.be.user.dto.res.UserProfileResponse;
@@ -28,15 +29,13 @@ public class UserController {
     }
 
     @PatchMapping("/me")
-    public ResponseEntity<CommonResponse<UserProfileResponse>> changeMyProfile() {
-        return ResponseEntity.ok(CommonResponse.onSuccess(new UserProfileResponse(
-                0L,
-                "HGD",
-                "타입스크립트 개발자 홍길동입니다.",
-                "abcd123@gmail.com",
-                Part.FRONTEND
-//                LocalDate.now()
-        )));
+    public ResponseEntity<CommonResponse<UserProfileResponse>> updateMyProfile(
+            @RequestBody UserProfileRequest request,
+            @AuthenticationPrincipal Long userId
+            ) {
+        return ResponseEntity.ok(CommonResponse.onSuccess(
+                userService.updateMyProfile(request, userId)
+        ));
     }
 
     @PatchMapping("/{userId}")
