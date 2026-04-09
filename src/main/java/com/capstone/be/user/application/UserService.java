@@ -9,6 +9,7 @@ import com.capstone.be.user.infrastructure.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.event.TransactionalEventListener;
 
 @Service
@@ -20,6 +21,7 @@ public class UserService {
 //    private final ApplicationEventPublisher eventPublisher;
 
 //    @TransactionalEventListener
+    @Transactional(readOnly = true)
     public UserProfileResponse getUserProfile(Long userId) {
 
         User user = userRepository.findById(userId)
@@ -28,6 +30,8 @@ public class UserService {
         return User.of(user);
     }
 
+
+    @Transactional
     public UserProfileResponse updateMyProfile(
             UserProfileRequest request,
             Long userId
@@ -39,6 +43,6 @@ public class UserService {
         user.updateProfile(request);
 
         return User.of(user);
-
     }
+
 }
