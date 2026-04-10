@@ -1,6 +1,6 @@
 package com.capstone.be.project.api.dto.req;
 
-import com.capstone.be.user.enums.Part;
+import com.capstone.be.user.domain.enums.Part;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;

@@ -1,6 +1,6 @@
 package com.capstone.be.global.security.oauth.domain;
 
-import com.capstone.be.user.entity.User;
+import com.capstone.be.user.domain.User;
 import lombok.Getter;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;

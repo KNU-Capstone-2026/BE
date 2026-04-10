@@ -1,6 +1,6 @@
-package com.capstone.be.user.dto.req;
+package com.capstone.be.user.presentation.dto.req;
 
-import com.capstone.be.user.enums.Part;
+import com.capstone.be.user.domain.enums.Part;
 
 public record UserProfileRequest (
 

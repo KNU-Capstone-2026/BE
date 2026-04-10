@@ -7,7 +7,7 @@ import com.capstone.be.project.api.dto.res.ApplicationDetailResponse;
 import com.capstone.be.project.api.dto.res.ApplicationResponse;
 import com.capstone.be.project.api.dto.res.ApplicationStatusResponse;
 import com.capstone.be.project.enums.ProjectApplicationStatus;
-import com.capstone.be.user.enums.Part;
+import com.capstone.be.user.domain.enums.Part;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

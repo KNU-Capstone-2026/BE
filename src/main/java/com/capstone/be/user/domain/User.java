@@ -1,10 +1,10 @@
-package com.capstone.be.user.entity;
+package com.capstone.be.user.domain;
 
-import com.capstone.be.user.dto.req.UserProfileRequest;
-import com.capstone.be.user.dto.res.UserProfileResponse;
-import com.capstone.be.user.enums.Part;
+import com.capstone.be.user.domain.enums.Part;
+import com.capstone.be.user.domain.enums.UserRole;
+import com.capstone.be.user.presentation.dto.req.UserProfileRequest;
+import com.capstone.be.user.presentation.dto.res.UserProfileResponse;
 import com.capstone.be.global.entity.BaseEntity;
-import com.capstone.be.user.enums.UserRole;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
