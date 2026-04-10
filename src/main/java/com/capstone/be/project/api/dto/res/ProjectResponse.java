@@ -1,0 +1,20 @@
+package com.capstone.be.project.api.dto.res;
+
+import com.capstone.be.project.enums.MemberCount;
+import com.capstone.be.project.enums.ProjectStatus;
+import com.capstone.be.user.domain.enums.Part;
+
+import java.util.Map;
+
+public record ProjectResponse(
+
+    Long projectId,
+
+    String projectName,
+
+    Map<Part, MemberCount> members,
+
+    ProjectStatus status
+
+) {
+}
