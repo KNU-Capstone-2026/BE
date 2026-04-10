@@ -3,8 +3,8 @@ package com.capstone.be.project.entity;
 
 import com.capstone.be.project.enums.ProjectRole;
 import com.capstone.be.project.enums.ProjectApplicationStatus;
-import com.capstone.be.user.entity.User;
-import com.capstone.be.user.enums.Part;
+import com.capstone.be.user.domain.User;
+import com.capstone.be.user.domain.enums.Part;
 import com.capstone.be.global.entity.BaseEntity;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;

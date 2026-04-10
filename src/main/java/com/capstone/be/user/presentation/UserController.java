@@ -1,9 +1,9 @@
-package com.capstone.be.user.api;
+package com.capstone.be.user.presentation;
 
 import com.capstone.be.user.application.UserService;
-import com.capstone.be.user.dto.req.UserProfileRequest;
+import com.capstone.be.user.presentation.dto.req.UserProfileRequest;
 import com.capstone.be.global.api.response.CommonResponse;
-import com.capstone.be.user.dto.res.UserProfileResponse;
+import com.capstone.be.user.presentation.dto.res.UserProfileResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
