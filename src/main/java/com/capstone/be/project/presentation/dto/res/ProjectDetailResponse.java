@@ -1,4 +1,4 @@
-package com.capstone.be.project.api.dto.res;
+package com.capstone.be.project.presentation.dto.res;
 
 import com.capstone.be.project.enums.MemberCount;
 import com.capstone.be.project.enums.ProjectStatus;

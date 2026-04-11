@@ -1,4 +1,4 @@
-package com.capstone.be.project.api.dto.req;
+package com.capstone.be.project.presentation.dto.req;
 
 import com.capstone.be.user.domain.enums.Part;
 
