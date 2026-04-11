@@ -1,5 +1,6 @@
 package com.capstone.be.project.presentation.dto.res;
 
+import com.capstone.be.project.entity.Project;
 import com.capstone.be.project.enums.MemberCount;
 import com.capstone.be.project.enums.ProjectStatus;
 import com.capstone.be.user.domain.enums.Part;
@@ -17,4 +18,13 @@ public record ProjectResponse(
     ProjectStatus status
 
 ) {
+    public static ProjectResponse from(Project project, Map<Part, MemberCount> members) {
+
+        return new ProjectResponse(
+                project.getId(),
+                project.getProjectName(),
+                members,
+                project.getStatus()
+        );
+    }
 }
