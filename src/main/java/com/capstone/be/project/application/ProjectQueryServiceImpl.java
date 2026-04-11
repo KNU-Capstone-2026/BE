@@ -1,10 +1,9 @@
 package com.capstone.be.project.application;
 
-import com.capstone.be.global.api.error.domain.GeneralErrorCode;
 import com.capstone.be.global.api.error.domain.ProjectErrorCode;
 import com.capstone.be.global.api.exception.BusinessException;
 import com.capstone.be.global.api.response.PageResponse;
-import com.capstone.be.project.entity.Project;
+import com.capstone.be.project.domain.Project;
 import com.capstone.be.project.enums.MemberCount;
 import com.capstone.be.project.infrastructure.ProjectRepository;
 import com.capstone.be.project.infrastructure.ProjectUserRepository;
@@ -13,7 +12,6 @@ import com.capstone.be.project.presentation.dto.res.ProjectResponse;
 import com.capstone.be.user.enums.Part;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
