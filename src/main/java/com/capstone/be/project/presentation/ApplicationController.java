@@ -1,6 +1,9 @@
 package com.capstone.be.project.presentation;
 
 import com.capstone.be.global.api.response.CommonResponse;
+import com.capstone.be.global.api.response.PageResponse;
+import com.capstone.be.project.application.ApplicationCommandService;
+import com.capstone.be.project.application.ApplicationQueryService;
 import com.capstone.be.project.presentation.dto.req.ApplicationRequest;
 import com.capstone.be.project.presentation.dto.req.ApplicationStatusRequest;
 import com.capstone.be.project.presentation.dto.res.ApplicationDetailResponse;
@@ -11,6 +14,7 @@ import com.capstone.be.user.domain.enums.Part;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
@@ -21,20 +25,18 @@ import java.util.List;
 @RequestMapping("/projects")
 public class ApplicationController {
 
+    private final ApplicationCommandService applicationCommandService;
+    private final ApplicationQueryService applicationQueryService;
 
     @GetMapping("/{projectId}/applications")
-    public ResponseEntity<CommonResponse<List<ApplicationResponse>>> getProjectApplications(
-            @PathVariable Long projectId
+    public ResponseEntity<CommonResponse<PageResponse<ApplicationResponse>>> getAllProjectApplications(
+            @PathVariable Long projectId,
+            @AuthenticationPrincipal Long userId
     ){
         return ResponseEntity.ok(
                 CommonResponse.onSuccess(
-                        List.of(
-                                new ApplicationResponse(
-                                        0L, "짭상혁",
-                                        Part.BACKEND,
-                                        LocalDateTime.now().withNano(0),
-                                        ProjectApplicationStatus.PENDING
-                                )
+                        applicationQueryService.getAllProjectApplications(
+                                projectId, userId
                         )
                 )
         );
@@ -44,16 +46,13 @@ public class ApplicationController {
     @GetMapping("/{projectId}/applications/{applicationId}")
     public ResponseEntity<CommonResponse<ApplicationDetailResponse>> getProjectApplication(
             @PathVariable Long projectId,
-            @PathVariable Long applicationId
+            @PathVariable Long applicationId,
+            @AuthenticationPrincipal Long userId
     ){
         return ResponseEntity.ok(
                 CommonResponse.onSuccess(
-                        new ApplicationDetailResponse(
-                                applicationId, "짭상혁",
-                                "주제가 흥미로워 지원하게 되었습니다.",
-                                Part.BACKEND,
-                                LocalDateTime.now().withNano(0),
-                                ProjectApplicationStatus.PENDING
+                        applicationQueryService.getProjectApplication(
+                                projectId, applicationId, userId
                         )
                 )
         );
@@ -61,19 +60,16 @@ public class ApplicationController {
 
 
     @PostMapping("/{projectId}/applications")
-    public ResponseEntity<CommonResponse<ApplicationResponse>> createProjectApplication(
+    public ResponseEntity<CommonResponse<ApplicationResponse>> createProjectApplicationDetail(
             @PathVariable Long projectId,
-            @RequestBody ApplicationRequest request
+            @RequestBody ApplicationRequest request,
+            @AuthenticationPrincipal Long userId
     ){
         return ResponseEntity.status(HttpStatus.CREATED).
                 body(
                         CommonResponse.onSuccess(
-                                new ApplicationResponse(
-                                        0L,
-                                        "ZERO",
-                                        request.part(),
-                                        LocalDateTime.now().withNano(0),
-                                        ProjectApplicationStatus.PENDING
+                                applicationCommandService.createProjectApplication(
+                                        projectId, request, userId
                                 )
                         )
                 );
@@ -83,8 +79,14 @@ public class ApplicationController {
     @DeleteMapping("/{projectId}/applications/{applicationId}")
     public ResponseEntity<Void> deleteProjectApplication(
             @PathVariable Long projectId,
-            @PathVariable Long applicationId
+            @PathVariable Long applicationId,
+            @AuthenticationPrincipal Long userId
     ){
+
+        applicationCommandService.deleteProjectApplication(
+                projectId, applicationId, userId
+        );
+
         return ResponseEntity.noContent().build();
     }
 
@@ -93,16 +95,13 @@ public class ApplicationController {
     public ResponseEntity<CommonResponse<ApplicationStatusResponse>> updateProjectApplication(
             @PathVariable Long projectId,
             @PathVariable Long applicationId,
-            @RequestBody ApplicationStatusRequest request
-
+            @RequestBody ApplicationStatusRequest request,
+            @AuthenticationPrincipal Long userId
     ){
         return ResponseEntity.ok(
                 CommonResponse.onSuccess(
-                        new ApplicationStatusResponse(
-                                0L,
-                                Part.BACKEND,
-                                request.status(),
-                                LocalDateTime.now().withNano(0)
+                        applicationCommandService.updateProjectApplication(
+                                projectId, applicationId, request,userId
                         )
                 )
         );
