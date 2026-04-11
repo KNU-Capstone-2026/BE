@@ -1,6 +1,6 @@
 package com.capstone.be.global.security.oauth.domain.info;
 
-import com.capstone.be.global.api.error.GeneralErrorCode;
+import com.capstone.be.global.api.error.domain.GeneralErrorCode;
 import com.capstone.be.global.api.exception.BusinessException;
 import org.springframework.stereotype.Component;
 
