@@ -58,7 +58,6 @@ public class ProjectController {
             @RequestBody ProjectRequest request,
             @AuthenticationPrincipal Long userId
     ){
-        Map<Part, Integer> maxCount = request.maxCount();
 
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(
