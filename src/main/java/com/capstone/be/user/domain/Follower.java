@@ -1,4 +1,4 @@
-package com.capstone.be.user.entity;
+package com.capstone.be.user.domain;
 
 import com.capstone.be.global.entity.BaseEntity;
 import jakarta.persistence.*;

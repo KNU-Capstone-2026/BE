@@ -6,13 +6,12 @@ import com.capstone.be.project.api.dto.req.ProjectRequest;
 import com.capstone.be.project.api.dto.res.*;
 import com.capstone.be.project.enums.MemberCount;
 import com.capstone.be.project.enums.ProjectStatus;
-import com.capstone.be.user.enums.Part;
+import com.capstone.be.user.domain.enums.Part;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
 
