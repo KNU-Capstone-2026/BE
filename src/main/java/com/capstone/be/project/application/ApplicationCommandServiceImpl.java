@@ -5,10 +5,20 @@ import com.capstone.be.project.presentation.dto.req.ApplicationStatusRequest;
 import com.capstone.be.project.presentation.dto.res.ApplicationResponse;
 import com.capstone.be.project.presentation.dto.res.ApplicationStatusResponse;
 
-public interface ApplicationCommandService {
-    ApplicationResponse createProjectApplication(Long projectId, ApplicationRequest request, Long userId);
+public class ApplicationCommandServiceImpl implements ApplicationCommandService {
 
-    void deleteProjectApplication(Long projectId, Long applicationId, Long userId);
+    @Override
+    public ApplicationResponse createProjectApplication(Long projectId, ApplicationRequest request, Long userId) {
+        return null;
+    }
 
-    ApplicationStatusResponse updateProjectApplication(Long projectId, Long applicationId, ApplicationStatusRequest request, Long userId);
+    @Override
+    public void deleteProjectApplication(Long projectId, Long applicationId, Long userId) {
+
+    }
+
+    @Override
+    public ApplicationStatusResponse updateProjectApplication(Long projectId, Long applicationId, ApplicationStatusRequest request, Long userId) {
+        return null;
+    }
 }
