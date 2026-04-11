@@ -9,16 +9,11 @@ import com.capstone.be.project.presentation.dto.req.ApplicationStatusRequest;
 import com.capstone.be.project.presentation.dto.res.ApplicationDetailResponse;
 import com.capstone.be.project.presentation.dto.res.ApplicationResponse;
 import com.capstone.be.project.presentation.dto.res.ApplicationStatusResponse;
-import com.capstone.be.project.enums.ProjectApplicationStatus;
-import com.capstone.be.user.domain.enums.Part;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
-
-import java.time.LocalDateTime;
-import java.util.List;
 
 @RestController
 @RequiredArgsConstructor

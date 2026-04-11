@@ -10,13 +10,13 @@ import java.util.Map;
 
 public record ProjectResponse(
 
-    Long projectId,
+        Long projectId,
 
-    String projectName,
+        String projectName,
 
-    Map<Part, MemberCount> members,
+        Map<Part, MemberCount> members,
 
-    ProjectStatus status
+        ProjectStatus status
 
 ) {
     public static ProjectResponse from(Project project, Map<Part, MemberCount> members) {
