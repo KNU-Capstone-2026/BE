@@ -1,2 +1,14 @@
-package com.capstone.be.project.infrastructure;public class ProjectRepository {
+package com.capstone.be.project.infrastructure;
+
+import com.capstone.be.project.entity.Project;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.Optional;
+
+
+@Repository
+public interface ProjectRepository extends JpaRepository<Project, Long> {
+
+
 }
