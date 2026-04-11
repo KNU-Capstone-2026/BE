@@ -12,6 +12,9 @@ import com.capstone.be.project.presentation.dto.res.ProjectDetailResponse;
 import com.capstone.be.project.presentation.dto.res.ProjectResponse;
 import com.capstone.be.user.enums.Part;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.HashMap;
@@ -25,9 +28,15 @@ public class ProjectQueryServiceImpl implements ProjectQueryService {
     private final ProjectUserRepository projectUserRepository;
 
     @Override
-    public PageResponse<ProjectResponse> getAllProjects() {
+    public PageResponse<ProjectResponse> getAllProjects(Pageable pageable) {
 
-        return ;
+        Page<Project> projects = projectRepository.findAll(pageable);
+
+        return PageResponse.of(
+                projects,
+                project -> ProjectResponse.from(project, getPartMembers(project))
+        );
+
     }
 
     @Override
@@ -57,11 +66,11 @@ public class ProjectQueryServiceImpl implements ProjectQueryService {
         Map<Part, MemberCount> members = new HashMap<>();
 
         for (Part part : Part.values()) {
-            long count = projectUserRepository.countByProjectIdAndPart(projectId, part);
+            long currentCount = projectUserRepository.countByProjectIdAndPart(projectId, part);
 
             members.put(part, new MemberCount(
                     getMaxMemberByPart(project, part),
-                    count
+                    currentCount
             ));
         }
 

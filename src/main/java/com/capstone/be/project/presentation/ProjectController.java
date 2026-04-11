@@ -11,6 +11,7 @@ import com.capstone.be.project.enums.MemberCount;
 import com.capstone.be.project.enums.ProjectStatus;
 import com.capstone.be.user.domain.enums.Part;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -30,10 +31,12 @@ public class ProjectController {
 
 
     @GetMapping
-    public ResponseEntity<CommonResponse<PageResponse<ProjectResponse>>> getAllProjects() {
+    public ResponseEntity<CommonResponse<PageResponse<ProjectResponse>>> getAllProjects(
+            Pageable pageable
+    ) {
         return ResponseEntity.ok(
                 CommonResponse.onSuccess(
-                        projectQueryService.getAllProjects()
+                        projectQueryService.getAllProjects(pageable)
                 )
         );
     }
