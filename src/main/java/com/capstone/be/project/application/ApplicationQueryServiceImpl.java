@@ -4,8 +4,17 @@ import com.capstone.be.global.api.response.PageResponse;
 import com.capstone.be.project.presentation.dto.res.ApplicationDetailResponse;
 import com.capstone.be.project.presentation.dto.res.ApplicationResponse;
 
-public interface ApplicationQueryService {
-    PageResponse<ApplicationResponse> getAllProjectApplications(Long projectId, Long userId);
+public class ApplicationQueryServiceImpl implements ApplicationQueryService {
 
-    ApplicationDetailResponse getProjectApplication(Long projectId, Long applicationId, Long userId);
+
+    @Override
+    public PageResponse<ApplicationResponse> getAllProjectApplications(Long projectId, Long userId) {
+        return null;
+    }
+
+
+    @Override
+    public ApplicationDetailResponse getProjectApplication(Long projectId, Long applicationId, Long userId) {
+        return null;
+    }
 }
