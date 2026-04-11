@@ -1,8 +1,6 @@
 package com.capstone.be.project.infrastructure;
 
-import com.capstone.be.project.entity.Project;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
+import com.capstone.be.project.domain.Project;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
