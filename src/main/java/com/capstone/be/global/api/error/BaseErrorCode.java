@@ -4,6 +4,6 @@ import org.springframework.http.HttpStatus;
 
 public interface BaseErrorCode {
     HttpStatus getStatus();
-    int getCode();
+    String getCode();
     String getMessage();
 }
