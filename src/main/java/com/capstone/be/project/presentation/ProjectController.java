@@ -1,9 +1,9 @@
-package com.capstone.be.project.api;
+package com.capstone.be.project.presentation;
 
 
 import com.capstone.be.global.api.response.CommonResponse;
-import com.capstone.be.project.api.dto.req.ProjectRequest;
-import com.capstone.be.project.api.dto.res.*;
+import com.capstone.be.project.presentation.dto.req.ProjectRequest;
+import com.capstone.be.project.presentation.dto.res.*;
 import com.capstone.be.project.enums.MemberCount;
 import com.capstone.be.project.enums.ProjectStatus;
 import com.capstone.be.user.domain.enums.Part;

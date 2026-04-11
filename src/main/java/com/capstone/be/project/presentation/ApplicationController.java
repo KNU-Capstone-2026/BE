@@ -1,11 +1,11 @@
-package com.capstone.be.project.api;
+package com.capstone.be.project.presentation;
 
 import com.capstone.be.global.api.response.CommonResponse;
-import com.capstone.be.project.api.dto.req.ApplicationRequest;
-import com.capstone.be.project.api.dto.req.ApplicationStatusRequest;
-import com.capstone.be.project.api.dto.res.ApplicationDetailResponse;
-import com.capstone.be.project.api.dto.res.ApplicationResponse;
-import com.capstone.be.project.api.dto.res.ApplicationStatusResponse;
+import com.capstone.be.project.presentation.dto.req.ApplicationRequest;
+import com.capstone.be.project.presentation.dto.req.ApplicationStatusRequest;
+import com.capstone.be.project.presentation.dto.res.ApplicationDetailResponse;
+import com.capstone.be.project.presentation.dto.res.ApplicationResponse;
+import com.capstone.be.project.presentation.dto.res.ApplicationStatusResponse;
 import com.capstone.be.project.enums.ProjectApplicationStatus;
 import com.capstone.be.user.domain.enums.Part;
 import lombok.RequiredArgsConstructor;
