@@ -9,7 +9,7 @@ import com.capstone.be.project.infrastructure.ProjectRepository;
 import com.capstone.be.project.infrastructure.ProjectUserRepository;
 import com.capstone.be.project.presentation.dto.res.ProjectDetailResponse;
 import com.capstone.be.project.presentation.dto.res.ProjectResponse;
-import com.capstone.be.user.enums.Part;
+import com.capstone.be.user.domain.enums.Part;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;

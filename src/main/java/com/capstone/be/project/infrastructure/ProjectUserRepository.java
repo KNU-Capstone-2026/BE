@@ -1,7 +1,7 @@
 package com.capstone.be.project.infrastructure;
 
 import com.capstone.be.project.domain.ProjectUser;
-import com.capstone.be.user.enums.Part;
+import com.capstone.be.user.domain.enums.Part;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
