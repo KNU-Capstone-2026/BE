@@ -2,6 +2,9 @@ package com.capstone.be.project.presentation;
 
 
 import com.capstone.be.global.api.response.CommonResponse;
+import com.capstone.be.global.api.response.PageResponse;
+import com.capstone.be.project.application.ProjectCommandService;
+import com.capstone.be.project.application.ProjectQueryService;
 import com.capstone.be.project.presentation.dto.req.ProjectRequest;
 import com.capstone.be.project.presentation.dto.res.*;
 import com.capstone.be.project.enums.MemberCount;
@@ -10,6 +13,7 @@ import com.capstone.be.user.domain.enums.Part;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -21,49 +25,28 @@ import java.util.Map;
 public class ProjectController {
 
 
+    private final ProjectCommandService projectCommandService;
+    private final ProjectQueryService projectQueryService;
+
+
     @GetMapping
-    public ResponseEntity<CommonResponse<List<ProjectResponse>>> getAllProjects() {
+    public ResponseEntity<CommonResponse<PageResponse<ProjectResponse>>> getAllProjects() {
         return ResponseEntity.ok(
                 CommonResponse.onSuccess(
-                    List.of(
-                        new ProjectResponse(
-                                0L,"수면용사",
-                                Map.of(Part.BACKEND, new MemberCount(0, 3),
-                                        Part.FRONTEND, new MemberCount (0, 3),
-                                        Part.DESIGN, new MemberCount(0, 3),
-                                        Part.PM, new MemberCount(1, 1)
-                                        ),
-                                ProjectStatus.IN_PROGRESS
-                        ),
-                        new ProjectResponse(
-                                1L,"Hello-World",
-                                Map.of(Part.BACKEND, new MemberCount(0, 3),
-                                        Part.FRONTEND, new MemberCount (0, 3),
-                                        Part.DESIGN, new MemberCount(0, 3),
-                                        Part.PM, new MemberCount(1, 1)
-                                ),
-                                ProjectStatus.IN_PROGRESS
-                        )
-                    )
+                        projectQueryService.getAllProjects()
                 )
         );
     }
 
 
     @GetMapping("/{projectId}")
-    public ResponseEntity<CommonResponse<ProjectDetailResponse>> getProjectById(
+    public ResponseEntity<CommonResponse<ProjectDetailResponse>> getProjectDetail(
             @PathVariable("projectId") Long projectId
     ) {
         return ResponseEntity.ok(
                 CommonResponse.onSuccess(
-                        new ProjectDetailResponse(
-                                projectId,"수면용사"," 자면서 강해지는 성장형 RPG 게임",
-                                Map.of(Part.BACKEND, new MemberCount(0, 3),
-                                        Part.FRONTEND, new MemberCount (0, 3),
-                                        Part.DESIGN, new MemberCount(0, 3),
-                                        Part.PM, new MemberCount(1, 1)
-                                ),
-                                ProjectStatus.IN_PROGRESS
+                        projectQueryService.getProjectDetail(
+                                projectId
                         )
                 )
         );
@@ -72,21 +55,16 @@ public class ProjectController {
 
     @PostMapping
     public ResponseEntity<CommonResponse<ProjectDetailResponse>> createProject(
-            @RequestBody ProjectRequest request
+            @RequestBody ProjectRequest request,
+            @AuthenticationPrincipal Long userId
     ){
         Map<Part, Integer> maxCount = request.maxCount();
 
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(
                         CommonResponse.onSuccess(
-                                new ProjectDetailResponse(
-                                        0L, request.projectName(), request.description(),
-                                        Map.of(Part.BACKEND, new MemberCount(0, maxCount.get(Part.BACKEND)),
-                                                Part.FRONTEND, new MemberCount (0, maxCount.get(Part.FRONTEND)),
-                                                Part.DESIGN, new MemberCount(0, maxCount.get(Part.DESIGN)),
-                                                Part.PM, new MemberCount(1, maxCount.get(Part.PM))
-                                        ),
-                                        ProjectStatus.IN_PROGRESS
+                                projectCommandService.createProject(
+                                        request, userId
                                 )
                         )
                 );
@@ -97,21 +75,14 @@ public class ProjectController {
     @PatchMapping("/{projectId}")
     public ResponseEntity<CommonResponse<ProjectDetailResponse>> updateProject(
             @PathVariable Long projectId,
-            @RequestBody ProjectRequest request
+            @RequestBody ProjectRequest request,
+            @AuthenticationPrincipal Long userId
     ){
-
-        Map<Part, Integer> maxCount = request.maxCount();
 
         return ResponseEntity.ok(
                 CommonResponse.onSuccess(
-                        new ProjectDetailResponse(
-                                projectId,request.projectName(), request.description(),
-                                Map.of(Part.BACKEND, new MemberCount(0, maxCount.get(Part.BACKEND)),
-                                        Part.FRONTEND, new MemberCount (0, maxCount.get(Part.FRONTEND)),
-                                        Part.DESIGN, new MemberCount(0, maxCount.get(Part.DESIGN)),
-                                        Part.PM, new MemberCount(1, maxCount.get(Part.PM))
-                                ),
-                                ProjectStatus.IN_PROGRESS
+                        projectCommandService.updateProject(
+                                projectId, request, userId
                         )
                 )
         );
@@ -120,8 +91,12 @@ public class ProjectController {
 
     @DeleteMapping("/{projectId}")
     public ResponseEntity<Void> deleteProject(
-            @PathVariable Long projectId
+            @PathVariable Long projectId,
+            @AuthenticationPrincipal Long userId
     ){
+
+        projectCommandService.deleteProject(projectId, userId);
+
         return ResponseEntity.noContent().build();
     }
 
