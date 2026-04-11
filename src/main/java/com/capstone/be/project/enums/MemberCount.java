@@ -2,7 +2,7 @@ package com.capstone.be.project.enums;
 
 public record MemberCount (
 
-        int current,
-        int max
+        long max,
+        long current
 
 ){ }
