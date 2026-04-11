@@ -14,7 +14,7 @@ import java.util.List;
 public record CommonResponse<T>(
 
         boolean success,
-        Integer code,
+        String code,
         String message,
         T data,
         List<ErrorDetail> errors,
@@ -25,11 +25,11 @@ public record CommonResponse<T>(
         return new CommonResponse<>(true, null, null, data, null, LocalDateTime.now());
     }
 
-    public static <T> CommonResponse<T> onFailure(String message, int code) {
+    public static <T> CommonResponse<T> onFailure(String message, String code) {
         return new CommonResponse<>(false, code, message, null, null, LocalDateTime.now());
     }
 
-    public static <T> CommonResponse<T> onFailure(String message, int code, List<ErrorDetail> errors) {
+    public static <T> CommonResponse<T> onFailure(String message, String code, List<ErrorDetail> errors) {
         return new CommonResponse<>(false, code, message, null, errors, LocalDateTime.now());
     }
 }
