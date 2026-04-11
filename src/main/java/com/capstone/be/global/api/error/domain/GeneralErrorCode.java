@@ -1,5 +1,6 @@
-package com.capstone.be.global.api.error;
+package com.capstone.be.global.api.error.domain;
 
+import com.capstone.be.global.api.error.BaseErrorCode;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
