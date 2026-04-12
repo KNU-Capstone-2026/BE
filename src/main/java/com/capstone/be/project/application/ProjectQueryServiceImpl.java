@@ -4,7 +4,7 @@ import com.capstone.be.global.api.error.domain.ProjectErrorCode;
 import com.capstone.be.global.api.exception.BusinessException;
 import com.capstone.be.global.api.response.PageResponse;
 import com.capstone.be.project.domain.Project;
-import com.capstone.be.project.enums.MemberCount;
+import com.capstone.be.project.domain.enums.MemberCount;
 import com.capstone.be.project.infrastructure.ProjectRepository;
 import com.capstone.be.project.infrastructure.ProjectUserRepository;
 import com.capstone.be.project.presentation.dto.res.ProjectDetailResponse;

@@ -1,9 +1,10 @@
 package com.capstone.be.project.presentation.dto.res;
 
 import com.capstone.be.project.domain.Project;
-import com.capstone.be.project.enums.MemberCount;
-import com.capstone.be.project.enums.ProjectStatus;
+import com.capstone.be.project.domain.enums.MemberCount;
+import com.capstone.be.project.domain.enums.ProjectStatus;
 import com.capstone.be.user.domain.enums.Part;
+
 
 import java.util.Map;
 
