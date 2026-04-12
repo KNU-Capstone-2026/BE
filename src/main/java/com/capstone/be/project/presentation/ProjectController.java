@@ -7,18 +7,12 @@ import com.capstone.be.project.application.ProjectCommandService;
 import com.capstone.be.project.application.ProjectQueryService;
 import com.capstone.be.project.presentation.dto.req.ProjectRequest;
 import com.capstone.be.project.presentation.dto.res.*;
-import com.capstone.be.project.enums.MemberCount;
-import com.capstone.be.project.enums.ProjectStatus;
-import com.capstone.be.user.domain.enums.Part;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
-import java.util.Map;
 
 @RestController
 @RequiredArgsConstructor
