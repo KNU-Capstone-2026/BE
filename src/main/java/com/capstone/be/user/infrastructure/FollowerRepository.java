@@ -1,0 +1,18 @@
+package com.capstone.be.user.infrastructure;
+
+import com.capstone.be.user.domain.Follower;
+import com.capstone.be.user.domain.User;
+import org.springframework.data.jpa.repository.EntityGraph;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+import java.util.Optional;
+
+public interface FollowerRepository extends JpaRepository<Follower, Long> {
+
+    Optional<Follower> findByFollowerAndFollowing(User follower, User following);
+
+    List<Follower> findAllByFollowerId(Long followerId);
+
+    List<Follower> findAllByFollowingId(Long followingId);
+}
