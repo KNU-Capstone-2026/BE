@@ -5,4 +5,8 @@ public record MemberCount (
         long max,
         long current
 
-){ }
+){
+    public static MemberCount of(long max, long current) {
+        return new MemberCount(max, current);
+    }
+}

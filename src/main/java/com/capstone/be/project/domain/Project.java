@@ -2,11 +2,16 @@ package com.capstone.be.project.domain;
 
 import com.capstone.be.project.domain.enums.ProjectStatus;
 import com.capstone.be.global.entity.BaseEntity;
+import com.capstone.be.project.presentation.dto.req.ProjectRequest;
+import com.capstone.be.user.domain.User;
+import com.capstone.be.user.domain.enums.Part;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+
+import java.util.Map;
 
 @Entity
 @Getter
@@ -38,4 +43,32 @@ public class Project extends BaseEntity {
     @Column(nullable = false)
     private ProjectStatus status;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @Column(nullable = false)
+    private User creator;
+
+    public static Project createProject(ProjectRequest request, User user) {
+
+        Map<Part, Integer> members = request.maxCount();
+
+        return Project.builder()
+                .projectName(request.projectName())
+                .description(request.description())
+                .maxBeMembers(members.get(Part.BACKEND))
+                .maxFeMembers(members.get(Part.FRONTEND))
+                .maxDeMembers(members.get(Part.DESIGN))
+                .maxPmMembers(members.get(Part.PM))
+                .status(ProjectStatus.IN_PROGRESS)
+                .creator(user)
+                .build();
+    }
+
+    public int getMaxMemberByPart(Part part) {
+        return switch (part) {
+            case PM -> this.maxPmMembers;
+            case DESIGN -> this.maxDeMembers;
+            case FRONTEND -> this.maxFeMembers;
+            case BACKEND -> this.maxBeMembers;
+        };
+    }
 }

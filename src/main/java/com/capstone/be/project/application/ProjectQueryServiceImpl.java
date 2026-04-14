@@ -67,7 +67,7 @@ public class ProjectQueryServiceImpl implements ProjectQueryService {
             long currentCount = projectUserRepository.countByProjectIdAndPart(projectId, part);
 
             members.put(part, new MemberCount(
-                    getMaxMemberByPart(project, part),
+                    project.getMaxMemberByPart(part),
                     currentCount
             ));
         }
@@ -76,13 +76,5 @@ public class ProjectQueryServiceImpl implements ProjectQueryService {
 
     }
 
-    private int getMaxMemberByPart(Project project, Part part) {
-        return switch (part) {
-            case PM -> project.getMaxPmMembers();
-            case DESIGN -> project.getMaxDeMembers();
-            case FRONTEND -> project.getMaxFeMembers();
-            case BACKEND -> project.getMaxBeMembers();
-        };
-    }
 
 }
