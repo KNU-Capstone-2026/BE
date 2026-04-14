@@ -1,6 +1,6 @@
-package com.capstone.be.project.entity;
+package com.capstone.be.project.domain;
 
-import com.capstone.be.project.enums.ProjectStatus;
+import com.capstone.be.project.domain.enums.ProjectStatus;
 import com.capstone.be.global.entity.BaseEntity;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;

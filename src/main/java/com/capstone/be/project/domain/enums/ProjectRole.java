@@ -1,4 +1,4 @@
-package com.capstone.be.project.enums;
+package com.capstone.be.project.domain.enums;
 
 public enum ProjectRole {
 

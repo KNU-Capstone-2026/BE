@@ -1,5 +1,6 @@
-package com.capstone.be.global.api.error;
+package com.capstone.be.global.api.error.domain;
 
+import com.capstone.be.global.api.error.BaseErrorCode;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -14,37 +15,37 @@ public enum GeneralErrorCode implements BaseErrorCode {
 
     BAD_REQUEST(
             HttpStatus.BAD_REQUEST,
-            140000,
+            "G400_0",
             "잘못된 요청입니다."
     ),
 
     INVALID_INPUT_VALUE(
             HttpStatus.BAD_REQUEST,
-            140001,
+            "G400_1",
             "입력값이 올바르지 않습니다."
     ),
 
     INVALID_TYPE_VALUE(
             HttpStatus.BAD_REQUEST,
-            140002,
+            "G400_2",
             "요청 값의 타입이 올바르지 않습니다."
     ),
 
     MISSING_PARAMETER(
             HttpStatus.BAD_REQUEST,
-            140003,
+            "G400_3",
             "필수 요청 파라미터가 누락되었습니다."
     ),
 
     INVALID_STATE(
             HttpStatus.BAD_REQUEST,
-            140004,
+            "G400_4",
             "요청이 처리될 수 없는 상태입니다."
     ),
 
     MESSAGE_NOT_READABLE(
             HttpStatus.BAD_REQUEST,
-            140005,
+            "G400_5",
             "요청 본문(JSON)을 읽을 수 없습니다."
     ),
 
@@ -54,13 +55,13 @@ public enum GeneralErrorCode implements BaseErrorCode {
 
     UNAUTHORIZED(
             HttpStatus.UNAUTHORIZED,
-            140100,
+            "G401_0",
             "인증이 필요합니다."
     ),
 
     FORBIDDEN(
             HttpStatus.FORBIDDEN,
-            140300,
+            "G403_0",
             "접근 권한이 없습니다."
     ),
 
@@ -70,13 +71,13 @@ public enum GeneralErrorCode implements BaseErrorCode {
 
     NOT_FOUND(
             HttpStatus.NOT_FOUND,
-            140400,
+            "G404_0",
             "요청한 리소스를 찾을 수 없습니다."
     ),
 
     NO_HANDLER_FOUND(
             HttpStatus.NOT_FOUND,
-            140401,
+            "G_404_1",
             "요청한 경로를 찾을 수 없습니다."
     ),
 
@@ -86,7 +87,7 @@ public enum GeneralErrorCode implements BaseErrorCode {
 
     METHOD_NOT_ALLOWED(
             HttpStatus.METHOD_NOT_ALLOWED,
-            140500,
+            "G405_0",
             "허용되지 않은 HTTP 메소드입니다."
     ),
 
@@ -96,7 +97,7 @@ public enum GeneralErrorCode implements BaseErrorCode {
 
     NOT_ACCEPTABLE(
             HttpStatus.NOT_ACCEPTABLE,
-            140600,
+            "G_406_0",
             "요청한 응답 미디어 타입을 지원하지 않습니다."
     ),
 
@@ -106,7 +107,7 @@ public enum GeneralErrorCode implements BaseErrorCode {
 
     UNSUPPORTED_MEDIA_TYPE(
             HttpStatus.UNSUPPORTED_MEDIA_TYPE,
-            141500,
+            "G415_0",
             "지원하지 않는 미디어 타입입니다."
     ),
 
@@ -116,29 +117,29 @@ public enum GeneralErrorCode implements BaseErrorCode {
 
     INTERNAL_SERVER_ERROR(
             HttpStatus.INTERNAL_SERVER_ERROR,
-            150000,
+            "G500_0",
             "예기치 않은 서버 오류가 발생했습니다."
     ),
 
     MESSAGE_NOT_WRITABLE(
             HttpStatus.INTERNAL_SERVER_ERROR,
-            150001,
+            "G500_1",
             "응답 본문을 생성할 수 없습니다."
     ),
 
     DATA_ACCESS_ERROR(
             HttpStatus.INTERNAL_SERVER_ERROR,
-            150002,
+            "G500_2",
             "데이터 처리 중 오류가 발생했습니다."
     ),
 
     NOT_IMPLEMENTED(
             HttpStatus.NOT_IMPLEMENTED,
-            150100,
+            "G501_0",
             "요청하신 기능은 아직 구현되지 않았습니다."
     );
 
     private final HttpStatus status;
-    private final int code;     // 내부 에러 코드 [첫 글자 : 도메인][ 2~4 글자 : 오류코드 ][나머지 : 오류 구분 번호]
+    private final String code;     // 내부 에러 코드 [첫 글자 : 도메인 첫 스펠링][ 2~4 글자 : 오류코드 ][나머지 : 오류 구분 번호]
     private final String message;  // 사용자 노출 메시지
 }
