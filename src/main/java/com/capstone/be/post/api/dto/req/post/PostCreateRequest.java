@@ -1,8 +1,11 @@
 package com.capstone.be.post.api.dto.req.post;
 
+import java.util.List;
+
 public record PostCreateRequest(
-        Long writerId,
         String title,
         String content,
-        String category
-){}
+        String image,
+        String code,
+        List<String> tags
+) {}

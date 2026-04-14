@@ -15,6 +15,7 @@ import com.capstone.be.post.service.PostService;
 import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
@@ -26,75 +27,82 @@ public class PostController {
 
     private final PostService postService;
 
-    @Operation(summary = "게시물 작성",description = "게시물 작성 api")
+    @Operation(summary = "게시물 작성", description = "게시물 작성 api")
     @PostMapping
     public ResponseEntity<CommonResponse<PostCreateResponse>> createPost(
+            @AuthenticationPrincipal Long loginUserId,
             @RequestBody PostCreateRequest request
     ) {
-        return ResponseEntity.ok(CommonResponse.onSuccess(postService.createPost(request)));
+        return ResponseEntity.ok(CommonResponse.onSuccess(
+                postService.createPost(loginUserId, request)
+        ));
     }
 
-    @Operation(summary = "게시물 조회", description = "userId, category 조건으로 게시글을 조회합니다.")
+    @Operation(summary = "게시물 조회", description = "userId 조건으로 게시글을 조회합니다.")
     @GetMapping
     public ResponseEntity<CommonResponse<PageResponse<PostListResponse>>> getPosts(
             @RequestParam(required = false) Long userId,
-            @RequestParam(required = false) String category,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size
     ) {
         return ResponseEntity.ok(CommonResponse.onSuccess(
-                postService.getPosts(userId, category, page, size)
+                postService.getPosts(userId, page, size)
         ));
     }
 
     @Operation(summary = "게시물 상세 조회", description = "게시물 ID로 상세 정보를 조회합니다.")
     @GetMapping("/{postId}")
     public ResponseEntity<CommonResponse<PostDetailResponse>> getPostDetail(
+            @AuthenticationPrincipal Long loginUserId,
             @PathVariable Long postId
     ) {
         return ResponseEntity.ok(CommonResponse.onSuccess(
-                postService.getPostDetail(postId)
+                postService.getPostDetail(postId, loginUserId)
         ));
     }
 
-    @Operation(summary = "게시물 수정",description = "게시물 수정 api")
+    @Operation(summary = "게시물 수정", description = "게시물 수정 api")
     @PatchMapping("/{postId}")
     public ResponseEntity<CommonResponse<PostUpdateResponse>> updatePost(
+            @AuthenticationPrincipal Long loginUserId,
             @PathVariable Long postId,
             @RequestBody PostUpdateRequest request
     ) {
         return ResponseEntity.ok(CommonResponse.onSuccess(
-                postService.updatePost(postId, request)
+                postService.updatePost(loginUserId, postId, request)
         ));
     }
 
     @Operation(summary = "게시물 삭제", description = "게시물 삭제 api")
     @DeleteMapping("/{postId}")
     public ResponseEntity<CommonResponse<PostDeleteResponse>> deletePost(
+            @AuthenticationPrincipal Long loginUserId,
             @PathVariable Long postId
     ) {
         return ResponseEntity.ok(CommonResponse.onSuccess(
-                postService.deletePost(postId)
+                postService.deletePost(loginUserId, postId)
         ));
     }
 
     @Operation(summary = "게시물 좋아요", description = "게시물 좋아요 api")
     @PostMapping("/{postId}/likes")
     public ResponseEntity<CommonResponse<PostLikeResponse>> likePost(
+            @AuthenticationPrincipal Long loginUserId,
             @PathVariable Long postId
     ) {
         return ResponseEntity.ok(CommonResponse.onSuccess(
-                postService.likePost(postId)
+                postService.likePost(loginUserId, postId)
         ));
     }
 
     @Operation(summary = "게시물 좋아요 취소", description = "게시물 좋아요 취소 api")
     @DeleteMapping("/{postId}/likes")
     public ResponseEntity<CommonResponse<PostLikeResponse>> unlikePost(
+            @AuthenticationPrincipal Long loginUserId,
             @PathVariable Long postId
     ) {
         return ResponseEntity.ok(CommonResponse.onSuccess(
-                postService.unlikePost(postId)
+                postService.unlikePost(loginUserId, postId)
         ));
     }
 
@@ -102,14 +110,11 @@ public class PostController {
     @PostMapping("/{postId}/shares")
     public ResponseEntity<CommonResponse<PostShareResponse>> sharePost(
             @PathVariable Long postId,
-            @RequestBody PostShareRequest postShareReqDTO
+            @RequestBody PostShareRequest request
     ) {
-        PostShareResponse result = new PostShareResponse(
-                postId,
-                postShareReqDTO.chatRoomId(),
-                true
-        );
-        return ResponseEntity.ok(CommonResponse.onSuccess(result));
+        return ResponseEntity.ok(CommonResponse.onSuccess(
+                postService.sharePost(postId, request)
+        ));
     }
 
     @Operation(summary = "댓글 작성", description = "댓글 작성 api")

@@ -1,7 +1,7 @@
 package com.capstone.be.post.entity;
 
-import com.capstone.be.user.domain.User;
 import com.capstone.be.global.entity.BaseEntity;
+import com.capstone.be.user.domain.User;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -17,25 +17,31 @@ import lombok.NoArgsConstructor;
 public class Post extends BaseEntity {
 
     @Column(nullable = false)
-    String title;
+    private String title;
 
-    @Column(nullable = false)
-    String content;
+    @Column(nullable = false, columnDefinition = "TEXT")
+    private String content;
 
-    String image;
+    private String image;
 
-    String code;
-
-    @Builder.Default
-    @Column(nullable = false)
-    int likes = 0;
+    private String code;
 
     @Builder.Default
     @Column(nullable = false)
-    int shares = 0;
+    private int likes = 0;
+
+    @Builder.Default
+    @Column(nullable = false)
+    private int shares = 0;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
+    public void update(String title, String content, String image, String code) {
+        if (title != null) this.title = title;
+        if (content != null) this.content = content;
+        if (image != null) this.image = image;
+        if (code != null) this.code = code;
+    }
 }
