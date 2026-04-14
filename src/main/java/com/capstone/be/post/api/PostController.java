@@ -11,30 +11,27 @@ import com.capstone.be.post.api.dto.res.comment.CommentCreateResponse;
 import com.capstone.be.post.api.dto.res.comment.CommentDeleteResponse;
 import com.capstone.be.post.api.dto.res.comment.CommentUpdateResponse;
 import com.capstone.be.post.api.dto.res.post.*;
+import com.capstone.be.post.service.PostService;
 import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.Parameter;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageImpl;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
-import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/posts")
 public class PostController {
 
+    private final PostService postService;
+
     @Operation(summary = "게시물 작성",description = "게시물 작성 api")
     @PostMapping
     public ResponseEntity<CommonResponse<PostCreateResponse>> createPost(
-            @RequestBody PostCreateRequest postCreateReqDTO
+            @RequestBody PostCreateRequest request
     ) {
-        PostCreateResponse result = new PostCreateResponse(1L);
-        return ResponseEntity.ok(CommonResponse.onSuccess(result));
+        return ResponseEntity.ok(CommonResponse.onSuccess(postService.createPost(request)));
     }
 
     @Operation(summary = "게시물 조회", description = "userId, category 조건으로 게시글을 조회합니다.")
@@ -45,74 +42,30 @@ public class PostController {
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size
     ) {
-        List<PostListResponse> posts = List.of(
-                new PostListResponse(
-                        1L,
-                        "게시글 제목1",
-                        "게시글 내용 미리보기1",
-                        userId != null ? "user_" + userId : "작성자1",
-                        category != null ? category : "BACKEND",
-                        5,
-                        3,
-                        LocalDateTime.now()
-                ),
-                new PostListResponse(
-                        2L,
-                        "게시글 제목2",
-                        "게시글 내용 미리보기2",
-                        userId != null ? "user_" + userId : "작성자2",
-                        category != null ? category : "AI",
-                        7,
-                        1,
-                        LocalDateTime.now()
-                )
-        );
-
-        Page<PostListResponse> postPage = new PageImpl<>(
-                posts,
-                PageRequest.of(page, size),
-                posts.size()
-        );
-
-        // post -> postdetailDTO 변환
-        PageResponse<PostListResponse> result = PageResponse.of(postPage, post -> post);
-
-        return ResponseEntity.ok(CommonResponse.onSuccess(result));
+        return ResponseEntity.ok(CommonResponse.onSuccess(
+                postService.getPosts(userId, category, page, size)
+        ));
     }
-
 
     @Operation(summary = "게시물 상세 조회", description = "게시물 ID로 상세 정보를 조회합니다.")
     @GetMapping("/{postId}")
     public ResponseEntity<CommonResponse<PostDetailResponse>> getPostDetail(
-            @Parameter(description = "게시물 ID", example = "1")
             @PathVariable Long postId
     ) {
-        PostDetailResponse result = new PostDetailResponse(
-                postId,
-                "게시글 제목",
-                "게시글 상세 내용입니다.",
-                "image Link",
-                "code",
-                5,
-                15,
-                3,
-                false,
-                "작성자",
-                List.of("tag1","tag2"),
-                List.of("comment1","comment2"),
-                LocalDateTime.now()
-        );
-        return ResponseEntity.ok(CommonResponse.onSuccess(result));
+        return ResponseEntity.ok(CommonResponse.onSuccess(
+                postService.getPostDetail(postId)
+        ));
     }
 
     @Operation(summary = "게시물 수정",description = "게시물 수정 api")
     @PatchMapping("/{postId}")
     public ResponseEntity<CommonResponse<PostUpdateResponse>> updatePost(
             @PathVariable Long postId,
-            @RequestBody PostUpdateRequest postUpdateReqDTO
+            @RequestBody PostUpdateRequest request
     ) {
-        PostUpdateResponse result = new PostUpdateResponse(postId);
-        return ResponseEntity.ok(CommonResponse.onSuccess(result));
+        return ResponseEntity.ok(CommonResponse.onSuccess(
+                postService.updatePost(postId, request)
+        ));
     }
 
     @Operation(summary = "게시물 삭제", description = "게시물 삭제 api")
@@ -120,8 +73,9 @@ public class PostController {
     public ResponseEntity<CommonResponse<PostDeleteResponse>> deletePost(
             @PathVariable Long postId
     ) {
-        PostDeleteResponse result = new PostDeleteResponse(postId);
-        return ResponseEntity.ok(CommonResponse.onSuccess(result));
+        return ResponseEntity.ok(CommonResponse.onSuccess(
+                postService.deletePost(postId)
+        ));
     }
 
     @Operation(summary = "게시물 좋아요", description = "게시물 좋아요 api")
@@ -129,8 +83,9 @@ public class PostController {
     public ResponseEntity<CommonResponse<PostLikeResponse>> likePost(
             @PathVariable Long postId
     ) {
-        PostLikeResponse result = new PostLikeResponse(postId, true, 6);
-        return ResponseEntity.ok(CommonResponse.onSuccess(result));
+        return ResponseEntity.ok(CommonResponse.onSuccess(
+                postService.likePost(postId)
+        ));
     }
 
     @Operation(summary = "게시물 좋아요 취소", description = "게시물 좋아요 취소 api")
@@ -138,8 +93,9 @@ public class PostController {
     public ResponseEntity<CommonResponse<PostLikeResponse>> unlikePost(
             @PathVariable Long postId
     ) {
-        PostLikeResponse result = new PostLikeResponse(postId, false, 5);
-        return ResponseEntity.ok(CommonResponse.onSuccess(result));
+        return ResponseEntity.ok(CommonResponse.onSuccess(
+                postService.unlikePost(postId)
+        ));
     }
 
     @Operation(summary = "게시물 공유", description = "게시물을 채팅방으로 공유합니다.")
