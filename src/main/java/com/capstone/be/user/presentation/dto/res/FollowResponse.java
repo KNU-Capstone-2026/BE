@@ -1,4 +1,4 @@
-package com.capstone.be.user.dto.res;
+package com.capstone.be.user.presentation.dto.res;
 
 public record FollowResponse(
 
