@@ -10,12 +10,10 @@ import com.capstone.be.project.infrastructure.ProjectRepository;
 import com.capstone.be.project.infrastructure.ProjectUserRepository;
 import com.capstone.be.project.presentation.dto.req.ProjectRequest;
 import com.capstone.be.project.presentation.dto.res.ProjectDetailResponse;
-import com.capstone.be.project.presentation.dto.res.ProjectResponse;
 import com.capstone.be.user.domain.User;
 import com.capstone.be.user.domain.enums.Part;
 import com.capstone.be.user.infrastructure.UserRepository;
 import lombok.RequiredArgsConstructor;
-import org.hibernate.dialect.function.PostgreSQLTruncRoundFunction;
 import org.springframework.stereotype.Service;
 
 import java.util.HashMap;
@@ -60,6 +58,15 @@ public class ProjectCommandServiceImpl implements ProjectCommandService {
     @Override
     public void deleteProject(Long projectId, Long userId) {
 
+        User user = getUser(userId);
+
+        Project project = getProject(projectId);
+
+        validateCreator(project, user);
+
+        projectUserRepository.deleteByProjectId(projectId);
+
+        projectRepository.delete(project);
     }
 
 
@@ -106,7 +113,7 @@ public class ProjectCommandServiceImpl implements ProjectCommandService {
     //  =======================
 
     private void validateCreator(Project project, User user) {
-        if(project.getCreator().equals(user))
+        if(!project.getCreator().equals(user))
             throw new BusinessException(ProjectErrorCode.INVALID_CREATOR);
     }
 

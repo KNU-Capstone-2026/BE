@@ -10,4 +10,6 @@ public interface ProjectUserRepository extends JpaRepository<ProjectUser, Long> 
 
     long countByProjectIdAndPart(Long projectId, Part part);
 
+    void deleteByProjectId(Long projectId);
+
 }
