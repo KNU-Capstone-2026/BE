@@ -1,4 +1,4 @@
-package com.capstone.be.post.dto.req.post;
+package com.capstone.be.post.api.dto.req.post;
 
 public record PostUpdateRequest(
     String title,

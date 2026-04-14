@@ -1,16 +1,16 @@
-package com.capstone.be.post.controller;
+package com.capstone.be.post.api;
 
 import com.capstone.be.global.api.response.CommonResponse;
 import com.capstone.be.global.api.response.PageResponse;
-import com.capstone.be.post.dto.req.comment.CommentCreateRequest;
-import com.capstone.be.post.dto.req.comment.CommentUpdateRequest;
-import com.capstone.be.post.dto.req.post.PostCreateRequest;
-import com.capstone.be.post.dto.req.post.PostShareRequest;
-import com.capstone.be.post.dto.req.post.PostUpdateRequest;
-import com.capstone.be.post.dto.res.comment.CommentCreateResponse;
-import com.capstone.be.post.dto.res.comment.CommentDeleteResponse;
-import com.capstone.be.post.dto.res.comment.CommentUpdateResponse;
-import com.capstone.be.post.dto.res.post.*;
+import com.capstone.be.post.api.dto.req.comment.CommentCreateRequest;
+import com.capstone.be.post.api.dto.req.comment.CommentUpdateRequest;
+import com.capstone.be.post.api.dto.req.post.PostCreateRequest;
+import com.capstone.be.post.api.dto.req.post.PostShareRequest;
+import com.capstone.be.post.api.dto.req.post.PostUpdateRequest;
+import com.capstone.be.post.api.dto.res.comment.CommentCreateResponse;
+import com.capstone.be.post.api.dto.res.comment.CommentDeleteResponse;
+import com.capstone.be.post.api.dto.res.comment.CommentUpdateResponse;
+import com.capstone.be.post.api.dto.res.post.*;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import lombok.RequiredArgsConstructor;
