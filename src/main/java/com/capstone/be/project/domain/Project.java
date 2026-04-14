@@ -63,6 +63,20 @@ public class Project extends BaseEntity {
                 .build();
     }
 
+    public int updateProject(ProjectRequest request, User user) {
+        Map<Part, Integer> members = request.maxCount();
+
+        this.projectName = request.projectName();
+        this.description = request.description();
+        this.maxBeMembers = members.get(Part.BACKEND);
+        this.maxFeMembers = members.get(Part.FRONTEND);
+        this.maxDeMembers = members.get(Part.DESIGN);
+        this.maxPmMembers = members.get(Part.PM);
+        this.status = ProjectStatus.IN_PROGRESS;
+        this.creator = user;
+        return members.get(Part.BACKEND);
+    }
+
     public int getMaxMemberByPart(Part part) {
         return switch (part) {
             case PM -> this.maxPmMembers;
