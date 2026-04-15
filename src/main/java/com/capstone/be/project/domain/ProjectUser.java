@@ -25,15 +25,7 @@ import lombok.NoArgsConstructor;
 public class ProjectUser extends BaseEntity {
 
     @Column(nullable = false)
-    private String motivation;
-
-    @Column(nullable = false)
     private Part part;
-
-    @Builder.Default
-    @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
-    private ProjectApplicationStatus status = ProjectApplicationStatus.PENDING;
 
     @Builder.Default
     @Column(nullable = false)
