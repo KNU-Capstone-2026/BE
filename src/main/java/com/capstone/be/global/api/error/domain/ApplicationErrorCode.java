@@ -1,0 +1,25 @@
+package com.capstone.be.global.api.error.domain;
+
+import com.capstone.be.global.api.error.BaseErrorCode;
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+
+
+@Getter
+@RequiredArgsConstructor
+public enum ApplicationErrorCode implements BaseErrorCode {
+
+    NOT_FOUND_APPLICATION(
+            HttpStatus.NOT_FOUND,
+            "A404_0",
+            "해당 신청서를 찾을 수 없습니다."
+    );
+
+
+    private final HttpStatus status;
+    private final String code;     // 내부 에러 코드 [첫 글자 : 도메인][ 2~4 글자 : 오류코드 ][나머지 : 오류 구분 번호]
+    private final String message;  // 사용자 노출 메시지
+
+
+}
