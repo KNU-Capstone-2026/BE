@@ -1,6 +1,8 @@
 package com.capstone.be.project.presentation.dto.res;
 
+import com.capstone.be.project.domain.Application;
 import com.capstone.be.project.domain.enums.ProjectApplicationStatus;
+import com.capstone.be.user.domain.User;
 import com.capstone.be.user.domain.enums.Part;
 
 import java.time.LocalDateTime;
@@ -9,7 +11,7 @@ public record ApplicationDetailResponse (
 
         Long applicationId,
 
-        String nickName,
+        Long userId,
 
         String motivation,
 
@@ -21,4 +23,14 @@ public record ApplicationDetailResponse (
 
 
 ){
+    public static ApplicationDetailResponse of(Application application, Long userId) {
+        return new ApplicationDetailResponse(
+                application.getId(),
+                userId,
+                application.getMotivation(),
+                application.getPart(),
+                application.getCreatedAt(),
+                application.getStatus()
+        );
+    }
 }

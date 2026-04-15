@@ -10,6 +10,11 @@ import org.springframework.http.HttpStatus;
 @RequiredArgsConstructor
 public enum ApplicationErrorCode implements BaseErrorCode {
 
+    FORBIDDEN_APPLICATION_USER(
+            HttpStatus.FORBIDDEN,
+            "G403_0",
+            "해당 신청서에 접근 권한이 없는 유저입니다."
+    ),
     NOT_FOUND_APPLICATION(
             HttpStatus.NOT_FOUND,
             "A404_0",
