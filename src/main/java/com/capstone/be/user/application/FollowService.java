@@ -1,6 +1,6 @@
 package com.capstone.be.user.application;
 
-import com.capstone.be.global.api.error.GeneralErrorCode;
+import com.capstone.be.global.api.error.domain.GeneralErrorCode;
 import com.capstone.be.global.api.exception.BusinessException;
 import com.capstone.be.user.domain.Follower;
 import com.capstone.be.user.domain.User;
@@ -83,7 +83,7 @@ public class FollowService {
         List<FollowUserResponse> users = 
         followerRepository.findAllByFollowerId(userId).stream()
                 .map(follower -> follower.getFollowing())
-                .map(user -> toFollowUserResponse())
+                .map(user -> toFollowUserResponse(user))
                 .toList();
 
         return new FollowListResponse(userId, FOLLOWING_TYPE, users.size(), users);

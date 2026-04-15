@@ -1,6 +1,5 @@
 package com.capstone.be.user.application;
 
-import com.capstone.be.global.api.error.GeneralErrorCode;
 import com.capstone.be.global.api.exception.BusinessException;
 import com.capstone.be.user.presentation.dto.req.UserProfileRequest;
 import com.capstone.be.user.presentation.dto.res.UserProfileResponse;

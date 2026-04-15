@@ -13,6 +13,7 @@ public class ApplicationCommandServiceImpl implements ApplicationCommandService 
 
     @Override
     public ApplicationResponse createProjectApplication(Long projectId, ApplicationRequest request, Long userId) {
+
         return null;
     }
 
