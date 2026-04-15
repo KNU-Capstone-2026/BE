@@ -7,6 +7,7 @@ import com.capstone.be.project.domain.Project;
 import com.capstone.be.project.domain.enums.MemberCount;
 import com.capstone.be.project.infrastructure.ProjectRepository;
 import com.capstone.be.project.infrastructure.ProjectUserRepository;
+import com.capstone.be.project.infrastructure.dto.PartMembers;
 import com.capstone.be.project.presentation.dto.res.ProjectDetailResponse;
 import com.capstone.be.project.presentation.dto.res.ProjectResponse;
 import com.capstone.be.user.domain.enums.Part;
@@ -16,6 +17,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 @Service
@@ -61,18 +63,9 @@ public class ProjectQueryServiceImpl implements ProjectQueryService {
 
         Long projectId = project.getId();
 
-        Map<Part, MemberCount> members = new HashMap<>();
+        List<PartMembers> currentMembers = projectUserRepository.countGroupByProjectId(projectId);
 
-        for (Part part : Part.values()) {
-            long currentCount = projectUserRepository.countByProjectIdAndPart(projectId, part);
-
-            members.put(part, new MemberCount(
-                    project.getMaxMemberByPart(part),
-                    currentCount
-            ));
-        }
-
-        return members;
+        return MemberCount.toMap(project, currentMembers);
 
     }
 

@@ -8,6 +8,7 @@ import com.capstone.be.project.domain.Project;
 import com.capstone.be.project.domain.enums.MemberCount;
 import com.capstone.be.project.infrastructure.ProjectRepository;
 import com.capstone.be.project.infrastructure.ProjectUserRepository;
+import com.capstone.be.project.infrastructure.dto.PartMembers;
 import com.capstone.be.project.presentation.dto.req.ProjectRequest;
 import com.capstone.be.project.presentation.dto.res.ProjectDetailResponse;
 import com.capstone.be.user.domain.User;
@@ -17,6 +18,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 
@@ -88,23 +90,17 @@ public class ProjectCommandServiceImpl implements ProjectCommandService {
     }
 
     // 파트별 현재 인원 수 조회
-    private Long getMembersByPart(Long projectId, Part part) {
-        return projectUserRepository.countByProjectIdAndPart(projectId, part);
+    private List<PartMembers> getMembersByPart(Long projectId) {
+        return projectUserRepository.countGroupByProjectId(projectId);
     }
 
     // 최대 인원 및 현재 인원 맵 생성
     private Map<Part, MemberCount> createProjectMembers(Project project) {
 
-        Map<Part, MemberCount> members = new HashMap<>();
+        List<PartMembers> currentMembers = getMembersByPart(project.getId());
 
-        for(Part part : Part.values()) {
-            members.put(part,
-                    new MemberCount(project.getMaxMemberByPart(part),
-                            getMembersByPart(project.getId(), part))
-            );
-        }
+        return MemberCount.toMap(project, currentMembers);
 
-        return members;
     }
 
 
