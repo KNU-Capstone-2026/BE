@@ -22,4 +22,5 @@ public interface ProjectUserRepository extends JpaRepository<ProjectUser, Long> 
 
     void deleteByProjectId(Long projectId);
 
+    boolean existsByProjectIdAndUserId(Long projectId, Long userId);
 }

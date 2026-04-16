@@ -12,11 +12,7 @@ import org.springframework.http.HttpStatus;
 public enum ProjectErrorCode implements BaseErrorCode {
 
 
-        ALREADY_EXIST_PROJECT_USER(
-                HttpStatus.BAD_REQUEST,
-                "P400_0",
-                "해당 유저는 이미 해당 프로젝트에 존재합니다."
-        ),
+
         INVALID_CREATOR(
                 HttpStatus.FORBIDDEN,
                 "P403_0",

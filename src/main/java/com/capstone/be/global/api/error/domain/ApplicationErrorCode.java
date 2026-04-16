@@ -10,6 +10,12 @@ import org.springframework.http.HttpStatus;
 @RequiredArgsConstructor
 public enum ApplicationErrorCode implements BaseErrorCode {
 
+
+    ALREADY_EXIST_APPLICATION(
+            HttpStatus.BAD_REQUEST,
+            "P400_0",
+            "이미 해당 프로젝트에 작성한 신청서가 존재합니다."
+    ),
     FORBIDDEN_APPLICATION_USER(
             HttpStatus.FORBIDDEN,
             "G403_0",
