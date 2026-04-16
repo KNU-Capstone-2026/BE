@@ -12,11 +12,11 @@ public enum TestErrorCode implements BaseErrorCode {
 
     GENERAL_EXCEPTION(
             HttpStatus.BAD_REQUEST,
-            400,
+            "T400_0",
             "이거는 테스트");
 
     private final HttpStatus status;
-    private final int code;
+    private final String code;
     private final String message;
 
 }

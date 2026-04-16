@@ -61,28 +61,9 @@ public class ProjectQueryServiceImpl implements ProjectQueryService {
 
         Long projectId = project.getId();
 
-        Map<Part, MemberCount> members = new HashMap<>();
 
-        for (Part part : Part.values()) {
-            long currentCount = projectUserRepository.countByProjectIdAndPart(projectId, part);
-
-            members.put(part, new MemberCount(
-                    getMaxMemberByPart(project, part),
-                    currentCount
-            ));
-        }
-
-        return members;
 
     }
 
-    private int getMaxMemberByPart(Project project, Part part) {
-        return switch (part) {
-            case PM -> project.getMaxPmMembers();
-            case DESIGN -> project.getMaxDeMembers();
-            case FRONTEND -> project.getMaxFeMembers();
-            case BACKEND -> project.getMaxBeMembers();
-        };
-    }
 
 }
