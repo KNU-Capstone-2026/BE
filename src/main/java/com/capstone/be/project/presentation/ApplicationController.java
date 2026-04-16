@@ -99,10 +99,25 @@ public class ApplicationController {
         return ResponseEntity.ok(
                 CommonResponse.onSuccess(
                         applicationCommandService.updateProjectApplication(
-                                projectId, applicationId, request,userId
+                                projectId, applicationId, request, userId
                         )
                 )
         );
     }
 
+    @PatchMapping("/{projectId}/applications/{applicationId}/status")
+    public ResponseEntity<CommonResponse<ApplicationStatusResponse>> getProjectApplicationStatus(
+            @PathVariable Long projectId,
+            @PathVariable Long applicationId,
+            @RequestBody ApplicationStatusRequest request,
+            @AuthenticationPrincipal Long userId
+    ){
+        return ResponseEntity.ok(
+                CommonResponse.onSuccess(
+                        applicationCommandService.updateProjectApplicationStatus(
+                                projectId, applicationId, request, userId
+                        )
+                )
+        );
+    }
 }

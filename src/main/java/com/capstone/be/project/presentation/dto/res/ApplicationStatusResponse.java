@@ -1,5 +1,6 @@
 package com.capstone.be.project.presentation.dto.res;
 
+import com.capstone.be.project.domain.Application;
 import com.capstone.be.project.domain.enums.ProjectApplicationStatus;
 import com.capstone.be.user.domain.enums.Part;
 
@@ -15,4 +16,15 @@ public record ApplicationStatusResponse (
 
         LocalDateTime updateAt
 
-){ }
+){
+    public static ApplicationStatusResponse from (
+            Application application
+    ) {
+        return new ApplicationStatusResponse(
+                application.getUser().getId(),
+                application.getPart(),
+                application.getStatus(),
+                LocalDateTime.now()
+        );
+    }
+}

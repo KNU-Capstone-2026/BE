@@ -6,6 +6,9 @@ import com.capstone.be.global.api.error.domain.UserErrorCode;
 import com.capstone.be.global.api.exception.BusinessException;
 import com.capstone.be.project.domain.Application;
 import com.capstone.be.project.domain.Project;
+import com.capstone.be.project.domain.ProjectUser;
+import com.capstone.be.project.domain.enums.ProjectApplicationStatus;
+import com.capstone.be.project.domain.enums.ProjectRole;
 import com.capstone.be.project.infrastructure.ApplicationRepository;
 import com.capstone.be.project.infrastructure.ProjectRepository;
 import com.capstone.be.project.infrastructure.ProjectUserRepository;
@@ -69,8 +72,26 @@ public class ApplicationCommandServiceImpl implements ApplicationCommandService 
 
     }
 
+    @Override
+    public ApplicationStatusResponse updateProjectApplicationStatus(
+            Long projectId, Long applicationId, ApplicationStatusRequest request, Long userId
+    ) {
 
+        validateApplicationStatus(projectId, userId);
 
+        Application application = getApplication(applicationId);
+
+        validateAlreadyApplicationStatus(application);
+
+        application.updateApplicationStatus(request);
+
+        ProjectUser projectUser = ProjectUser.from(application);
+
+        projectUserRepository.save(projectUser);
+
+        return ApplicationStatusResponse.from(application);
+
+    }
 
 
     //  =======================
@@ -116,4 +137,19 @@ public class ApplicationCommandServiceImpl implements ApplicationCommandService 
             throw new BusinessException(ApplicationErrorCode.NOT_FOUND_APPLICATION);
         }
     }
+
+    // 해당 프로젝트 신청 승인 권한 여부
+    private void validateApplicationStatus(Long projectId, Long userId) {
+        if(projectUserRepository.existsByProjectIdAndUserIdAndRole(projectId, userId, ProjectRole.LEADER)){
+            throw new BusinessException(ApplicationErrorCode.FORBIDDEN_APPLICATION_USER);
+        }
+    }
+
+    // 해당 신청서 처리 마감 여부
+    private void validateAlreadyApplicationStatus(Application application) {
+        if(!application.getStatus().equals(ProjectApplicationStatus.PENDING)){
+            throw new BusinessException(ApplicationErrorCode.ALREADY_PROCESS_APPLICATION);
+        }
+    }
+
 }

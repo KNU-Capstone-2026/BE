@@ -39,4 +39,12 @@ public class ProjectUser extends BaseEntity {
     @JoinColumn(name = "project_id", nullable = false)
     private Project project;
 
+    public static ProjectUser from(Application application) {
+        return ProjectUser.builder()
+                .part(application.getPart())
+                .user(application.getUser())
+                .project(application.getProject())
+                .build();
+    }
+
 }

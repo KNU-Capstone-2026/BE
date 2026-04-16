@@ -16,6 +16,11 @@ public enum ApplicationErrorCode implements BaseErrorCode {
             "P400_0",
             "이미 해당 프로젝트에 작성한 신청서가 존재합니다."
     ),
+    ALREADY_PROCESS_APPLICATION(
+            HttpStatus.BAD_REQUEST,
+            "P400_1",
+            "이미 처리된 신청서입니다."
+    ),
     FORBIDDEN_APPLICATION_USER(
             HttpStatus.FORBIDDEN,
             "G403_0",

@@ -3,6 +3,7 @@ package com.capstone.be.project.domain;
 import com.capstone.be.global.entity.BaseEntity;
 import com.capstone.be.project.domain.enums.ProjectApplicationStatus;
 import com.capstone.be.project.presentation.dto.req.ApplicationRequest;
+import com.capstone.be.project.presentation.dto.req.ApplicationStatusRequest;
 import com.capstone.be.user.domain.User;
 import com.capstone.be.user.domain.enums.Part;
 import jakarta.persistence.*;
@@ -56,7 +57,10 @@ public class Application extends BaseEntity {
     public void updateApplication(ApplicationRequest request) {
         this.motivation = request.motivation();
         this.part = request.part();
+    }
 
+    public void updateApplicationStatus(ApplicationStatusRequest request) {
+        this.status = request.status();
     }
 
 }

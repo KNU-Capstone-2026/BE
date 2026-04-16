@@ -11,4 +11,6 @@ public interface ApplicationCommandService {
     void deleteProjectApplication(Long applicationId, Long userId);
 
     ApplicationResponse updateProjectApplication(Long projectId, Long applicationId, ApplicationRequest request, Long userId);
+
+    ApplicationStatusResponse updateProjectApplicationStatus(Long projectId, Long applicationId, ApplicationStatusRequest request, Long userId);
 }
