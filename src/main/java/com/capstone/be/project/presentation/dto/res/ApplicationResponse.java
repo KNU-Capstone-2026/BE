@@ -27,6 +27,6 @@ public record ApplicationResponse(
                 application.getPart(),
                 application.getCreatedAt(),
                 application.getStatus()
-        )
+        );
     }
 }
