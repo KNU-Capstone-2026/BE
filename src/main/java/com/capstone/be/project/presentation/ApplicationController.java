@@ -10,6 +10,7 @@ import com.capstone.be.project.presentation.dto.res.ApplicationDetailResponse;
 import com.capstone.be.project.presentation.dto.res.ApplicationResponse;
 import com.capstone.be.project.presentation.dto.res.ApplicationStatusResponse;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -27,12 +28,13 @@ public class ApplicationController {
     @GetMapping("/{projectId}/applications")
     public ResponseEntity<CommonResponse<PageResponse<ApplicationResponse>>> getAllProjectApplications(
             @PathVariable Long projectId,
-            @AuthenticationPrincipal Long userId
+            @AuthenticationPrincipal Long userId,
+            Pageable pageable
     ){
         return ResponseEntity.ok(
                 CommonResponse.onSuccess(
                         applicationQueryService.getAllProjectApplications(
-                                projectId, userId
+                                projectId, userId, pageable
                         )
                 )
         );

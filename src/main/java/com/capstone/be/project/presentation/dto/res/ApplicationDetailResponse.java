@@ -23,7 +23,7 @@ public record ApplicationDetailResponse (
 
 
 ){
-    public static ApplicationDetailResponse of(Application application, Long userId) {
+    public static ApplicationDetailResponse from(Application application, Long userId) {
         return new ApplicationDetailResponse(
                 application.getId(),
                 userId,

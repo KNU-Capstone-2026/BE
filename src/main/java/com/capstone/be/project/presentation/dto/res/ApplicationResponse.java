@@ -20,10 +20,10 @@ public record ApplicationResponse(
 
 )
 {
-    public static ApplicationResponse from(Application application, String nickName) {
+    public static ApplicationResponse from(Application application) {
         return new ApplicationResponse(
                 application.getId(),
-                nickName,
+                application.getUser().getNickName(),
                 application.getPart(),
                 application.getCreatedAt(),
                 application.getStatus()
