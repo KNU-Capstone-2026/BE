@@ -2,7 +2,6 @@ package com.capstone.be.project.application;
 
 import com.capstone.be.global.api.error.domain.ApplicationErrorCode;
 import com.capstone.be.global.api.error.domain.ProjectErrorCode;
-import com.capstone.be.global.api.error.domain.UserErrorCode;
 import com.capstone.be.global.api.exception.BusinessException;
 import com.capstone.be.global.api.response.PageResponse;
 import com.capstone.be.project.domain.Application;
@@ -11,8 +10,6 @@ import com.capstone.be.project.infrastructure.ApplicationRepository;
 import com.capstone.be.project.infrastructure.ProjectRepository;
 import com.capstone.be.project.presentation.dto.res.ApplicationDetailResponse;
 import com.capstone.be.project.presentation.dto.res.ApplicationResponse;
-import com.capstone.be.user.domain.User;
-import com.capstone.be.user.infrastructure.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -25,7 +22,6 @@ public class ApplicationQueryServiceImpl implements ApplicationQueryService {
 
     private final ApplicationRepository applicationRepository;
     private final ProjectRepository projectRepository;
-    private final UserRepository userRepository;
 
     @Override
     public PageResponse<ApplicationResponse> getAllProjectApplications(Long projectId, Long userId, Pageable pageable) {
@@ -65,14 +61,6 @@ public class ApplicationQueryServiceImpl implements ApplicationQueryService {
                         () -> new BusinessException(ProjectErrorCode.NOT_FOUND_PROJECT)
                 );
     }
-
-    private User getUser(Long userId) {
-        return userRepository.findById(userId)
-                .orElseThrow(
-                        () -> new BusinessException(UserErrorCode.NOT_FOUND_USER)
-                );
-    }
-
 
 
     //  =======================
