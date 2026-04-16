@@ -43,7 +43,11 @@ public class ApplicationCommandServiceImpl implements ApplicationCommandService 
     }
 
     @Override
-    public void deleteProjectApplication(Long projectId, Long applicationId, Long userId) {
+    public void deleteProjectApplication(Long applicationId, Long userId) {
+
+        validateApplication(applicationId);
+
+        applicationRepository.deleteById(applicationId);
 
     }
 
@@ -73,13 +77,22 @@ public class ApplicationCommandServiceImpl implements ApplicationCommandService 
     }
 
 
+
     //  =======================
     //  ====     VALID     ====
     //  =======================
 
+    // 해당 프로젝트에 작성한 신청서 존재 여부
     private void validateAlreadyApplication(Long userId, Long projectId) {
         if(!projectUserRepository.existsByProjectIdAndUserId(projectId, userId)) {
             throw new BusinessException(ApplicationErrorCode.ALREADY_EXIST_APPLICATION);
+        }
+    }
+
+    // 해당 신청서 존재 여부
+    private void validateApplication(Long applicationId) {
+        if(!applicationRepository.existsById(applicationId)) {
+            throw new BusinessException(ApplicationErrorCode.NOT_FOUND_APPLICATION);
         }
     }
 }

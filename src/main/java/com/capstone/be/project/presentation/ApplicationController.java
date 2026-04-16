@@ -82,7 +82,7 @@ public class ApplicationController {
     ){
 
         applicationCommandService.deleteProjectApplication(
-                projectId, applicationId, userId
+                applicationId, userId
         );
 
         return ResponseEntity.noContent().build();
