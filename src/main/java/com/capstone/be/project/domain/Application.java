@@ -53,4 +53,10 @@ public class Application extends BaseEntity {
 
     }
 
+    public void updateApplication(ApplicationRequest request) {
+        this.motivation = request.motivation();
+        this.part = request.part();
+
+    }
+
 }

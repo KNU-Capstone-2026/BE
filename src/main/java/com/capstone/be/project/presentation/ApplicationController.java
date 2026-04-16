@@ -89,11 +89,11 @@ public class ApplicationController {
     }
 
 
-    @PatchMapping("/{projectId}/applications/{applicationId}/status")
-    public ResponseEntity<CommonResponse<ApplicationStatusResponse>> updateProjectApplication(
+    @PatchMapping("/{projectId}/applications/{applicationId}")
+    public ResponseEntity<CommonResponse<ApplicationResponse>> updateProjectApplication(
             @PathVariable Long projectId,
             @PathVariable Long applicationId,
-            @RequestBody ApplicationStatusRequest request,
+            @RequestBody ApplicationRequest request,
             @AuthenticationPrincipal Long userId
     ){
         return ResponseEntity.ok(
@@ -104,4 +104,5 @@ public class ApplicationController {
                 )
         );
     }
+
 }

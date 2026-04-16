@@ -28,7 +28,9 @@ public class ApplicationCommandServiceImpl implements ApplicationCommandService 
     private final ProjectUserRepository projectUserRepository;
 
     @Override
-    public ApplicationResponse createProjectApplication(Long projectId, ApplicationRequest request, Long userId) {
+    public ApplicationResponse createProjectApplication(
+            Long projectId, ApplicationRequest request, Long userId
+    ) {
 
         validateAlreadyApplication(projectId, userId);
 
@@ -40,7 +42,9 @@ public class ApplicationCommandServiceImpl implements ApplicationCommandService 
         applicationRepository.save(application);
 
         return ApplicationResponse.from(application);
+
     }
+
 
     @Override
     public void deleteProjectApplication(Long applicationId, Long userId) {
@@ -51,10 +55,21 @@ public class ApplicationCommandServiceImpl implements ApplicationCommandService 
 
     }
 
+
     @Override
-    public ApplicationStatusResponse updateProjectApplication(Long projectId, Long applicationId, ApplicationStatusRequest request, Long userId) {
-        return null;
+    public ApplicationResponse updateProjectApplication(
+            Long projectId, Long applicationId, ApplicationRequest request, Long userId
+    ) {
+
+        Application application = getApplication(applicationId);
+
+        application.updateApplication(request);
+
+        return ApplicationResponse.from(application);
+
     }
+
+
 
 
 
@@ -76,6 +91,12 @@ public class ApplicationCommandServiceImpl implements ApplicationCommandService 
                 );
     }
 
+    private Application getApplication(Long applicationId) {
+        return applicationRepository.findById(applicationId)
+                .orElseThrow(
+                        () -> new BusinessException(ApplicationErrorCode.NOT_FOUND_APPLICATION)
+                );
+    }
 
 
     //  =======================
