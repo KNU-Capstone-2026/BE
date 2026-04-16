@@ -35,7 +35,7 @@ public class ApplicationCommandServiceImpl implements ApplicationCommandService 
             Long projectId, ApplicationRequest request, Long userId
     ) {
 
-        validateAlreadyApplication(projectId, userId);
+        validateExistsApplication(projectId, userId);
 
         User user = getUser(userId);
         Project project = getProject(projectId);
@@ -81,7 +81,7 @@ public class ApplicationCommandServiceImpl implements ApplicationCommandService 
 
         Application application = getApplication(applicationId);
 
-        validateAlreadyApplicationStatus(application);
+        validateExistsApplicationStatus(application);
 
         application.updateApplicationStatus(request);
 
@@ -125,7 +125,7 @@ public class ApplicationCommandServiceImpl implements ApplicationCommandService 
     //  =======================
 
     // 해당 프로젝트에 작성한 신청서 존재 여부
-    private void validateAlreadyApplication(Long userId, Long projectId) {
+    private void validateExistsApplication(Long userId, Long projectId) {
         if(!projectUserRepository.existsByProjectIdAndUserId(projectId, userId)) {
             throw new BusinessException(ApplicationErrorCode.ALREADY_EXIST_APPLICATION);
         }
@@ -140,13 +140,13 @@ public class ApplicationCommandServiceImpl implements ApplicationCommandService 
 
     // 해당 프로젝트 신청 승인 권한 여부
     private void validateApplicationStatus(Long projectId, Long userId) {
-        if(projectUserRepository.existsByProjectIdAndUserIdAndRole(projectId, userId, ProjectRole.LEADER)){
+        if(!projectUserRepository.existsByProjectIdAndUserIdAndRole(projectId, userId, ProjectRole.LEADER)){
             throw new BusinessException(ApplicationErrorCode.FORBIDDEN_APPLICATION_USER);
         }
     }
 
     // 해당 신청서 처리 마감 여부
-    private void validateAlreadyApplicationStatus(Application application) {
+    private void validateExistsApplicationStatus(Application application) {
         if(!application.getStatus().equals(ProjectApplicationStatus.PENDING)){
             throw new BusinessException(ApplicationErrorCode.ALREADY_PROCESS_APPLICATION);
         }
