@@ -1,9 +1,23 @@
 package com.capstone.be.project.application;
 
+import com.capstone.be.global.api.error.domain.ApplicationErrorCode;
+import com.capstone.be.global.api.error.domain.ProjectErrorCode;
+import com.capstone.be.global.api.error.domain.UserErrorCode;
+import com.capstone.be.global.api.exception.BusinessException;
+import com.capstone.be.project.domain.Application;
+import com.capstone.be.project.domain.Project;
+import com.capstone.be.project.domain.ProjectUser;
+import com.capstone.be.project.domain.enums.ProjectApplicationStatus;
+import com.capstone.be.project.domain.enums.ProjectRole;
+import com.capstone.be.project.infrastructure.ApplicationRepository;
+import com.capstone.be.project.infrastructure.ProjectRepository;
+import com.capstone.be.project.infrastructure.ProjectUserRepository;
 import com.capstone.be.project.presentation.dto.req.ApplicationRequest;
 import com.capstone.be.project.presentation.dto.req.ApplicationStatusRequest;
 import com.capstone.be.project.presentation.dto.res.ApplicationResponse;
 import com.capstone.be.project.presentation.dto.res.ApplicationStatusResponse;
+import com.capstone.be.user.domain.User;
+import com.capstone.be.user.infrastructure.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -11,19 +25,131 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class ApplicationCommandServiceImpl implements ApplicationCommandService {
 
-    @Override
-    public ApplicationResponse createProjectApplication(Long projectId, ApplicationRequest request, Long userId) {
+    private final ApplicationRepository applicationRepository;
+    private final UserRepository userRepository;
+    private final ProjectRepository projectRepository;
+    private final ProjectUserRepository projectUserRepository;
 
-        return null;
+    @Override
+    public ApplicationResponse createProjectApplication(
+            Long projectId, ApplicationRequest request, Long userId
+    ) {
+
+        validateExistsApplication(projectId, userId);
+
+        User user = getUser(userId);
+        Project project = getProject(projectId);
+
+        Application application = Application.from(request, user, project);
+
+        applicationRepository.save(application);
+
+        return ApplicationResponse.from(application);
+
+    }
+
+
+    @Override
+    public void deleteProjectApplication(Long applicationId, Long userId) {
+
+        validateApplication(applicationId);
+
+        applicationRepository.deleteById(applicationId);
+
+    }
+
+
+    @Override
+    public ApplicationResponse updateProjectApplication(
+            Long projectId, Long applicationId, ApplicationRequest request, Long userId
+    ) {
+
+        Application application = getApplication(applicationId);
+
+        application.updateApplication(request);
+
+        return ApplicationResponse.from(application);
+
     }
 
     @Override
-    public void deleteProjectApplication(Long projectId, Long applicationId, Long userId) {
+    public ApplicationStatusResponse updateProjectApplicationStatus(
+            Long projectId, Long applicationId, ApplicationStatusRequest request, Long userId
+    ) {
+
+        validateApplicationStatus(projectId, userId);
+
+        Application application = getApplication(applicationId);
+
+        validateExistsApplicationStatus(application);
+
+        application.updateApplicationStatus(request);
+
+        ProjectUser projectUser = ProjectUser.from(application);
+
+        projectUserRepository.save(projectUser);
+
+        return ApplicationStatusResponse.from(application);
 
     }
 
-    @Override
-    public ApplicationStatusResponse updateProjectApplication(Long projectId, Long applicationId, ApplicationStatusRequest request, Long userId) {
-        return null;
+
+    //  =======================
+    //  ===     PRIVATE     ===
+    //  =======================
+
+    private Project getProject(Long projectId) {
+        return projectRepository.findById(projectId)
+                .orElseThrow(
+                        () -> new BusinessException(ProjectErrorCode.NOT_FOUND_PROJECT)
+                );
     }
+
+    private User getUser(Long userId) {
+        return userRepository.findById(userId)
+                .orElseThrow(
+                        () -> new BusinessException(UserErrorCode.NOT_FOUND_USER)
+                );
+    }
+
+    private Application getApplication(Long applicationId) {
+        return applicationRepository.findById(applicationId)
+                .orElseThrow(
+                        () -> new BusinessException(ApplicationErrorCode.NOT_FOUND_APPLICATION)
+                );
+    }
+
+
+    //  =======================
+    //  ====     VALID     ====
+    //  =======================
+
+    // 해당 프로젝트에 작성한 신청서 존재 여부
+    private void validateExistsApplication(Long userId, Long projectId) {
+        if(!projectUserRepository.existsByProjectIdAndUserId(projectId, userId)) {
+            throw new BusinessException(ApplicationErrorCode.ALREADY_EXIST_APPLICATION);
+        }
+    }
+
+    // 해당 신청서 존재 여부
+    private void validateApplication(Long applicationId) {
+        if(!applicationRepository.existsById(applicationId)) {
+            throw new BusinessException(ApplicationErrorCode.NOT_FOUND_APPLICATION);
+        }
+    }
+
+    // 해당 프로젝트 신청 승인 권한 여부
+    private void validateApplicationStatus(Long projectId, Long userId) {
+        if(!projectUserRepository.existsByProjectIdAndUserIdAndRole(projectId, userId, ProjectRole.LEADER)){
+            throw new BusinessException(ApplicationErrorCode.FORBIDDEN_APPLICATION_USER);
+        }
+    }
+
+    // 해당 신청서 처리 마감 여부
+    private void validateExistsApplicationStatus(Application application) {
+        if(!application.getStatus().equals(ProjectApplicationStatus.PENDING)){
+            throw new BusinessException(ApplicationErrorCode.ALREADY_PROCESS_APPLICATION);
+        }
+    }
+
 }

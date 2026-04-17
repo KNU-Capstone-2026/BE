@@ -11,9 +11,11 @@ import org.springframework.http.HttpStatus;
 @RequiredArgsConstructor
 public enum ProjectErrorCode implements BaseErrorCode {
 
+
+
         INVALID_CREATOR(
-                HttpStatus.BAD_REQUEST,
-                "P400_0",
+                HttpStatus.FORBIDDEN,
+                "P403_0",
                 "해당 유저는 프로젝트 관리자가 아닙니다."
         ),
 
