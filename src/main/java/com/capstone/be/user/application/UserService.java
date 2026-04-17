@@ -2,7 +2,7 @@ package com.capstone.be.user.application;
 
 import com.capstone.be.global.api.error.domain.UserErrorCode;
 import com.capstone.be.global.api.exception.BusinessException;
-import com.capstone.be.user.application.dto.UserProfileCommand;
+import com.capstone.be.user.application.dto.command.UserProfileCommand;
 import com.capstone.be.user.domain.repository.UserRepository;
 import com.capstone.be.user.presentation.dto.res.UserProfileResponse;
 import com.capstone.be.user.domain.entity.User;

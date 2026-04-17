@@ -1,7 +1,7 @@
 package com.capstone.be.user.presentation;
 
 import com.capstone.be.user.application.UserService;
-import com.capstone.be.user.application.dto.UserProfileCommand;
+import com.capstone.be.user.application.dto.command.UserProfileCommand;
 import com.capstone.be.user.presentation.dto.req.UserProfileRequest;
 import com.capstone.be.global.api.response.CommonResponse;
 import com.capstone.be.user.presentation.dto.res.UserProfileResponse;

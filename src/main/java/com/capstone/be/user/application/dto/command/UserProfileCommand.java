@@ -1,4 +1,4 @@
-package com.capstone.be.user.application.dto;
+package com.capstone.be.user.application.dto.command;
 
 import com.capstone.be.user.domain.enums.Part;
 import com.capstone.be.user.presentation.dto.req.UserProfileRequest;

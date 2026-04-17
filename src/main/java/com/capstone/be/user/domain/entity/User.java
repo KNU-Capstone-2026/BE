@@ -1,6 +1,6 @@
 package com.capstone.be.user.domain.entity;
 
-import com.capstone.be.user.application.dto.UserProfileCommand;
+import com.capstone.be.user.application.dto.command.UserProfileCommand;
 import com.capstone.be.user.domain.enums.Part;
 import com.capstone.be.user.domain.enums.UserRole;
 import com.capstone.be.global.entity.BaseEntity;
