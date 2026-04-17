@@ -5,7 +5,7 @@ import com.capstone.be.global.api.exception.BusinessException;
 import com.capstone.be.user.domain.entity.Follower;
 import com.capstone.be.user.domain.entity.User;
 import com.capstone.be.user.infrastructure.FollowerRepository;
-import com.capstone.be.user.infrastructure.UserRepository;
+import com.capstone.be.user.infrastructure.UserJpaRepository;
 import com.capstone.be.user.presentation.dto.res.FollowListResponse;
 import com.capstone.be.user.presentation.dto.res.FollowResponse;
 import com.capstone.be.user.presentation.dto.res.FollowUserResponse;
@@ -23,7 +23,7 @@ public class FollowService {
     private static final String FOLLOWING_TYPE = "followings";
     private static final String FOLLOWER_TYPE = "followers";
 
-    private final UserRepository userRepository;
+    private final UserJpaRepository userRepository;
     private final FollowerRepository followerRepository;
 
     @Transactional

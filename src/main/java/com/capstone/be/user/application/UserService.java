@@ -4,7 +4,7 @@ import com.capstone.be.global.api.exception.BusinessException;
 import com.capstone.be.user.presentation.dto.req.UserProfileRequest;
 import com.capstone.be.user.presentation.dto.res.UserProfileResponse;
 import com.capstone.be.user.domain.entity.User;
-import com.capstone.be.user.infrastructure.UserRepository;
+import com.capstone.be.user.infrastructure.UserJpaRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -13,7 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class UserService {
 
-    private final UserRepository userRepository;
+    private final UserJpaRepository userRepository;
 
 //    private final ApplicationEventPublisher eventPublisher;
 
