@@ -1,13 +1,13 @@
-package com.capstone.be.chat.controller;
+package com.capstone.be.chat.presentation;
 
-import com.capstone.be.chat.dto.req.ChatRoomCreateRequest;
-import com.capstone.be.chat.dto.res.ChatMessageListResponse;
-import com.capstone.be.chat.dto.res.ChatMessageResponse;
-import com.capstone.be.chat.dto.res.ChatRoomCreateResponse;
-import com.capstone.be.chat.dto.res.ChatRoomParticipantResponse;
-import com.capstone.be.chat.dto.res.ChatRoomSummaryResponse;
-import com.capstone.be.chat.enums.ChatRoomType;
-import com.capstone.be.chat.enums.ChatType;
+import com.capstone.be.chat.presentation.dto.req.ChatRoomCreateRequest;
+import com.capstone.be.chat.presentation.dto.res.ChatMessageListResponse;
+import com.capstone.be.chat.presentation.dto.res.ChatMessageResponse;
+import com.capstone.be.chat.presentation.dto.res.ChatRoomCreateResponse;
+import com.capstone.be.chat.presentation.dto.res.ChatRoomParticipantResponse;
+import com.capstone.be.chat.presentation.dto.res.ChatRoomSummaryResponse;
+import com.capstone.be.chat.domain.enums.ChatRoomType;
+import com.capstone.be.chat.domain.enums.ChatType;
 import com.capstone.be.global.api.response.CommonResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;

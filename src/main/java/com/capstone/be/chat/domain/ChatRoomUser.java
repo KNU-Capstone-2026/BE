@@ -1,4 +1,4 @@
-package com.capstone.be.chat.entity;
+package com.capstone.be.chat.domain;
 
 import com.capstone.be.user.domain.User;
 import com.capstone.be.global.entity.BaseEntity;

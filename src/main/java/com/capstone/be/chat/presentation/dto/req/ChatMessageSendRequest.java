@@ -1,6 +1,6 @@
-package com.capstone.be.chat.dto.req;
+package com.capstone.be.chat.presentation.dto.req;
 
-import com.capstone.be.chat.enums.ChatType;
+import com.capstone.be.chat.domain.enums.ChatType;
 
 public record ChatMessageSendRequest(
 

@@ -1,7 +1,7 @@
-package com.capstone.be.chat.entity;
+package com.capstone.be.chat.domain;
 
-import com.capstone.be.chat.enums.ChatType;
 import com.capstone.be.user.domain.User;
+import com.capstone.be.chat.domain.enums.ChatType;
 import com.capstone.be.global.entity.BaseEntity;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;

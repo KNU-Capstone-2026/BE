@@ -1,10 +1,11 @@
-package com.capstone.be.chat.controller;
+package com.capstone.be.chat.presentation;
 
-import com.capstone.be.chat.dto.req.ChatMessageReadRequest;
-import com.capstone.be.chat.dto.req.ChatMessageSendRequest;
-import com.capstone.be.chat.dto.res.ChatMessageReadResponse;
-import com.capstone.be.chat.dto.res.ChatMessageSendResponse;
-import com.capstone.be.chat.enums.ChatType;
+import com.capstone.be.chat.domain.enums.ChatType;
+import com.capstone.be.chat.presentation.dto.req.ChatMessageReadRequest;
+import com.capstone.be.chat.presentation.dto.req.ChatMessageSendRequest;
+import com.capstone.be.chat.presentation.dto.res.ChatMessageReadResponse;
+import com.capstone.be.chat.presentation.dto.res.ChatMessageSendResponse;
+
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.messaging.handler.annotation.MessageMapping;
