@@ -3,7 +3,7 @@ package com.capstone.be.project.domain;
 import com.capstone.be.project.domain.enums.ProjectStatus;
 import com.capstone.be.global.entity.BaseEntity;
 import com.capstone.be.project.presentation.dto.req.ProjectRequest;
-import com.capstone.be.user.domain.User;
+import com.capstone.be.user.domain.entity.User;
 import com.capstone.be.user.domain.enums.Part;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;

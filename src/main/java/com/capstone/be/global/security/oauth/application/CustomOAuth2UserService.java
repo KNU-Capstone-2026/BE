@@ -3,7 +3,7 @@ package com.capstone.be.global.security.oauth.application;
 import com.capstone.be.global.security.oauth.domain.CustomOAuth2User;
 import com.capstone.be.global.security.oauth.domain.info.OAuth2UserInfo;
 import com.capstone.be.global.security.oauth.domain.info.OAuth2UserInfoFactory;
-import com.capstone.be.user.domain.User;
+import com.capstone.be.user.domain.entity.User;
 import com.capstone.be.user.infrastructure.UserRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

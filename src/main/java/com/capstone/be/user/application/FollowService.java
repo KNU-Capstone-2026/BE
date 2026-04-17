@@ -2,8 +2,8 @@ package com.capstone.be.user.application;
 
 import com.capstone.be.global.api.error.domain.GeneralErrorCode;
 import com.capstone.be.global.api.exception.BusinessException;
-import com.capstone.be.user.domain.Follower;
-import com.capstone.be.user.domain.User;
+import com.capstone.be.user.domain.entity.Follower;
+import com.capstone.be.user.domain.entity.User;
 import com.capstone.be.user.infrastructure.FollowerRepository;
 import com.capstone.be.user.infrastructure.UserRepository;
 import com.capstone.be.user.presentation.dto.res.FollowListResponse;
