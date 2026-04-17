@@ -21,7 +21,7 @@ public class UserService {
     @Transactional(readOnly = true)
     public UserProfileResponse getUserProfile(Long userId) {
 
-        User user = userRepository.findByUserId(userId)
+        User user = userRepository.findById(userId)
                 .orElseThrow(() -> new BusinessException(GeneralErrorCode.BAD_REQUEST));
 
         return UserProfileResponse.from(user);
@@ -34,12 +34,13 @@ public class UserService {
             Long userId
             ) {
 
-        User user = userRepository.findByUserId(userId)
+        User user = userRepository.findById(userId)
                 .orElseThrow(() -> new BusinessException(GeneralErrorCode.BAD_REQUEST));
 
         user.updateProfile(command);
 
         return UserProfileResponse.from(user);
     }
+
 
 }

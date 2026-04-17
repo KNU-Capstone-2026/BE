@@ -3,7 +3,6 @@ package com.capstone.be.user.domain.entity;
 import com.capstone.be.user.application.dto.UserProfileCommand;
 import com.capstone.be.user.domain.enums.Part;
 import com.capstone.be.user.domain.enums.UserRole;
-import com.capstone.be.user.presentation.dto.req.UserProfileRequest;
 import com.capstone.be.global.entity.BaseEntity;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;

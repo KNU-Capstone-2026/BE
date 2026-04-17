@@ -20,7 +20,7 @@ public class UserRepositoryImpl implements UserRepository {
     }
 
     @Override
-    public Optional<User> findByUserId(Long userId) {
+    public Optional<User> findById(Long userId) {
         return userJpaRepository.findById(userId);
     }
 }
