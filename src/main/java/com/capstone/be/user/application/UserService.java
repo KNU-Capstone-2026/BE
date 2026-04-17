@@ -3,6 +3,7 @@ package com.capstone.be.user.application;
 import com.capstone.be.global.api.error.domain.UserErrorCode;
 import com.capstone.be.global.api.exception.BusinessException;
 import com.capstone.be.user.application.dto.command.UserProfileCommand;
+import com.capstone.be.user.application.dto.result.UserProfileResult;
 import com.capstone.be.user.domain.repository.UserRepository;
 import com.capstone.be.user.presentation.dto.res.UserProfileResponse;
 import com.capstone.be.user.domain.entity.User;
@@ -20,16 +21,16 @@ public class UserService {
 
 //    @TransactionalEventListener
     @Transactional(readOnly = true)
-    public UserProfileResponse getUserProfile(Long userId) {
+    public UserProfileResult getUserProfile(Long userId) {
 
         User user = getUser(userId);
 
-        return UserProfileResponse.from(user);
+        return UserProfileResult.from(user);
     }
 
 
     @Transactional
-    public UserProfileResponse updateMyProfile(
+    public UserProfileResult updateMyProfile(
             UserProfileCommand command,
             Long userId
             ) {
@@ -38,7 +39,7 @@ public class UserService {
 
         user.updateProfile(command);
 
-        return UserProfileResponse.from(user);
+        return UserProfileResult.from(user);
      }
 
 

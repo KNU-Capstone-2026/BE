@@ -23,8 +23,9 @@ public class UserController {
             @AuthenticationPrincipal Long userId
     ) {
         return ResponseEntity.ok(CommonResponse.onSuccess(
-            userService.getUserProfile(userId)
-        ));
+                UserProfileResponse.from(
+                        userService.getUserProfile(userId)
+                )));
     }
 
     @PatchMapping("/me")
@@ -33,10 +34,11 @@ public class UserController {
             @AuthenticationPrincipal Long userId
             ) {
         return ResponseEntity.ok(CommonResponse.onSuccess(
-                userService.updateMyProfile(
-                        UserProfileCommand.from(request), userId
-                )
-        ));
+                UserProfileResponse.from(
+                        userService.updateMyProfile(
+                                UserProfileCommand.from(request), userId
+                        )
+                )));
     }
 
     @PatchMapping("/{userId}")
@@ -44,8 +46,9 @@ public class UserController {
             @PathVariable("userId") Long userId
     ) {
         return ResponseEntity.ok(CommonResponse.onSuccess(
-                userService.getUserProfile(userId)
-        ));
+                UserProfileResponse.from(
+                        userService.getUserProfile(userId)
+                )));
     }
 }
 
