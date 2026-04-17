@@ -1,5 +1,6 @@
 package com.capstone.be.user.domain.entity;
 
+import com.capstone.be.user.application.dto.UserProfileCommand;
 import com.capstone.be.user.domain.enums.Part;
 import com.capstone.be.user.domain.enums.UserRole;
 import com.capstone.be.user.presentation.dto.req.UserProfileRequest;
@@ -48,10 +49,10 @@ public class User extends BaseEntity {
     private UserRole role = UserRole.ROLE_USER;
 
 
-    public void updateProfile(UserProfileRequest profileRequest) {
-        this.nickName = profileRequest.nickName();
-        this.description = profileRequest.description();
-        this.email = profileRequest.email();
-        this.part = profileRequest.part();
+    public void updateProfile(UserProfileCommand command) {
+        this.nickName = command.nickName();
+        this.description = command.description();
+        this.email = command.email();
+        this.part = command.part();
     }
 }
