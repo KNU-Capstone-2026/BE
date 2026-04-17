@@ -2,8 +2,10 @@ package com.capstone.be.user.domain.repository;
 
 import com.capstone.be.user.domain.entity.User;
 
+import java.util.Optional;
+
 public interface UserRepository {
     void save(User user);
-    User findByUserId(String userId);
+    Optional<User> findByUserId(Long userId);
 
 }
