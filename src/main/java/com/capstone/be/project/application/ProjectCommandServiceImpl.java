@@ -13,7 +13,7 @@ import com.capstone.be.project.presentation.dto.req.ProjectRequest;
 import com.capstone.be.project.presentation.dto.res.ProjectDetailResponse;
 import com.capstone.be.user.domain.entity.User;
 import com.capstone.be.user.domain.enums.Part;
-import com.capstone.be.user.infrastructure.UserJpaRepository;
+import com.capstone.be.user.domain.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -27,7 +27,7 @@ public class ProjectCommandServiceImpl implements ProjectCommandService {
 
     private final ProjectRepository projectRepository;
     private final ProjectUserRepository projectUserRepository;
-    private final UserJpaRepository userRepository;
+    private final UserRepository userRepository;
 
 
     @Override
