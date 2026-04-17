@@ -1,5 +1,6 @@
 package com.capstone.be.user.application;
 
+import com.capstone.be.global.api.error.domain.UserErrorCode;
 import com.capstone.be.global.api.exception.BusinessException;
 import com.capstone.be.user.application.dto.UserProfileCommand;
 import com.capstone.be.user.domain.repository.UserRepository;
@@ -21,8 +22,7 @@ public class UserService {
     @Transactional(readOnly = true)
     public UserProfileResponse getUserProfile(Long userId) {
 
-        User user = userRepository.findById(userId)
-                .orElseThrow(() -> new BusinessException(GeneralErrorCode.BAD_REQUEST));
+        User user = getUser(userId);
 
         return UserProfileResponse.from(user);
     }
@@ -34,13 +34,23 @@ public class UserService {
             Long userId
             ) {
 
-        User user = userRepository.findById(userId)
-                .orElseThrow(() -> new BusinessException(GeneralErrorCode.BAD_REQUEST));
+        User user = getUser(userId);
 
         user.updateProfile(command);
 
         return UserProfileResponse.from(user);
-    }
+     }
 
+
+    //  =======================
+    //  ===     PRIVATE     ===
+    //  =======================
+
+    private User getUser(Long userId) {
+        return userRepository.findById(userId)
+                .orElseThrow(
+                        () -> new BusinessException(UserErrorCode.NOT_FOUND_USER)
+                );
+    }
 
 }
