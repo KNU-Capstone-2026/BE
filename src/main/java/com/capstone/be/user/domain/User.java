@@ -48,15 +48,6 @@ public class User extends BaseEntity {
     @Column(nullable = false)
     private UserRole role = UserRole.ROLE_USER;
 
-    public static UserProfileResponse of(User user) {
-        return new UserProfileResponse(
-                user.getId(),
-                user.getNickName(),
-                user.getDescription(),
-                user.email,
-                user.getPart()
-        );
-    }
 
     public void updateProfile(UserProfileRequest profileRequest) {
         this.nickName = profileRequest.nickName();

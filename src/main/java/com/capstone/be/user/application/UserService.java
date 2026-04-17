@@ -24,7 +24,7 @@ public class UserService {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new BusinessException(GeneralErrorCode.BAD_REQUEST));
 
-        return User.of(user);
+        return UserProfileResponse.from(user);
     }
 
 
@@ -39,7 +39,7 @@ public class UserService {
 
         user.updateProfile(request);
 
-        return User.of(user);
+        return UserProfileResponse.from(user);
     }
 
 }
