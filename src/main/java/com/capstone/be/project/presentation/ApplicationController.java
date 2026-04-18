@@ -75,17 +75,19 @@ public class ApplicationController {
 
 
     @DeleteMapping("/{projectId}/applications/{applicationId}")
-    public ResponseEntity<Void> deleteProjectApplication(
+    public ResponseEntity<CommonResponse<Void>> deleteProjectApplication(
             @PathVariable Long projectId,
             @PathVariable Long applicationId,
             @AuthenticationPrincipal Long userId
     ){
 
         applicationCommandService.deleteProjectApplication(
-                applicationId, userId
+                projectId, applicationId, userId
         );
 
-        return ResponseEntity.noContent().build();
+        return ResponseEntity.ok(
+                CommonResponse.onSuccess(null)
+        );
     }
 
 

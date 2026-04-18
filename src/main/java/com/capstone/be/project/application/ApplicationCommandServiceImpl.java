@@ -50,7 +50,7 @@ public class ApplicationCommandServiceImpl implements ApplicationCommandService 
 
 
     @Override
-    public void deleteProjectApplication(Long applicationId, Long userId) {
+    public void deleteProjectApplication(Long projectId, Long applicationId, Long userId) {
 
         validateApplication(applicationId);
 
