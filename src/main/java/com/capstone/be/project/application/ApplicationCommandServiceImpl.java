@@ -31,6 +31,9 @@ public class ApplicationCommandServiceImpl implements ApplicationCommandService 
     private final ProjectRepository projectRepository;
     private final ProjectUserRepository projectUserRepository;
 
+    private final ProjectQueryService projectQueryService;
+    private final ApplicationQueryService applicationQueryService;
+
     @Override
     @Transactional
     public ApplicationResponse createProjectApplication(
@@ -38,7 +41,7 @@ public class ApplicationCommandServiceImpl implements ApplicationCommandService 
     ) {
 
         User user = getUser(userId);
-        Project project = getProject(projectId);
+        Project project = projectQueryService.getProject(projectId);
 
         validateExistsProjectUser(userId, projectId);
         validateExistsApplication(userId, projectId);
@@ -56,7 +59,7 @@ public class ApplicationCommandServiceImpl implements ApplicationCommandService 
     @Transactional
     public void deleteProjectApplication(Long projectId, Long applicationId, Long userId) {
 
-        Application application = getApplication(applicationId);
+        Application application = applicationQueryService.getApplication(applicationId);
 
         validateProjectApplication(projectId, application);
         validateApplicationCreator(userId, application);
@@ -73,7 +76,7 @@ public class ApplicationCommandServiceImpl implements ApplicationCommandService 
             Long projectId, Long applicationId, ApplicationRequest request, Long userId
     ) {
 
-        Application application = getApplication(applicationId);
+        Application application = applicationQueryService.getApplication(applicationId);
 
         validateProjectApplication(projectId, application);
         validateApplicationCreator(userId, application);
@@ -92,7 +95,7 @@ public class ApplicationCommandServiceImpl implements ApplicationCommandService 
 
         validateProjectLeader(userId, projectId);
 
-        Application application = getApplication(applicationId);
+        Application application = applicationQueryService.getApplication(applicationId);
 
         validateProjectApplication(projectId, application);
 
@@ -114,13 +117,6 @@ public class ApplicationCommandServiceImpl implements ApplicationCommandService 
     //  ===     PRIVATE     ===
     //  =======================
 
-    private Project getProject(Long projectId) {
-        return projectRepository.findById(projectId)
-                .orElseThrow(
-                        () -> new BusinessException(ProjectErrorCode.NOT_FOUND_PROJECT)
-                );
-    }
-
     private User getUser(Long userId) {
         return userRepository.findById(userId)
                 .orElseThrow(
@@ -128,12 +124,6 @@ public class ApplicationCommandServiceImpl implements ApplicationCommandService 
                 );
     }
 
-    private Application getApplication(Long applicationId) {
-        return applicationRepository.findById(applicationId)
-                .orElseThrow(
-                        () -> new BusinessException(ApplicationErrorCode.NOT_FOUND_APPLICATION)
-                );
-    }
 
 
     //  =======================

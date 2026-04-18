@@ -1,13 +1,11 @@
 package com.capstone.be.project.application;
 
 import com.capstone.be.global.api.error.domain.ApplicationErrorCode;
-import com.capstone.be.global.api.error.domain.ProjectErrorCode;
 import com.capstone.be.global.api.exception.BusinessException;
 import com.capstone.be.global.api.response.PageResponse;
 import com.capstone.be.project.domain.Application;
 import com.capstone.be.project.domain.Project;
 import com.capstone.be.project.infrastructure.ApplicationRepository;
-import com.capstone.be.project.infrastructure.ProjectRepository;
 import com.capstone.be.project.presentation.dto.res.ApplicationDetailResponse;
 import com.capstone.be.project.presentation.dto.res.ApplicationResponse;
 import lombok.RequiredArgsConstructor;
@@ -21,12 +19,12 @@ public class ApplicationQueryServiceImpl implements ApplicationQueryService {
 
 
     private final ApplicationRepository applicationRepository;
-    private final ProjectRepository projectRepository;
+    private final ProjectQueryService projectQueryService;
 
     @Override
     public PageResponse<ApplicationResponse> getAllProjectApplications(Long projectId, Long userId, Pageable pageable) {
 
-        validateProjectCreator(getProject(projectId), userId);
+        validateProjectCreator(projectQueryService.getProject(projectId), userId);
 
         Page<Application> applications = applicationRepository.findAll(pageable);
 
@@ -39,28 +37,22 @@ public class ApplicationQueryServiceImpl implements ApplicationQueryService {
 
         Application application = getApplication(applicationId);
 
-        validateApplicationUser(application, getProject(projectId), userId);
+        validateApplicationUser(application, projectQueryService.getProject(projectId), userId);
 
         return ApplicationDetailResponse.from(application, userId);
     }
 
-    //  =======================
-    //  ===     PRIVATE     ===
-    //  =======================
-
-    private Application getApplication(Long applicationId) {
+    public Application getApplication(Long applicationId) {
         return applicationRepository.findById(applicationId)
                 .orElseThrow(
                         () -> new BusinessException(ApplicationErrorCode.NOT_FOUND_APPLICATION)
                 );
     }
 
-    private Project getProject(Long projectId) {
-        return projectRepository.findById(projectId)
-                .orElseThrow(
-                        () -> new BusinessException(ProjectErrorCode.NOT_FOUND_PROJECT)
-                );
-    }
+
+    //  =======================
+    //  ===     PRIVATE     ===
+    //  =======================
 
 
     //  =======================

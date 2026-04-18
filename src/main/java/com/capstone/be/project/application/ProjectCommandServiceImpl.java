@@ -13,9 +13,10 @@ import com.capstone.be.project.presentation.dto.req.ProjectRequest;
 import com.capstone.be.project.presentation.dto.res.ProjectDetailResponse;
 import com.capstone.be.user.domain.User;
 import com.capstone.be.user.domain.enums.Part;
-import com.capstone.be.user.domain.UserRepository;
+import com.capstone.be.user.infrastructure.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+
 
 import java.util.List;
 import java.util.Map;
@@ -28,6 +29,7 @@ public class ProjectCommandServiceImpl implements ProjectCommandService {
     private final ProjectRepository projectRepository;
     private final ProjectUserRepository projectUserRepository;
     private final UserRepository userRepository;
+    private final ProjectQueryService projectQueryService;
 
 
     @Override
@@ -47,7 +49,7 @@ public class ProjectCommandServiceImpl implements ProjectCommandService {
 
         User user = getUser(userId);
 
-        Project project = getProject(projectId);
+        Project project = projectQueryService.getProject(projectId);
 
         validateCreator(project, user);
 
@@ -61,7 +63,7 @@ public class ProjectCommandServiceImpl implements ProjectCommandService {
 
         User user = getUser(userId);
 
-        Project project = getProject(projectId);
+        Project project = projectQueryService.getProject(projectId);
 
         validateCreator(project, user);
 
@@ -79,13 +81,6 @@ public class ProjectCommandServiceImpl implements ProjectCommandService {
     private User getUser(Long userId) {
         return userRepository.findById(userId)
                 .orElseThrow(() -> new BusinessException(UserErrorCode.NOT_FOUND_USER));
-    }
-
-    private Project getProject(Long projectId) {
-        return projectRepository.findById(projectId)
-                .orElseThrow(
-                        () -> new BusinessException(ProjectErrorCode.NOT_FOUND_PROJECT)
-                );
     }
 
     // 파트별 현재 인원 수 조회
