@@ -16,8 +16,8 @@ import com.capstone.be.project.presentation.dto.req.ApplicationRequest;
 import com.capstone.be.project.presentation.dto.req.ApplicationStatusRequest;
 import com.capstone.be.project.presentation.dto.res.ApplicationResponse;
 import com.capstone.be.project.presentation.dto.res.ApplicationStatusResponse;
-import com.capstone.be.user.domain.entity.User;
-import com.capstone.be.user.domain.repository.UserRepository;
+import com.capstone.be.user.domain.User;
+import com.capstone.be.user.domain.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

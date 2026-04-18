@@ -1,6 +1,4 @@
-package com.capstone.be.user.domain.repository;
-
-import com.capstone.be.user.domain.entity.User;
+package com.capstone.be.user.domain;
 
 import java.util.Optional;
 

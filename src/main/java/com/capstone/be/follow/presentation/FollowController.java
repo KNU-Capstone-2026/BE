@@ -1,9 +1,9 @@
-package com.capstone.be.user.presentation;
+package com.capstone.be.follow.presentation;
 
+import com.capstone.be.follow.application.FollowService;
+import com.capstone.be.follow.presentation.dto.res.FollowListResponse;
+import com.capstone.be.follow.presentation.dto.res.FollowResponse;
 import com.capstone.be.global.api.response.CommonResponse;
-import com.capstone.be.user.application.FollowService;
-import com.capstone.be.user.presentation.dto.res.FollowListResponse;
-import com.capstone.be.user.presentation.dto.res.FollowResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;

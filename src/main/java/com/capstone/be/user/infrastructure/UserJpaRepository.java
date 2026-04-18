@@ -1,6 +1,6 @@
 package com.capstone.be.user.infrastructure;
 
-import com.capstone.be.user.domain.entity.User;
+import com.capstone.be.user.domain.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;

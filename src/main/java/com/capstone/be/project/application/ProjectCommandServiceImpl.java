@@ -11,9 +11,9 @@ import com.capstone.be.project.infrastructure.ProjectUserRepository;
 import com.capstone.be.project.infrastructure.dto.PartMembers;
 import com.capstone.be.project.presentation.dto.req.ProjectRequest;
 import com.capstone.be.project.presentation.dto.res.ProjectDetailResponse;
-import com.capstone.be.user.domain.entity.User;
+import com.capstone.be.user.domain.User;
 import com.capstone.be.user.domain.enums.Part;
-import com.capstone.be.user.domain.repository.UserRepository;
+import com.capstone.be.user.domain.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

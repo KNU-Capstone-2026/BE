@@ -1,6 +1,6 @@
-package com.capstone.be.user.presentation.dto.res;
+package com.capstone.be.follow.presentation.dto.res;
 
-import com.capstone.be.user.domain.enums.Part;
+import com.capstone.be.follow.domain.enums.Part;
 
 public record FollowUserResponse(
 
