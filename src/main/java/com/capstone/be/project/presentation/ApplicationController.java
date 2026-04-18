@@ -58,7 +58,7 @@ public class ApplicationController {
 
 
     @PostMapping("/{projectId}/applications")
-    public ResponseEntity<CommonResponse<ApplicationResponse>> createProjectApplicationDetail(
+    public ResponseEntity<CommonResponse<ApplicationResponse>> createProjectApplication(
             @PathVariable Long projectId,
             @RequestBody ApplicationRequest request,
             @AuthenticationPrincipal Long userId
@@ -106,7 +106,7 @@ public class ApplicationController {
     }
 
     @PatchMapping("/{projectId}/applications/{applicationId}/status")
-    public ResponseEntity<CommonResponse<ApplicationStatusResponse>> getProjectApplicationStatus(
+    public ResponseEntity<CommonResponse<ApplicationStatusResponse>> updateProjectApplicationStatus(
             @PathVariable Long projectId,
             @PathVariable Long applicationId,
             @RequestBody ApplicationStatusRequest request,
