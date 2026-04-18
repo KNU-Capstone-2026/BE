@@ -95,9 +95,10 @@ public class ApplicationCommandServiceImpl implements ApplicationCommandService 
 
         application.updateApplicationStatus(request);
 
-        ProjectUser projectUser = ProjectUser.from(application);
-
-        projectUserRepository.save(projectUser);
+        if(application.isAccept()) {
+            ProjectUser projectUser = ProjectUser.from(application);
+            projectUserRepository.save(projectUser);
+        }
 
         return ApplicationStatusResponse.from(application);
 

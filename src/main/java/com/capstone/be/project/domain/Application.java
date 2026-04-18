@@ -63,4 +63,8 @@ public class Application extends BaseEntity {
         this.status = request.status();
     }
 
+    public boolean isAccept() {
+        return this.status == ProjectApplicationStatus.APPROVED;
+    }
+
 }
