@@ -13,11 +13,10 @@ import com.capstone.be.project.presentation.dto.req.ProjectRequest;
 import com.capstone.be.project.presentation.dto.res.ProjectDetailResponse;
 import com.capstone.be.user.domain.User;
 import com.capstone.be.user.domain.enums.Part;
-import com.capstone.be.user.infrastructure.UserRepository;
+import com.capstone.be.user.domain.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 

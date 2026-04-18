@@ -1,9 +1,8 @@
 package com.capstone.be.user.domain;
 
+import com.capstone.be.user.application.dto.command.UserProfileCommand;
 import com.capstone.be.user.domain.enums.Part;
 import com.capstone.be.user.domain.enums.UserRole;
-import com.capstone.be.user.presentation.dto.req.UserProfileRequest;
-import com.capstone.be.user.presentation.dto.res.UserProfileResponse;
 import com.capstone.be.global.entity.BaseEntity;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -48,21 +47,12 @@ public class User extends BaseEntity {
     @Column(nullable = false)
     private UserRole role = UserRole.ROLE_USER;
 
-    public static UserProfileResponse of(User user) {
-        return new UserProfileResponse(
-                user.getId(),
-                user.getNickName(),
-                user.getDescription(),
-                user.email,
-                user.getPart()
-        );
-    }
 
-    public void updateProfile(UserProfileRequest profileRequest) {
-        this.nickName = profileRequest.nickName();
-        this.description = profileRequest.description();
-        this.email = profileRequest.email();
-        this.part = profileRequest.part();
+    public void updateProfile(UserProfileCommand command) {
+        this.nickName = command.nickName();
+        this.description = command.description();
+        this.email = command.email();
+        this.part = command.part();
     }
 
     public void increaseFollowersCount() {
