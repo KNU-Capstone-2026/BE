@@ -1,14 +1,14 @@
-package com.capstone.be.user.application;
+package com.capstone.be.follow.application;
 
+import com.capstone.be.follow.domain.Follower;
+import com.capstone.be.follow.infrastructure.FollowerRepository;
+import com.capstone.be.follow.presentation.dto.res.FollowListResponse;
+import com.capstone.be.follow.presentation.dto.res.FollowResponse;
+import com.capstone.be.follow.presentation.dto.res.FollowUserResponse;
 import com.capstone.be.global.api.error.domain.GeneralErrorCode;
 import com.capstone.be.global.api.exception.BusinessException;
-import com.capstone.be.user.domain.Follower;
 import com.capstone.be.user.domain.User;
-import com.capstone.be.user.infrastructure.FollowerRepository;
-import com.capstone.be.user.infrastructure.UserRepository;
-import com.capstone.be.user.presentation.dto.res.FollowListResponse;
-import com.capstone.be.user.presentation.dto.res.FollowResponse;
-import com.capstone.be.user.presentation.dto.res.FollowUserResponse;
+import com.capstone.be.user.domain.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -23,7 +23,7 @@ public class FollowService {
     private static final String FOLLOWING_TYPE = "followings";
     private static final String FOLLOWER_TYPE = "followers";
 
-    private final UserRepository userRepository;
+    private UserRepository userRepository;
     private final FollowerRepository followerRepository;
 
     @Transactional
@@ -80,7 +80,7 @@ public class FollowService {
         
         getUserOrThrow(userId);
 
-        List<FollowUserResponse> users = 
+        List<FollowUserResponse> users =
         followerRepository.findAllByFollowerId(userId).stream()
                 .map(follower -> follower.getFollowing())
                 .map(user -> toFollowUserResponse(user))
@@ -93,7 +93,7 @@ public class FollowService {
 
         getUserOrThrow(userId);
 
-        List<FollowUserResponse> users = 
+        List<FollowUserResponse> users =
         followerRepository.findAllByFollowingId(userId).stream()
                 .map(follower -> follower.getFollower())
                 .map(user -> toFollowUserResponse(user))
