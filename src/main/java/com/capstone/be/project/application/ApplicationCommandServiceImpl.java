@@ -20,6 +20,7 @@ import com.capstone.be.user.domain.User;
 import com.capstone.be.user.domain.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
@@ -31,6 +32,7 @@ public class ApplicationCommandServiceImpl implements ApplicationCommandService 
     private final ProjectUserRepository projectUserRepository;
 
     @Override
+    @Transactional
     public ApplicationResponse createProjectApplication(
             Long projectId, ApplicationRequest request, Long userId
     ) {
@@ -51,6 +53,7 @@ public class ApplicationCommandServiceImpl implements ApplicationCommandService 
 
 
     @Override
+    @Transactional
     public void deleteProjectApplication(Long projectId, Long applicationId, Long userId) {
 
         Application application = getApplication(applicationId);
@@ -65,6 +68,7 @@ public class ApplicationCommandServiceImpl implements ApplicationCommandService 
 
 
     @Override
+    @Transactional
     public ApplicationResponse updateProjectApplication(
             Long projectId, Long applicationId, ApplicationRequest request, Long userId
     ) {
@@ -81,6 +85,7 @@ public class ApplicationCommandServiceImpl implements ApplicationCommandService 
     }
 
     @Override
+    @Transactional
     public ApplicationStatusResponse updateProjectApplicationStatus(
             Long projectId, Long applicationId, ApplicationStatusRequest request, Long userId
     ) {
