@@ -35,7 +35,7 @@ public class ApplicationCommandServiceImpl implements ApplicationCommandService 
             Long projectId, ApplicationRequest request, Long userId
     ) {
 
-        validateExistsApplication(projectId, userId);
+        validateExistsApplication(userId, projectId);
 
         User user = getUser(userId);
         Project project = getProject(projectId);
@@ -53,6 +53,10 @@ public class ApplicationCommandServiceImpl implements ApplicationCommandService 
     public void deleteProjectApplication(Long projectId, Long applicationId, Long userId) {
 
         validateApplication(applicationId);
+
+        Application application = getApplication(applicationId);
+
+        validateProjectApplication(projectId, application);
 
         applicationRepository.deleteById(applicationId);
 
@@ -77,7 +81,7 @@ public class ApplicationCommandServiceImpl implements ApplicationCommandService 
             Long projectId, Long applicationId, ApplicationStatusRequest request, Long userId
     ) {
 
-        validateApplicationStatus(projectId, userId);
+        validateApplicationStatus(userId, projectId);
 
         Application application = getApplication(applicationId);
 
@@ -126,20 +130,28 @@ public class ApplicationCommandServiceImpl implements ApplicationCommandService 
 
     // 해당 프로젝트에 작성한 신청서 존재 여부
     private void validateExistsApplication(Long userId, Long projectId) {
-        if(!projectUserRepository.existsByProjectIdAndUserId(projectId, userId)) {
+        if(projectUserRepository.existsByProjectIdAndUserId(projectId, userId)) {
             throw new BusinessException(ApplicationErrorCode.ALREADY_EXIST_APPLICATION);
         }
     }
 
     // 해당 신청서 존재 여부
     private void validateApplication(Long applicationId) {
-        if(!applicationRepository.existsById(applicationId)) {
+        if(!applicationRepository.existsById(applicationId)
+        ) {
+            throw new BusinessException(ApplicationErrorCode.NOT_FOUND_APPLICATION);
+        }
+    }
+
+    // 해당 프로젝트 신청서 존재 여부
+    private void validateProjectApplication(Long projectId, Application application) {
+        if(!application.getProject().getId().equals(projectId)) {
             throw new BusinessException(ApplicationErrorCode.NOT_FOUND_APPLICATION);
         }
     }
 
     // 해당 프로젝트 신청 승인 권한 여부
-    private void validateApplicationStatus(Long projectId, Long userId) {
+    private void validateApplicationStatus(Long userId, Long projectId) {
         if(!projectUserRepository.existsByProjectIdAndUserIdAndRole(projectId, userId, ProjectRole.LEADER)){
             throw new BusinessException(ApplicationErrorCode.FORBIDDEN_APPLICATION_USER);
         }
