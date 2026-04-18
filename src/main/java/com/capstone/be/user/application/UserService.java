@@ -30,11 +30,10 @@ public class UserService {
 
     @Transactional
     public UserProfileResult updateMyProfile(
-            UserProfileCommand command,
-            Long userId
+            UserProfileCommand command
             ) {
 
-        User user = getUser(userId);
+        User user = getUser(command.userId());
 
         user.updateProfile(command);
 

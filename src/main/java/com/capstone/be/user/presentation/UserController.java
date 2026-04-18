@@ -36,7 +36,7 @@ public class UserController {
         return ResponseEntity.ok(CommonResponse.onSuccess(
                 UserProfileResponse.from(
                         userService.updateMyProfile(
-                                UserProfileCommand.from(request), userId
+                                UserProfileCommand.from(request, userId)
                         )
                 )));
     }
