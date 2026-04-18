@@ -35,10 +35,11 @@ public class ApplicationCommandServiceImpl implements ApplicationCommandService 
             Long projectId, ApplicationRequest request, Long userId
     ) {
 
-        validateExistsApplication(userId, projectId);
-
         User user = getUser(userId);
         Project project = getProject(projectId);
+
+        validateExistsProjectUser(userId, projectId);
+        validateExistsApplication(userId, projectId);
 
         Application application = Application.from(request, user, project);
 
@@ -52,11 +53,11 @@ public class ApplicationCommandServiceImpl implements ApplicationCommandService 
     @Override
     public void deleteProjectApplication(Long projectId, Long applicationId, Long userId) {
 
-        validateApplication(applicationId);
-
         Application application = getApplication(applicationId);
 
         validateProjectApplication(projectId, application);
+        validateApplicationCreator(userId, application);
+
 
         applicationRepository.deleteById(applicationId);
 
@@ -69,6 +70,9 @@ public class ApplicationCommandServiceImpl implements ApplicationCommandService 
     ) {
 
         Application application = getApplication(applicationId);
+
+        validateProjectApplication(projectId, application);
+        validateApplicationCreator(userId, application);
 
         application.updateApplication(request);
 
@@ -84,6 +88,8 @@ public class ApplicationCommandServiceImpl implements ApplicationCommandService 
         validateApplicationStatus(userId, projectId);
 
         Application application = getApplication(applicationId);
+
+        validateProjectApplication(projectId, application);
 
         validateExistsApplicationStatus(application);
 
@@ -128,25 +134,31 @@ public class ApplicationCommandServiceImpl implements ApplicationCommandService 
     //  ====     VALID     ====
     //  =======================
 
-    // 해당 프로젝트에 작성한 신청서 존재 여부
-    private void validateExistsApplication(Long userId, Long projectId) {
+    // 해당 프로젝트 참여자 여부
+    private void validateExistsProjectUser(Long userId, Long projectId) {
         if(projectUserRepository.existsByProjectIdAndUserId(projectId, userId)) {
-            throw new BusinessException(ApplicationErrorCode.ALREADY_EXIST_APPLICATION);
-        }
-    }
-
-    // 해당 신청서 존재 여부
-    private void validateApplication(Long applicationId) {
-        if(!applicationRepository.existsById(applicationId)
-        ) {
-            throw new BusinessException(ApplicationErrorCode.NOT_FOUND_APPLICATION);
+            throw new BusinessException(ProjectErrorCode.ALREADY_EXISTS_PROJECT_USER);
         }
     }
 
     // 해당 프로젝트 신청서 존재 여부
+    private void validateExistsApplication(Long userId, Long projectId) {
+        if(applicationRepository.existsByProjectIdAndUserId(projectId, userId)) {
+            throw new BusinessException(ApplicationErrorCode.ALREADY_EXIST_APPLICATION);
+        }
+    }
+
+    // 해당 프로젝트의 신청서 존재 여부
     private void validateProjectApplication(Long projectId, Application application) {
         if(!application.getProject().getId().equals(projectId)) {
             throw new BusinessException(ApplicationErrorCode.NOT_FOUND_APPLICATION);
+        }
+    }
+
+    // 해당 프로젝트 신청 작성자 확인
+    private  void validateApplicationCreator(Long userId, Application application){
+        if(!application.getUser().getId().equals(userId)) {
+            throw new BusinessException(ApplicationErrorCode.FORBIDDEN_APPLICATION_USER);
         }
     }
 
