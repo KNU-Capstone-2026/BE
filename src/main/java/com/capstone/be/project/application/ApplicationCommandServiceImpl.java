@@ -85,7 +85,7 @@ public class ApplicationCommandServiceImpl implements ApplicationCommandService 
             Long projectId, Long applicationId, ApplicationStatusRequest request, Long userId
     ) {
 
-        validateApplicationStatus(userId, projectId);
+        validateProjectLeader(userId, projectId);
 
         Application application = getApplication(applicationId);
 
@@ -164,7 +164,7 @@ public class ApplicationCommandServiceImpl implements ApplicationCommandService 
     }
 
     // 해당 프로젝트 신청 승인 권한 여부
-    private void validateApplicationStatus(Long userId, Long projectId) {
+    private void validateProjectLeader(Long userId, Long projectId) {
         if(!projectUserRepository.existsByProjectIdAndUserIdAndRole(projectId, userId, ProjectRole.LEADER)){
             throw new BusinessException(ApplicationErrorCode.FORBIDDEN_APPLICATION_USER);
         }
