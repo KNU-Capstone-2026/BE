@@ -1,6 +1,7 @@
 package com.capstone.be.user.presentation;
 
 import com.capstone.be.user.application.UserService;
+import com.capstone.be.user.application.dto.command.UserProfileCommand;
 import com.capstone.be.user.presentation.dto.req.UserProfileRequest;
 import com.capstone.be.global.api.response.CommonResponse;
 import com.capstone.be.user.presentation.dto.res.UserProfileResponse;
@@ -22,8 +23,9 @@ public class UserController {
             @AuthenticationPrincipal Long userId
     ) {
         return ResponseEntity.ok(CommonResponse.onSuccess(
-            userService.getUserProfile(userId)
-        ));
+                UserProfileResponse.from(
+                        userService.getUserProfile(userId)
+                )));
     }
 
     @PatchMapping("/me")
@@ -32,8 +34,11 @@ public class UserController {
             @AuthenticationPrincipal Long userId
             ) {
         return ResponseEntity.ok(CommonResponse.onSuccess(
-                userService.updateMyProfile(request, userId)
-        ));
+                UserProfileResponse.from(
+                        userService.updateMyProfile(
+                                UserProfileCommand.from(request, userId)
+                        )
+                )));
     }
 
     @PatchMapping("/{userId}")
@@ -41,8 +46,9 @@ public class UserController {
             @PathVariable("userId") Long userId
     ) {
         return ResponseEntity.ok(CommonResponse.onSuccess(
-                userService.getUserProfile(userId)
-        ));
+                UserProfileResponse.from(
+                        userService.getUserProfile(userId)
+                )));
     }
 }
 

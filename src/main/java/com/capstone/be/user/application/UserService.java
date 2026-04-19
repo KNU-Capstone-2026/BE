@@ -1,11 +1,11 @@
 package com.capstone.be.user.application;
 
-import com.capstone.be.global.api.error.GeneralErrorCode;
+import com.capstone.be.global.api.error.domain.UserErrorCode;
 import com.capstone.be.global.api.exception.BusinessException;
-import com.capstone.be.user.presentation.dto.req.UserProfileRequest;
-import com.capstone.be.user.presentation.dto.res.UserProfileResponse;
+import com.capstone.be.user.application.dto.command.UserProfileCommand;
+import com.capstone.be.user.application.dto.result.UserProfileResult;
+import com.capstone.be.user.domain.UserRepository;
 import com.capstone.be.user.domain.User;
-import com.capstone.be.user.infrastructure.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -20,27 +20,36 @@ public class UserService {
 
 //    @TransactionalEventListener
     @Transactional(readOnly = true)
-    public UserProfileResponse getUserProfile(Long userId) {
+    public UserProfileResult getUserProfile(Long userId) {
 
-        User user = userRepository.findById(userId)
-                .orElseThrow(() -> new BusinessException(GeneralErrorCode.BAD_REQUEST));
+        User user = getUser(userId);
 
-        return User.of(user);
+        return UserProfileResult.from(user);
     }
 
 
     @Transactional
-    public UserProfileResponse updateMyProfile(
-            UserProfileRequest request,
-            Long userId
+    public UserProfileResult updateMyProfile(
+            UserProfileCommand command
             ) {
 
-        User user = userRepository.findById(userId)
-                .orElseThrow(() -> new BusinessException(GeneralErrorCode.BAD_REQUEST));
+        User user = getUser(command.userId());
 
-        user.updateProfile(request);
+        user.updateProfile(command);
 
-        return User.of(user);
+        return UserProfileResult.from(user);
+     }
+
+
+    //  =======================
+    //  ===     PRIVATE     ===
+    //  =======================
+
+    private User getUser(Long userId) {
+        return userRepository.findById(userId)
+                .orElseThrow(
+                        () -> new BusinessException(UserErrorCode.NOT_FOUND_USER)
+                );
     }
 
 }

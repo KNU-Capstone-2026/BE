@@ -1,4 +1,4 @@
-package com.capstone.be.user.presentation.dto.res;
+package com.capstone.be.follow.presentation.dto.res;
 
 import java.util.List;
 

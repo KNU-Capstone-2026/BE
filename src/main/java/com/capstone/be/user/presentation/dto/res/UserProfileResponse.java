@@ -1,6 +1,6 @@
 package com.capstone.be.user.presentation.dto.res;
 
-import com.capstone.be.user.domain.enums.Part;
+import com.capstone.be.user.application.dto.result.UserProfileResult;
 
 public record UserProfileResponse(
 
@@ -8,8 +8,17 @@ public record UserProfileResponse(
         String nickName,
         String description,
         String email,
-        Part part
+        String part
 //        LocalDate createAt
 
 ){
+    public static UserProfileResponse from(UserProfileResult result) {
+        return new UserProfileResponse(
+                result.userId(),
+                result.nickName(),
+                result.description(),
+                result.email(),
+                result.part().name()
+        );
+    }
 }

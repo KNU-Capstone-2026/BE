@@ -1,8 +1,7 @@
-package com.capstone.be.user.infrastructure;
+package com.capstone.be.follow.infrastructure;
 
-import com.capstone.be.user.domain.Follower;
+import com.capstone.be.follow.domain.Follower;
 import com.capstone.be.user.domain.User;
-import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
