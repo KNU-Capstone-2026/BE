@@ -26,6 +26,7 @@ public enum ProjectErrorCode implements BaseErrorCode {
         );
 
 
+
         private final HttpStatus status;
         private final String code;     // 내부 에러 코드 [첫 글자 : 도메인][ 2~4 글자 : 오류코드 ][나머지 : 오류 구분 번호]
         private final String message;  // 사용자 노출 메시지
