@@ -15,6 +15,14 @@ public record PostDetailResponse(
         Boolean liked,
         String writer,
         List<String> tags,
-        List<String> comments,
+        List<CommentSummary> comments,
         LocalDateTime createdAt
-) {}
+) {
+
+    public record CommentSummary(
+            Long commentId,
+            String content,
+            String writer,
+            LocalDateTime createdAt
+    ) {}
+}

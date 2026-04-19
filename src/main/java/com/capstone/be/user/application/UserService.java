@@ -18,7 +18,7 @@ public class UserService {
 
 //    private final ApplicationEventPublisher eventPublisher;
 
-//    @TransactionalEventListener
+    //    @TransactionalEventListener
     @Transactional(readOnly = true)
     public UserProfileResult getUserProfile(Long userId) {
 
@@ -31,14 +31,14 @@ public class UserService {
     @Transactional
     public UserProfileResult updateMyProfile(
             UserProfileCommand command
-            ) {
+    ) {
 
         User user = getUser(command.userId());
 
         user.updateProfile(command);
 
         return UserProfileResult.from(user);
-     }
+    }
 
 
     //  =======================

@@ -11,6 +11,9 @@ import com.capstone.be.post.api.dto.res.post.PostLikeResponse;
 import com.capstone.be.post.api.dto.res.post.PostListResponse;
 import com.capstone.be.post.api.dto.res.post.PostShareResponse;
 import com.capstone.be.post.api.dto.res.post.PostUpdateResponse;
+import com.capstone.be.post.entity.Comment;
+import com.capstone.be.post.repository.CommentRepository;
+import com.capstone.be.post.repository.LikeRepository;
 import com.capstone.be.post.entity.Post;
 import com.capstone.be.post.entity.PostTag;
 import com.capstone.be.post.entity.Tag;
@@ -19,7 +22,7 @@ import com.capstone.be.post.repository.PostRepository;
 import com.capstone.be.post.repository.PostTagRepository;
 import com.capstone.be.post.repository.TagRepository;
 import com.capstone.be.user.domain.User;
-import com.capstone.be.user.infrastructure.UserRepository;
+import com.capstone.be.user.infrastructure.UserJpaRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -34,13 +37,15 @@ import java.util.List;
 public class PostServiceImpl implements PostService {
 
     private final PostRepository postRepository;
-    private final UserRepository userRepository;
+    private final UserJpaRepository userJpaRepository;
     private final TagRepository tagRepository;
     private final PostTagRepository postTagRepository;
+    private final CommentRepository commentRepository;
+    private final LikeRepository likeRepository;
 
     @Override
     public PostCreateResponse createPost(Long loginUserId, PostCreateRequest request) {
-        User user = userRepository.findById(loginUserId)
+        User user = userJpaRepository.findById(loginUserId)
                 .orElseThrow(() -> new RuntimeException("존재하지 않는 사용자입니다."));
 
         Post post = Post.builder()
@@ -85,7 +90,20 @@ public class PostServiceImpl implements PostService {
                 .orElseThrow(() -> new RuntimeException("게시글이 없습니다."));
 
         List<String> tags = getTagNames(postId);
+        List<Comment> commentList = commentRepository.findByPostIdOrderByCreatedAtAsc(postId);
 
+        List<PostDetailResponse.CommentSummary> comments = commentList.stream()
+                .map(comment -> new PostDetailResponse.CommentSummary(
+                        comment.getId(),
+                        comment.getContent(),
+                        comment.getUser().getNickName(),
+                        comment.getCreatedAt()
+                ))
+                .toList();
+        boolean liked = false;
+        if (loginUserId != null) {
+            liked = likeRepository.existsByPostIdAndUserId(postId, loginUserId);
+        }
         return new PostDetailResponse(
                 post.getId(),
                 post.getTitle(),
@@ -94,11 +112,11 @@ public class PostServiceImpl implements PostService {
                 post.getCode(),
                 post.getLikes(),
                 post.getShares(),
-                0,
-                false,
+                comments.size(),
+                liked,
                 post.getUser().getNickName(),
                 tags,
-                List.of(),
+                comments,
                 post.getCreatedAt()
         );
     }
