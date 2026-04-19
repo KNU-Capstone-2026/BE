@@ -22,7 +22,7 @@ import com.capstone.be.chat.infrastructure.ChatRoomUserRepository;
 import com.capstone.be.global.api.error.domain.GeneralErrorCode;
 import com.capstone.be.global.api.exception.BusinessException;
 import com.capstone.be.user.domain.User;
-import com.capstone.be.user.infrastructure.UserRepository;
+import com.capstone.be.user.domain.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
