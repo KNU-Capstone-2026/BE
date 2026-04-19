@@ -22,7 +22,6 @@ public interface ProjectUserRepository extends JpaRepository<ProjectUser, Long> 
     List<PartMembers> countGroupByProjectId(Long projectId);
 
     void deleteByProjectId(Long projectId);
-    long countByProjectIdAndPart(Long projectId, Part part);
 
     boolean existsByProjectIdAndUserId(Long projectId, Long userId);
 
