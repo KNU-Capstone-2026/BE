@@ -44,4 +44,13 @@ public class Post extends BaseEntity {
         if (image != null) this.image = image;
         if (code != null) this.code = code;
     }
+    public void increaseLikes() {
+        this.likes++;
+    }
+
+    public void decreaseLikes() {
+        if (this.likes > 0) {
+            this.likes--;
+        }
+    }
 }
