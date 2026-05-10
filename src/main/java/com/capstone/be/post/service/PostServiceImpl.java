@@ -58,7 +58,9 @@ public class PostServiceImpl implements PostService {
         Post savedPost = postRepository.save(post);
         saveTags(savedPost, request.tags());
 
-        return PostCreateResponse.from(savedPost);
+        Long PostId = savedPost.getId();
+
+        return PostCreateResponse.from(PostId);
     }
 
     @Override
