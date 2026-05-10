@@ -1,4 +1,4 @@
-package com.capstone.be.post.dto.req.comment;
+package com.capstone.be.post.api.dto.req.comment;
 
 public record CommentUpdateRequest(
         String content,

@@ -1,4 +1,4 @@
-package com.capstone.be.post.dto.res.comment;
+package com.capstone.be.post.api.dto.res.comment;
 
 import java.time.LocalDateTime;
 
