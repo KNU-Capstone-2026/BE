@@ -4,18 +4,19 @@ import com.capstone.be.global.api.error.domain.ApplicationErrorCode;
 import com.capstone.be.global.api.error.domain.ProjectErrorCode;
 import com.capstone.be.global.api.error.domain.UserErrorCode;
 import com.capstone.be.global.api.exception.BusinessException;
+import com.capstone.be.project.application.dto.command.ApplicationStatusCommand;
+import com.capstone.be.project.application.dto.command.CreateApplicationCommand;
+import com.capstone.be.project.application.dto.command.DeleteApplicationCommand;
+import com.capstone.be.project.application.dto.command.UpdateApplicationCommand;
+import com.capstone.be.project.application.dto.result.ApplicationResult;
+import com.capstone.be.project.application.dto.result.ApplicationStatusResult;
 import com.capstone.be.project.domain.Application;
 import com.capstone.be.project.domain.Project;
 import com.capstone.be.project.domain.ProjectUser;
 import com.capstone.be.project.domain.enums.ProjectApplicationStatus;
 import com.capstone.be.project.domain.enums.ProjectRole;
 import com.capstone.be.project.infrastructure.ApplicationRepository;
-import com.capstone.be.project.infrastructure.ProjectRepository;
 import com.capstone.be.project.infrastructure.ProjectUserRepository;
-import com.capstone.be.project.presentation.dto.req.ApplicationRequest;
-import com.capstone.be.project.presentation.dto.req.ApplicationStatusRequest;
-import com.capstone.be.project.presentation.dto.res.ApplicationResponse;
-import com.capstone.be.project.presentation.dto.res.ApplicationStatusResponse;
 import com.capstone.be.user.domain.User;
 import com.capstone.be.user.domain.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -28,7 +29,6 @@ public class ApplicationCommandServiceImpl implements ApplicationCommandService 
 
     private final ApplicationRepository applicationRepository;
     private final UserRepository userRepository;
-    private final ProjectRepository projectRepository;
     private final ProjectUserRepository projectUserRepository;
 
     private final ProjectQueryService projectQueryService;
@@ -36,79 +36,79 @@ public class ApplicationCommandServiceImpl implements ApplicationCommandService 
 
     @Override
     @Transactional
-    public ApplicationResponse createProjectApplication(
-            Long projectId, ApplicationRequest request, Long userId
+    public ApplicationResult createProjectApplication(
+            CreateApplicationCommand command
     ) {
 
-        User user = getUser(userId);
-        Project project = projectQueryService.getProject(projectId);
+        User user = getUser(command.userId());
+        Project project = projectQueryService.getProject(command.projectId());
 
-        validateExistsProjectUser(userId, projectId);
-        validateExistsApplication(userId, projectId);
+        validateExistsProjectUser(command.userId(), command.projectId());
+        validateExistsApplication(command.userId(), command.projectId());
 
-        Application application = Application.from(request, user, project);
+        Application application = Application.from(
+                command.request().motivation(), command.request().part(), user, project
+        );
 
         applicationRepository.save(application);
 
-        return ApplicationResponse.from(application);
+        return ApplicationResult.from(application);
+    }
+
+
+    @Override
+    @Transactional
+    public void deleteProjectApplication(DeleteApplicationCommand command) {
+
+        Application application = applicationQueryService.getApplication(command.applicationId());
+
+        validateProjectApplication(command.projectId(), application);
+        validateApplicationCreator(command.userId(), application);
+
+        applicationRepository.deleteById(command.applicationId());
 
     }
 
 
     @Override
     @Transactional
-    public void deleteProjectApplication(Long projectId, Long applicationId, Long userId) {
-
-        Application application = applicationQueryService.getApplication(applicationId);
-
-        validateProjectApplication(projectId, application);
-        validateApplicationCreator(userId, application);
-
-
-        applicationRepository.deleteById(applicationId);
-
-    }
-
-
-    @Override
-    @Transactional
-    public ApplicationResponse updateProjectApplication(
-            Long projectId, Long applicationId, ApplicationRequest request, Long userId
+    public ApplicationResult updateProjectApplication(
+            UpdateApplicationCommand command
     ) {
 
-        Application application = applicationQueryService.getApplication(applicationId);
+        Application application = applicationQueryService.getApplication(command.applicationId());
 
-        validateProjectApplication(projectId, application);
-        validateApplicationCreator(userId, application);
+        validateProjectApplication(command.projectId(), application);
+        validateApplicationCreator(command.userId(), application);
 
-        application.updateApplication(request);
+        application.updateApplication(command.request().motivation(), command.request().part());
 
-        return ApplicationResponse.from(application);
+        return ApplicationResult.from(application);
 
     }
 
     @Override
     @Transactional
-    public ApplicationStatusResponse updateProjectApplicationStatus(
-            Long projectId, Long applicationId, ApplicationStatusRequest request, Long userId
+    public ApplicationStatusResult updateProjectApplicationStatus(
+            ApplicationStatusCommand command
     ) {
 
-        validateProjectLeader(userId, projectId);
+        validateProjectLeader(command.userId(), command.projectId());
 
-        Application application = applicationQueryService.getApplication(applicationId);
+        Application application = applicationQueryService.getApplication(command.applicationId());
 
-        validateProjectApplication(projectId, application);
+        validateProjectApplication(command.projectId(), application);
 
         validateExistsApplicationStatus(application);
 
-        application.updateApplicationStatus(request);
+        application.updateApplicationStatus(command.request().status());
 
         if(application.isAccept()) {
             ProjectUser projectUser = ProjectUser.from(application);
             projectUserRepository.save(projectUser);
         }
 
-        return ApplicationStatusResponse.from(application);
+        return ApplicationStatusResult.from(application);
 
     }
 

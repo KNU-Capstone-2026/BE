@@ -4,6 +4,7 @@ import com.capstone.be.global.api.response.CommonResponse;
 import com.capstone.be.global.api.response.PageResponse;
 import com.capstone.be.project.application.ApplicationCommandService;
 import com.capstone.be.project.application.ApplicationQueryService;
+import com.capstone.be.project.application.dto.command.*;
 import com.capstone.be.project.presentation.dto.req.ApplicationRequest;
 import com.capstone.be.project.presentation.dto.req.ApplicationStatusRequest;
 import com.capstone.be.project.presentation.dto.res.ApplicationDetailResponse;
@@ -31,13 +32,15 @@ public class ApplicationController {
             @AuthenticationPrincipal Long userId,
             Pageable pageable
     ){
-        return ResponseEntity.ok(
-                CommonResponse.onSuccess(
-                        applicationQueryService.getAllProjectApplications(
-                                projectId, userId, pageable
+
+        PageResponse<ApplicationResponse> response =
+                applicationQueryService
+                        .getAllProjectApplications(
+                                GetAllApplicationCommand.of(projectId, userId, pageable)
                         )
-                )
-        );
+                        .map(ApplicationResponse::from);
+
+        return ResponseEntity.ok(CommonResponse.onSuccess(response));
     }
 
 
@@ -49,8 +52,10 @@ public class ApplicationController {
     ){
         return ResponseEntity.ok(
                 CommonResponse.onSuccess(
-                        applicationQueryService.getProjectApplication(
-                                projectId, applicationId, userId
+                        ApplicationDetailResponse.from(
+                            applicationQueryService.getProjectApplication(
+                                    GetApplicationCommand.of(projectId, applicationId, userId)
+                            )
                         )
                 )
         );
@@ -65,10 +70,14 @@ public class ApplicationController {
     ){
         return ResponseEntity.status(HttpStatus.CREATED).
                 body(
-                        CommonResponse.onSuccess(
-                                applicationCommandService.createProjectApplication(
-                                        projectId, request, userId
-                                )
+                       CommonResponse.onSuccess(
+                               ApplicationResponse.from(
+                                    applicationCommandService.createProjectApplication(
+                                            CreateApplicationCommand.of(
+                                                    projectId, request, userId
+                                            )
+                                    )
+                               )
                         )
                 );
     }
@@ -82,7 +91,7 @@ public class ApplicationController {
     ){
 
         applicationCommandService.deleteProjectApplication(
-                projectId, applicationId, userId
+                DeleteApplicationCommand.of(projectId, applicationId, userId)
         );
 
         return ResponseEntity.ok(
@@ -100,8 +109,12 @@ public class ApplicationController {
     ){
         return ResponseEntity.ok(
                 CommonResponse.onSuccess(
-                        applicationCommandService.updateProjectApplication(
-                                projectId, applicationId, request, userId
+                        ApplicationResponse.from(
+                            applicationCommandService.updateProjectApplication(
+                                    UpdateApplicationCommand.of(
+                                            projectId, applicationId, request, userId
+                                    )
+                            )
                         )
                 )
         );
@@ -116,8 +129,12 @@ public class ApplicationController {
     ){
         return ResponseEntity.ok(
                 CommonResponse.onSuccess(
-                        applicationCommandService.updateProjectApplicationStatus(
-                                projectId, applicationId, request, userId
+                        ApplicationStatusResponse.from(
+                            applicationCommandService.updateProjectApplicationStatus(
+                                    ApplicationStatusCommand.of(
+                                            projectId, applicationId, request, userId
+                                    )
+                            )
                         )
                 )
         );

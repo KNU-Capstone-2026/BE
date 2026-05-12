@@ -3,6 +3,10 @@ package com.capstone.be.project.application;
 import com.capstone.be.global.api.error.domain.ApplicationErrorCode;
 import com.capstone.be.global.api.exception.BusinessException;
 import com.capstone.be.global.api.response.PageResponse;
+import com.capstone.be.project.application.dto.command.GetAllApplicationCommand;
+import com.capstone.be.project.application.dto.command.GetApplicationCommand;
+import com.capstone.be.project.application.dto.result.ApplicationDetailResult;
+import com.capstone.be.project.application.dto.result.ApplicationResult;
 import com.capstone.be.project.domain.Application;
 import com.capstone.be.project.domain.Project;
 import com.capstone.be.project.infrastructure.ApplicationRepository;
@@ -10,7 +14,6 @@ import com.capstone.be.project.presentation.dto.res.ApplicationDetailResponse;
 import com.capstone.be.project.presentation.dto.res.ApplicationResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -22,24 +25,24 @@ public class ApplicationQueryServiceImpl implements ApplicationQueryService {
     private final ProjectQueryService projectQueryService;
 
     @Override
-    public PageResponse<ApplicationResponse> getAllProjectApplications(Long projectId, Long userId, Pageable pageable) {
+    public PageResponse<ApplicationResult> getAllProjectApplications(GetAllApplicationCommand command) {
 
-        validateProjectCreator(projectQueryService.getProject(projectId), userId);
+        validateProjectCreator(projectQueryService.getProject(command.projectId()), command.userId());
 
-        Page<Application> applications = applicationRepository.findAll(pageable);
+        Page<Application> applications = applicationRepository.findAll(command.pageable());
 
-        return PageResponse.of(applications, ApplicationResponse::from);
+        return PageResponse.of(applications, ApplicationResult::from);
     }
 
 
     @Override
-    public ApplicationDetailResponse getProjectApplication(Long projectId, Long applicationId, Long userId) {
+    public ApplicationDetailResult getProjectApplication(GetApplicationCommand command) {
 
-        Application application = getApplication(applicationId);
+        Application application = getApplication(command.applicationId());
 
-        validateApplicationUser(application, projectQueryService.getProject(projectId), userId);
+        validateApplicationUser(application, projectQueryService.getProject(command.projectId()), command.userId());
 
-        return ApplicationDetailResponse.from(application, userId);
+        return ApplicationDetailResult.from(application, command.userId());
     }
 
     public Application getApplication(Long applicationId) {

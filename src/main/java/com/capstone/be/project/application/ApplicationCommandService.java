@@ -1,16 +1,18 @@
 package com.capstone.be.project.application;
 
-import com.capstone.be.project.presentation.dto.req.ApplicationRequest;
-import com.capstone.be.project.presentation.dto.req.ApplicationStatusRequest;
-import com.capstone.be.project.presentation.dto.res.ApplicationResponse;
-import com.capstone.be.project.presentation.dto.res.ApplicationStatusResponse;
+import com.capstone.be.project.application.dto.command.ApplicationStatusCommand;
+import com.capstone.be.project.application.dto.command.CreateApplicationCommand;
+import com.capstone.be.project.application.dto.command.DeleteApplicationCommand;
+import com.capstone.be.project.application.dto.command.UpdateApplicationCommand;
+import com.capstone.be.project.application.dto.result.ApplicationResult;
+import com.capstone.be.project.application.dto.result.ApplicationStatusResult;
 
 public interface ApplicationCommandService {
-    ApplicationResponse createProjectApplication(Long projectId, ApplicationRequest request, Long userId);
+    ApplicationResult createProjectApplication(CreateApplicationCommand command);
 
-    void deleteProjectApplication(Long projectId, Long applicationId, Long userId);
+    void deleteProjectApplication(DeleteApplicationCommand command);
 
-    ApplicationResponse updateProjectApplication(Long projectId, Long applicationId, ApplicationRequest request, Long userId);
+    ApplicationResult updateProjectApplication(UpdateApplicationCommand command);
 
-    ApplicationStatusResponse updateProjectApplicationStatus(Long projectId, Long applicationId, ApplicationStatusRequest request, Long userId);
+    ApplicationStatusResult updateProjectApplicationStatus(ApplicationStatusCommand command);
 }

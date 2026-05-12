@@ -43,24 +43,24 @@ public class Application extends BaseEntity {
     @JoinColumn(name = "project_id", nullable = false)
     private Project project;
 
-    public static Application from(ApplicationRequest request, User user, Project project) {
+    public static Application from(String motivation, Part part, User user, Project project) {
 
         return Application.builder()
-                .motivation(request.motivation())
-                .part(request.part())
+                .motivation(motivation)
+                .part(part)
                 .project(project)
                 .user(user)
                 .build();
 
     }
 
-    public void updateApplication(ApplicationRequest request) {
-        this.motivation = request.motivation();
-        this.part = request.part();
+    public void updateApplication(String motivation, Part part) {
+        this.motivation = motivation;
+        this.part = part;
     }
 
-    public void updateApplicationStatus(ApplicationStatusRequest request) {
-        this.status = request.status();
+    public void updateApplicationStatus(ProjectApplicationStatus status) {
+        this.status = status;
     }
 
     public boolean isAccept() {
