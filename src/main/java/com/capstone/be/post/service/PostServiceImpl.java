@@ -1,5 +1,7 @@
 package com.capstone.be.post.service;
 
+import com.capstone.be.global.api.error.domain.UserErrorCode;
+import com.capstone.be.global.api.exception.BusinessException;
 import com.capstone.be.global.api.response.PageResponse;
 import com.capstone.be.post.api.dto.req.post.PostCreateRequest;
 import com.capstone.be.post.api.dto.req.post.PostShareRequest;
@@ -11,12 +13,10 @@ import com.capstone.be.post.api.dto.res.post.PostLikeResponse;
 import com.capstone.be.post.api.dto.res.post.PostListResponse;
 import com.capstone.be.post.api.dto.res.post.PostShareResponse;
 import com.capstone.be.post.api.dto.res.post.PostUpdateResponse;
-import com.capstone.be.post.entity.Comment;
+import com.capstone.be.global.api.error.domain.PostErrorCode;
+import com.capstone.be.post.entity.*;
 import com.capstone.be.post.repository.CommentRepository;
 import com.capstone.be.post.repository.LikeRepository;
-import com.capstone.be.post.entity.Post;
-import com.capstone.be.post.entity.PostTag;
-import com.capstone.be.post.entity.Tag;
 import com.capstone.be.post.enums.TagName;
 import com.capstone.be.post.repository.PostRepository;
 import com.capstone.be.post.repository.PostTagRepository;
@@ -45,8 +45,7 @@ public class PostServiceImpl implements PostService {
 
     @Override
     public PostCreateResponse createPost(Long loginUserId, PostCreateRequest request) {
-        User user = userJpaRepository.findById(loginUserId)
-                .orElseThrow(() -> new RuntimeException("존재하지 않는 사용자입니다."));
+        User user = getUser(loginUserId);
 
         Post post = Post.builder()
                 .title(request.title())
@@ -59,7 +58,9 @@ public class PostServiceImpl implements PostService {
         Post savedPost = postRepository.save(post);
         saveTags(savedPost, request.tags());
 
-        return new PostCreateResponse(savedPost.getId());
+        Long PostId = savedPost.getId();
+
+        return PostCreateResponse.from(PostId);
     }
 
     @Override
@@ -71,60 +72,30 @@ public class PostServiceImpl implements PostService {
                 ? postRepository.findByUserId(userId, pageable)
                 : postRepository.findAll(pageable);
 
-        return PageResponse.of(postPage, post -> new PostListResponse(
-                post.getId(),
-                post.getTitle(),
-                makePreview(post.getContent()),
-                post.getUser().getNickName(),
+        return PageResponse.of(postPage, post -> PostListResponse.of(
+                post,
                 getTagNames(post.getId()),
-                post.getLikes(),
-                0,
-                post.getCreatedAt()
+                commentRepository.countByPostId(post.getId())
         ));
     }
 
     @Override
     @Transactional(readOnly = true)
     public PostDetailResponse getPostDetail(Long postId, Long loginUserId) {
-        Post post = postRepository.findById(postId)
-                .orElseThrow(() -> new RuntimeException("게시글이 없습니다."));
+        Post post = getPost(postId);
 
         List<String> tags = getTagNames(postId);
         List<Comment> commentList = commentRepository.findByPostIdOrderByCreatedAtAsc(postId);
 
-        List<PostDetailResponse.CommentSummary> comments = commentList.stream()
-                .map(comment -> new PostDetailResponse.CommentSummary(
-                        comment.getId(),
-                        comment.getContent(),
-                        comment.getUser().getNickName(),
-                        comment.getCreatedAt()
-                ))
-                .toList();
-        boolean liked = false;
-        if (loginUserId != null) {
-            liked = likeRepository.existsByPostIdAndUserId(postId, loginUserId);
-        }
-        return new PostDetailResponse(
-                post.getId(),
-                post.getTitle(),
-                post.getContent(),
-                post.getImage(),
-                post.getCode(),
-                post.getLikes(),
-                post.getShares(),
-                comments.size(),
-                liked,
-                post.getUser().getNickName(),
-                tags,
-                comments,
-                post.getCreatedAt()
-        );
+        boolean liked = loginUserId != null &&
+                likeRepository.existsByPostIdAndUserId(postId, loginUserId);
+
+        return PostDetailResponse.of(post, tags, commentList, liked);
     }
 
     @Override
     public PostUpdateResponse updatePost(Long loginUserId, Long postId, PostUpdateRequest request) {
-        Post post = postRepository.findById(postId)
-                .orElseThrow(() -> new RuntimeException("게시글이 없습니다."));
+        Post post = getPost(postId);
 
         validatePostOwner(post, loginUserId);
 
@@ -140,41 +111,54 @@ public class PostServiceImpl implements PostService {
             saveTags(post, request.tags());
         }
 
-        return new PostUpdateResponse(post.getId());
+        return PostUpdateResponse.from(post);
     }
 
     @Override
     public PostDeleteResponse deletePost(Long loginUserId, Long postId) {
-        Post post = postRepository.findById(postId)
-                .orElseThrow(() -> new RuntimeException("게시글이 없습니다."));
+        Post post = getPost(postId);
 
         validatePostOwner(post, loginUserId);
 
+        likeRepository.deleteByPostId(postId);
         postTagRepository.deleteByPostId(postId);
         postRepository.delete(post);
 
-        return new PostDeleteResponse(postId);
+        return PostDeleteResponse.from(postId);
     }
 
     @Override
     public PostLikeResponse likePost(Long loginUserId, Long postId) {
-        return null;
+        User user = getUser(loginUserId);
+        Post post = getPost(postId);
+
+        validateNotAlreadyLiked(postId, loginUserId);
+
+        Like like = Like.builder()
+                .user(user)
+                .post(post)
+                .build();
+
+        likeRepository.save(like);
+        post.increaseLikes();
+
+        return PostLikeResponse.of(post, true);
     }
 
     @Override
     public PostLikeResponse unlikePost(Long loginUserId, Long postId) {
-        return null;
-    }
+        Post post = getPost(postId);
 
+        Like like = getLike(postId, loginUserId);
+
+        likeRepository.delete(like);
+        post.decreaseLikes();
+
+        return PostLikeResponse.of(post, false);
+    }
     @Override
     public PostShareResponse sharePost(Long postId, PostShareRequest request) {
         return null;
-    }
-
-    private void validatePostOwner(Post post, Long loginUserId) {
-        if (!post.getUser().getId().equals(loginUserId)) {
-            throw new RuntimeException("게시글 작성자만 수정/삭제할 수 있습니다.");
-        }
     }
 
     private void saveTags(Post post, List<String> tagNames) {
@@ -190,8 +174,8 @@ public class PostServiceImpl implements PostService {
                 .toList();
 
         for (String tagName : normalizedTagNames) {
-            Tag tag = tagRepository.findByTagName(TagName.valueOf(tagName))
-                    .orElseThrow(() -> new RuntimeException("존재하지 않는 태그입니다: " + tagName));
+
+            Tag tag = getTag(tagName);
 
             PostTag postTag = PostTag.builder()
                     .post(post)
@@ -208,10 +192,55 @@ public class PostServiceImpl implements PostService {
                 .toList();
     }
 
-    private String makePreview(String content) {
-        if (content == null || content.isBlank()) {
-            return "";
+    //  =======================
+//  ====    PRIVATE     ====
+//  =======================
+
+    private User getUser(Long userId) {
+        return userJpaRepository.findById(userId)
+                .orElseThrow(() -> new BusinessException(UserErrorCode.NOT_FOUND_USER));
+    }
+
+    private Post getPost(Long postId) {
+        return postRepository.findById(postId)
+                .orElseThrow(() -> new BusinessException(PostErrorCode.NOT_FOUND_POST));
+    }
+
+    private Like getLike(Long postId, Long userId) {
+        return likeRepository.findByPostIdAndUserId(postId, userId)
+                .orElseThrow(() -> new BusinessException(PostErrorCode.NOT_LIKED_POST));
+    }
+
+    private Tag getTag(String tagName) {
+        TagName enumTagName = parseTagName(tagName);
+
+        return tagRepository.findByTagName(enumTagName)
+                .orElseThrow(() ->
+                        new BusinessException(PostErrorCode.INVALID_TAG)
+                );
+    }
+
+    private TagName parseTagName(String tagName) {
+        try {
+            return TagName.valueOf(tagName);
+        } catch (IllegalArgumentException e) {
+            throw new BusinessException(PostErrorCode.INVALID_TAG);
         }
-        return content.length() > 30 ? content.substring(0, 30) + "..." : content;
+    }
+
+//  =======================
+//  ====     VALID     ====
+//  =======================
+
+    private void validatePostOwner(Post post, Long loginUserId) {
+        if (!post.getUser().getId().equals(loginUserId)) {
+            throw new BusinessException(PostErrorCode.NOT_POST_OWNER);
+        }
+    }
+
+    private void validateNotAlreadyLiked(Long postId, Long loginUserId) {
+        if (likeRepository.existsByPostIdAndUserId(postId, loginUserId)) {
+            throw new BusinessException(PostErrorCode.ALREADY_LIKED_POST);
+        }
     }
 }
