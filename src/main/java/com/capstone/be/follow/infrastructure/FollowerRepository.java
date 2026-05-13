@@ -9,6 +9,8 @@ import java.util.Optional;
 
 public interface FollowerRepository extends JpaRepository<Follower, Long> {
 
+    boolean existsByFollowerAndFollowing(User follower, User following);
+
     Optional<Follower> findByFollowerAndFollowing(User follower, User following);
 
     List<Follower> findAllByFollowerId(Long followerId);

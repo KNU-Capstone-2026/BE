@@ -1,4 +1,4 @@
-package com.capstone.be.chat.dto.req;
+package com.capstone.be.chat.presentation.dto.req;
 
 
 public record ChatMessageReadRequest(

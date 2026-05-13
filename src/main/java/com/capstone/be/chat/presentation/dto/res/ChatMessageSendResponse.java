@@ -1,8 +1,8 @@
-package com.capstone.be.chat.dto.res;
-
-import com.capstone.be.chat.enums.ChatType;
+package com.capstone.be.chat.presentation.dto.res;
 
 import java.time.LocalDateTime;
+
+import com.capstone.be.chat.domain.enums.ChatType;
 
 public record ChatMessageSendResponse(
 

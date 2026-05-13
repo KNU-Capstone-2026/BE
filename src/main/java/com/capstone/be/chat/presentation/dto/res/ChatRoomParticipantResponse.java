@@ -1,4 +1,4 @@
-package com.capstone.be.chat.dto.res;
+package com.capstone.be.chat.presentation.dto.res;
 
 public record ChatRoomParticipantResponse(
 

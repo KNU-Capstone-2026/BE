@@ -54,4 +54,20 @@ public class User extends BaseEntity {
         this.email = command.email();
         this.part = command.part();
     }
+
+    public void increaseFollowersCount() {
+        followers++;
+    }
+
+    public void decreaseFollowersCount() {
+        followers = Math.max(0, followers - 1);
+    }
+
+    public void increaseFollowingCount() {
+        following++;
+    }
+
+    public void decreaseFollowingCount() {
+        following = Math.max(0, following - 1);
+    }
 }

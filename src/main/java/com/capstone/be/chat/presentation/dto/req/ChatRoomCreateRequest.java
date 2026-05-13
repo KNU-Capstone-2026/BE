@@ -1,8 +1,8 @@
-package com.capstone.be.chat.dto.req;
-
-import com.capstone.be.chat.enums.ChatRoomType;
+package com.capstone.be.chat.presentation.dto.req;
 
 import java.util.List;
+
+import com.capstone.be.chat.domain.enums.ChatRoomType;
 
 public record ChatRoomCreateRequest(
 

@@ -1,9 +1,9 @@
-package com.capstone.be.chat.dto.res;
-
-import com.capstone.be.chat.enums.ChatRoomType;
+package com.capstone.be.chat.presentation.dto.res;
 
 import java.time.LocalDateTime;
 import java.util.List;
+
+import com.capstone.be.chat.domain.enums.ChatRoomType;
 
 public record ChatRoomCreateResponse(
 
