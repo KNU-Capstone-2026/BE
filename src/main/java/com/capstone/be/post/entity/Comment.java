@@ -29,4 +29,9 @@ public class Comment extends BaseEntity {
 
     @Column(nullable = false)
     private String content;
+
+    public void update(String content, String type) {
+        if (content != null) this.content = content;
+        if (type != null) this.type = type;
+    }
 }
