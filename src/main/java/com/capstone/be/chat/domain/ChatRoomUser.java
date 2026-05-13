@@ -12,7 +12,7 @@ import lombok.NoArgsConstructor;
 @Getter
 @NoArgsConstructor
 @AllArgsConstructor
-@Table(name = "chats",
+@Table(name = "chats_rooms_user",
     uniqueConstraints = {
         @UniqueConstraint(columnNames = {"user_id", "chat_room_id"})
     }
