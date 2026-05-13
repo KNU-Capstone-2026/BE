@@ -11,6 +11,7 @@ import com.capstone.be.post.api.dto.res.comment.CommentCreateResponse;
 import com.capstone.be.post.api.dto.res.comment.CommentDeleteResponse;
 import com.capstone.be.post.api.dto.res.comment.CommentUpdateResponse;
 import com.capstone.be.post.api.dto.res.post.*;
+import com.capstone.be.post.service.CommentService;
 import com.capstone.be.post.service.PostService;
 import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
@@ -18,14 +19,13 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
-import java.time.LocalDateTime;
-
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/posts")
 public class PostController {
 
     private final PostService postService;
+    private final CommentService commentService;
 
     @Operation(summary = "게시물 작성", description = "게시물 작성 api")
     @PostMapping
@@ -120,44 +120,37 @@ public class PostController {
     @Operation(summary = "댓글 작성", description = "댓글 작성 api")
     @PostMapping("/{postId}/comments")
     public ResponseEntity<CommonResponse<CommentCreateResponse>> createComment(
+            @AuthenticationPrincipal Long  loginUserId,
             @PathVariable Long postId,
-            @RequestBody CommentCreateRequest commentCreateReqDTO
+            @RequestBody CommentCreateRequest request
     ) {
-        CommentCreateResponse result = new CommentCreateResponse(
-                1L,
-                postId,
-                commentCreateReqDTO.content(),
-                commentCreateReqDTO.type(),
-                "작성자",
-                LocalDateTime.now()
-        );
-        return ResponseEntity.ok(CommonResponse.onSuccess(result));
+        return ResponseEntity.ok(CommonResponse.onSuccess(
+                commentService.createComment(loginUserId, postId, request)
+        ));
     }
 
     @Operation(summary = "댓글 수정", description = "댓글 수정 api")
     @PatchMapping("/{postId}/comments/{commentId}")
     public ResponseEntity<CommonResponse<CommentUpdateResponse>> updateComment(
+            @AuthenticationPrincipal Long loginUserId,
             @PathVariable Long postId,
             @PathVariable Long commentId,
-            @RequestBody CommentUpdateRequest commentUpdateReqDTO
+            @RequestBody CommentUpdateRequest request
     ) {
-        CommentUpdateResponse result = new CommentUpdateResponse(
-                commentId,
-                postId,
-                commentUpdateReqDTO.content(),
-                commentUpdateReqDTO.type(),
-                LocalDateTime.now()
-        );
-        return ResponseEntity.ok(CommonResponse.onSuccess(result));
+        return ResponseEntity.ok(CommonResponse.onSuccess(
+                commentService.updateComment(loginUserId, postId, commentId, request)
+        ));
     }
 
     @Operation(summary = "댓글 삭제", description = "댓글 삭제 api")
     @DeleteMapping("/{postId}/comments/{commentId}")
     public ResponseEntity<CommonResponse<CommentDeleteResponse>> deleteComment(
+            @AuthenticationPrincipal Long loginUserId,
             @PathVariable Long postId,
             @PathVariable Long commentId
     ) {
-        CommentDeleteResponse result = new CommentDeleteResponse(commentId, postId);
-        return ResponseEntity.ok(CommonResponse.onSuccess(result));
+        return ResponseEntity.ok(CommonResponse.onSuccess(
+                commentService.deleteComment(loginUserId, postId, commentId)
+        ));
     }
 }

@@ -7,7 +7,10 @@ import com.capstone.be.post.api.dto.res.comment.CommentDeleteResponse;
 import com.capstone.be.post.api.dto.res.comment.CommentUpdateResponse;
 
 public interface CommentService {
-    CommentCreateResponse createComment(Long postId, CommentCreateRequest request);
-    CommentUpdateResponse updateComment(Long postId, Long commentId, CommentUpdateRequest request);
-    CommentDeleteResponse deleteComment(Long postId, Long commentId);
+
+    CommentCreateResponse createComment(Long loginUserId, Long postId, CommentCreateRequest request);
+
+    CommentUpdateResponse updateComment(Long loginUserId, Long postId, Long commentId, CommentUpdateRequest request);
+
+    CommentDeleteResponse deleteComment(Long loginUserId, Long postId, Long commentId);
 }
