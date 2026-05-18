@@ -44,7 +44,7 @@ public class Project extends BaseEntity {
     private ProjectStatus status;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @Column(nullable = false)
+    @JoinColumn(name = "creator_id", nullable = false)
     private User creator;
 
     public static Project createProject(ProjectRequest request, User user) {
