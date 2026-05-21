@@ -24,7 +24,7 @@ public class RedisService {
         String key = PREFIX + userId;
 
         redisTemplate.opsForValue()
-                .set(key, refreshToken, REFRESH_TOKEN_EXPIRE_TIME);
+                .set(key, refreshToken, Duration.ofMillis(REFRESH_TOKEN_EXPIRE_TIME));
     }
 
 

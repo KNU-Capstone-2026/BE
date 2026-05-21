@@ -9,6 +9,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.oauth2.client.userinfo.DefaultOAuth2UserService;
 import org.springframework.security.oauth2.client.userinfo.OAuth2UserRequest;
+import org.springframework.security.oauth2.core.OAuth2AuthenticationException;
+import org.springframework.security.oauth2.core.OAuth2Error;
 import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.stereotype.Service;
 
@@ -38,7 +40,14 @@ public class CustomOAuth2UserService extends DefaultOAuth2UserService {
         String provider = userInfo.getProvider();
         String providerId = userInfo.getProviderId();
 
-        User user = userRepository.findByEmail(email)
+        if (email == null || providerId == null || !userInfo.isEmailVerified()) {
+            throw new OAuth2AuthenticationException(
+                    new OAuth2Error("invalid_oauth2_user_info"),
+                    "OAuth2 user information is invalid or email is not verified."
+            );
+        }
+
+        User user = userRepository.findByProviderAndProviderId(provider, providerId)
                 .orElseGet(() -> userRepository.save(
                         User.builder()
                                 .email(email)

@@ -21,4 +21,9 @@ public class GoogleUserInfo implements OAuth2UserInfo {
     public String getProviderId() {
         return (String) attributes.get("sub");
     }
+
+    @Override
+    public boolean isEmailVerified() {
+        return Boolean.TRUE.equals(attributes.get("email_verified"));
+    }
 }

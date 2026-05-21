@@ -48,3 +48,8 @@ logging:
     org.springframework.security: DEBUG
     org.springframework.web.client: DEBUG
 
+app:
+  oauth2:
+    authorized-redirect-uri: ${OAUTH2_AUTHORIZED_REDIRECT_URI:http://localhost:3000/oauth/callback}
+  cookie:
+    secure: ${COOKIE_SECURE:false}
