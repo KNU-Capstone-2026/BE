@@ -30,4 +30,18 @@ public record PageResponse<T>(
                 pageData.isLast()
         );
     }
+
+    public <R> PageResponse<R> map(Function<T, R> mapper) {
+        return new PageResponse<>(
+                content.stream()
+                        .map(mapper)
+                        .toList(),
+                page,
+                size,
+                totalElements,
+                totalPages,
+                first,
+                last
+        );
+    }
 }

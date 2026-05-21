@@ -49,15 +49,15 @@ public class ProjectQueryServiceImpl implements ProjectQueryService {
         return ProjectDetailResponse.from(project, members);
     }
 
-
-    // =============================
-    // ====      Getter          ===
-    // =============================
-
-    private Project getProject(Long projectId) {
+    public Project getProject(Long projectId) {
         return projectRepository.findById(projectId)
                 .orElseThrow(()-> new BusinessException(ProjectErrorCode.NOT_FOUND_PROJECT));
     }
+
+    // =============================
+    // ====      Getter          ===
+
+    // =============================
 
     private Map<Part, MemberCount> getPartMembers(Project project) {
 
@@ -68,6 +68,8 @@ public class ProjectQueryServiceImpl implements ProjectQueryService {
         return MemberCount.toMap(project, currentMembers);
 
     }
+
+
 
 
 }

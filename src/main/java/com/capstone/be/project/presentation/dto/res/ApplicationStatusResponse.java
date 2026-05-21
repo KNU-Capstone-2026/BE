@@ -1,5 +1,6 @@
 package com.capstone.be.project.presentation.dto.res;
 
+import com.capstone.be.project.application.dto.result.ApplicationStatusResult;
 import com.capstone.be.project.domain.Application;
 import com.capstone.be.project.domain.enums.ProjectApplicationStatus;
 import com.capstone.be.user.domain.enums.Part;
@@ -18,13 +19,13 @@ public record ApplicationStatusResponse (
 
 ){
     public static ApplicationStatusResponse from (
-            Application application
+            ApplicationStatusResult result
     ) {
         return new ApplicationStatusResponse(
-                application.getUser().getId(),
-                application.getPart(),
-                application.getStatus(),
-                LocalDateTime.now()
+                result.userId(),
+                result.part(),
+                result.status(),
+                result.updateAt()
         );
     }
 }

@@ -12,14 +12,14 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
-public class UserService {
+@Transactional(readOnly = true)
+public class UserQueryServiceImpl implements UserQueryService {
 
     private final UserRepository userRepository;
 
 //    private final ApplicationEventPublisher eventPublisher;
 
 //    @TransactionalEventListener
-    @Transactional(readOnly = true)
     public UserProfileResult getUserProfile(Long userId) {
 
         User user = getUser(userId);
@@ -28,24 +28,11 @@ public class UserService {
     }
 
 
-    @Transactional
-    public UserProfileResult updateMyProfile(
-            UserProfileCommand command
-            ) {
-
-        User user = getUser(command.userId());
-
-        user.updateProfile(command);
-
-        return UserProfileResult.from(user);
-     }
-
-
     //  =======================
     //  ===     PRIVATE     ===
     //  =======================
 
-    private User getUser(Long userId) {
+    public User getUser(Long userId) {
         return userRepository.findById(userId)
                 .orElseThrow(
                         () -> new BusinessException(UserErrorCode.NOT_FOUND_USER)

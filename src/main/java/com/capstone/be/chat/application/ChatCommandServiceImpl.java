@@ -59,7 +59,7 @@ public class ChatCommandServiceImpl implements ChatCommandService {
 
             User otherUser = getUser(otherUserId);
 
-            ChatRoom existingRoom = chatRoomRepository.findDirectMessageRoom(userId, otherUserId).orElse(null);
+            ChatRoom existingRoom = chatRoomRepository.findDirectMessageRoom(ChatRoomType.DM, userId, otherUserId).orElse(null);
             if (existingRoom != null) {
                 return new ChatRoomCreateResponse(
                         existingRoom.getId(),

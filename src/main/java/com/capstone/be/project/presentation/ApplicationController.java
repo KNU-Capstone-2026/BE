@@ -4,6 +4,7 @@ import com.capstone.be.global.api.response.CommonResponse;
 import com.capstone.be.global.api.response.PageResponse;
 import com.capstone.be.project.application.ApplicationCommandService;
 import com.capstone.be.project.application.ApplicationQueryService;
+import com.capstone.be.project.application.dto.command.*;
 import com.capstone.be.project.presentation.dto.req.ApplicationRequest;
 import com.capstone.be.project.presentation.dto.req.ApplicationStatusRequest;
 import com.capstone.be.project.presentation.dto.res.ApplicationDetailResponse;
@@ -31,13 +32,15 @@ public class ApplicationController {
             @AuthenticationPrincipal Long userId,
             Pageable pageable
     ){
-        return ResponseEntity.ok(
-                CommonResponse.onSuccess(
-                        applicationQueryService.getAllProjectApplications(
-                                projectId, userId, pageable
+
+        PageResponse<ApplicationResponse> response =
+                applicationQueryService
+                        .getAllProjectApplications(
+                                GetAllApplicationCommand.of(projectId, userId, pageable)
                         )
-                )
-        );
+                        .map(ApplicationResponse::from);
+
+        return ResponseEntity.ok(CommonResponse.onSuccess(response));
     }
 
 
@@ -49,8 +52,10 @@ public class ApplicationController {
     ){
         return ResponseEntity.ok(
                 CommonResponse.onSuccess(
-                        applicationQueryService.getProjectApplication(
-                                projectId, applicationId, userId
+                        ApplicationDetailResponse.from(
+                            applicationQueryService.getProjectApplication(
+                                    GetApplicationCommand.of(projectId, applicationId, userId)
+                            )
                         )
                 )
         );
@@ -58,34 +63,40 @@ public class ApplicationController {
 
 
     @PostMapping("/{projectId}/applications")
-    public ResponseEntity<CommonResponse<ApplicationResponse>> createProjectApplicationDetail(
+    public ResponseEntity<CommonResponse<ApplicationResponse>> createProjectApplication(
             @PathVariable Long projectId,
             @RequestBody ApplicationRequest request,
             @AuthenticationPrincipal Long userId
     ){
         return ResponseEntity.status(HttpStatus.CREATED).
                 body(
-                        CommonResponse.onSuccess(
-                                applicationCommandService.createProjectApplication(
-                                        projectId, request, userId
-                                )
+                       CommonResponse.onSuccess(
+                               ApplicationResponse.from(
+                                    applicationCommandService.createProjectApplication(
+                                            CreateApplicationCommand.of(
+                                                    projectId, request, userId
+                                            )
+                                    )
+                               )
                         )
                 );
     }
 
 
     @DeleteMapping("/{projectId}/applications/{applicationId}")
-    public ResponseEntity<Void> deleteProjectApplication(
+    public ResponseEntity<CommonResponse<Void>> deleteProjectApplication(
             @PathVariable Long projectId,
             @PathVariable Long applicationId,
             @AuthenticationPrincipal Long userId
     ){
 
         applicationCommandService.deleteProjectApplication(
-                applicationId, userId
+                DeleteApplicationCommand.of(projectId, applicationId, userId)
         );
 
-        return ResponseEntity.noContent().build();
+        return ResponseEntity.ok(
+                CommonResponse.onSuccess(null)
+        );
     }
 
 
@@ -98,15 +109,19 @@ public class ApplicationController {
     ){
         return ResponseEntity.ok(
                 CommonResponse.onSuccess(
-                        applicationCommandService.updateProjectApplication(
-                                projectId, applicationId, request, userId
+                        ApplicationResponse.from(
+                            applicationCommandService.updateProjectApplication(
+                                    UpdateApplicationCommand.of(
+                                            projectId, applicationId, request, userId
+                                    )
+                            )
                         )
                 )
         );
     }
 
     @PatchMapping("/{projectId}/applications/{applicationId}/status")
-    public ResponseEntity<CommonResponse<ApplicationStatusResponse>> getProjectApplicationStatus(
+    public ResponseEntity<CommonResponse<ApplicationStatusResponse>> updateProjectApplicationStatus(
             @PathVariable Long projectId,
             @PathVariable Long applicationId,
             @RequestBody ApplicationStatusRequest request,
@@ -114,8 +129,12 @@ public class ApplicationController {
     ){
         return ResponseEntity.ok(
                 CommonResponse.onSuccess(
-                        applicationCommandService.updateProjectApplicationStatus(
-                                projectId, applicationId, request, userId
+                        ApplicationStatusResponse.from(
+                            applicationCommandService.updateProjectApplicationStatus(
+                                    ApplicationStatusCommand.of(
+                                            projectId, applicationId, request, userId
+                                    )
+                            )
                         )
                 )
         );

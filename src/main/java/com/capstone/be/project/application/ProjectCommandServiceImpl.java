@@ -2,7 +2,6 @@ package com.capstone.be.project.application;
 
 
 import com.capstone.be.global.api.error.domain.ProjectErrorCode;
-import com.capstone.be.global.api.error.domain.UserErrorCode;
 import com.capstone.be.global.api.exception.BusinessException;
 import com.capstone.be.project.domain.Project;
 import com.capstone.be.project.domain.enums.MemberCount;
@@ -11,11 +10,13 @@ import com.capstone.be.project.infrastructure.ProjectUserRepository;
 import com.capstone.be.project.infrastructure.dto.PartMembers;
 import com.capstone.be.project.presentation.dto.req.ProjectRequest;
 import com.capstone.be.project.presentation.dto.res.ProjectDetailResponse;
+import com.capstone.be.user.application.UserQueryService;
 import com.capstone.be.user.domain.User;
 import com.capstone.be.user.domain.enums.Part;
-import com.capstone.be.user.domain.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 
 import java.util.List;
 import java.util.Map;
@@ -23,17 +24,20 @@ import java.util.Map;
 
 @Service
 @RequiredArgsConstructor
+@Transactional
 public class ProjectCommandServiceImpl implements ProjectCommandService {
 
     private final ProjectRepository projectRepository;
     private final ProjectUserRepository projectUserRepository;
-    private final UserRepository userRepository;
+
+    private final UserQueryService userQueryService;
+    private final ProjectQueryService projectQueryService;
 
 
     @Override
     public ProjectDetailResponse createProject(ProjectRequest request, Long userId) {
 
-        User user = getUser(userId);
+        User user = userQueryService.getUser(userId);
 
         Project project = Project.createProject(request, user);
 
@@ -45,9 +49,9 @@ public class ProjectCommandServiceImpl implements ProjectCommandService {
     @Override
     public ProjectDetailResponse updateProject(Long projectId, ProjectRequest request, Long userId) {
 
-        User user = getUser(userId);
+        User user = userQueryService.getUser(userId);
 
-        Project project = getProject(projectId);
+        Project project = projectQueryService.getProject(projectId);
 
         validateCreator(project, user);
 
@@ -59,9 +63,9 @@ public class ProjectCommandServiceImpl implements ProjectCommandService {
     @Override
     public void deleteProject(Long projectId, Long userId) {
 
-        User user = getUser(userId);
+        User user = userQueryService.getUser(userId);
 
-        Project project = getProject(projectId);
+        Project project = projectQueryService.getProject(projectId);
 
         validateCreator(project, user);
 
@@ -74,19 +78,6 @@ public class ProjectCommandServiceImpl implements ProjectCommandService {
     //  =======================
     //  ====    PRIVATE     ===
     //  =======================
-
-
-    private User getUser(Long userId) {
-        return userRepository.findById(userId)
-                .orElseThrow(() -> new BusinessException(UserErrorCode.NOT_FOUND_USER));
-    }
-
-    private Project getProject(Long projectId) {
-        return projectRepository.findById(projectId)
-                .orElseThrow(
-                        () -> new BusinessException(ProjectErrorCode.NOT_FOUND_PROJECT)
-                );
-    }
 
     // 파트별 현재 인원 수 조회
     private List<PartMembers> getMembersByPart(Long projectId) {
