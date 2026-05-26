@@ -7,11 +7,16 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.ResponseCookie;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
 import org.springframework.stereotype.Component;
+import org.springframework.web.util.UriComponentsBuilder;
 
 import java.io.IOException;
+import java.time.Duration;
 
 
 @Slf4j
@@ -21,6 +26,15 @@ public class OAuth2AuthenticationSuccessHandler implements AuthenticationSuccess
 
     private final JwtUtil jwtUtil;
     private final RedisService redisService;
+
+    @Value("${app.oauth2.authorized-redirect-uri}")
+    private String authorizedRedirectUri;
+
+    @Value("${spring.jwt.refresh-token.expire-time}")
+    private Long refreshTokenExpireTime;
+
+    @Value("${app.cookie.secure:false}")
+    private boolean secureCookie;
 
     @Override
     public void onAuthenticationSuccess(
@@ -33,29 +47,30 @@ public class OAuth2AuthenticationSuccessHandler implements AuthenticationSuccess
 
         String accessToken = jwtUtil.createAccessToken(
                 user.getUserId(),
-                user.getAuthorities().toString()
+                user.getRoleName()
         );
 
         String refreshToken = jwtUtil.createRefreshToken(
                 user.getUserId(),
-                user.getAuthorities().toString()
-        );
-
-        // JSON 응답 설정
-        response.setContentType("application/json;charset=UTF-8");
-
-        // Swagger 테스트용 헤더
-        response.addHeader("Authorization", "Bearer " + accessToken);
-
-
-
-        String json = String.format(
-                "{\"accessToken\":\"%s\",\"refreshToken\":\"%s\"}",
-                accessToken, refreshToken
+                user.getRoleName()
         );
 
         redisService.set(user.getUserId(), refreshToken);
 
-        response.getWriter().write(json);
+        ResponseCookie refreshTokenCookie = ResponseCookie.from("refreshToken", refreshToken)
+                .httpOnly(true)
+                .secure(secureCookie)
+                .sameSite("Lax")
+                .path("/")
+                .maxAge(Duration.ofMillis(refreshTokenExpireTime))
+                .build();
+
+        String redirectUri = UriComponentsBuilder.fromUriString(authorizedRedirectUri)
+                .fragment("accessToken=" + accessToken)
+                .build()
+                .toUriString();
+
+        response.addHeader(HttpHeaders.SET_COOKIE, refreshTokenCookie.toString());
+        response.sendRedirect(redirectUri);
     }
 }

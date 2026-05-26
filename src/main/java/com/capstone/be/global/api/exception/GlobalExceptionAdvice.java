@@ -6,7 +6,9 @@ import com.capstone.be.global.api.error.domain.GeneralErrorCode;
 import com.capstone.be.global.api.response.CommonResponse;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
@@ -25,6 +27,31 @@ public class GlobalExceptionAdvice {
         // [traceId: abc-123] [BusinessException] uri=/api/members code= ... msg=...
         log.warn("[traceId: {}] [BusinessException] uri={} code={} msg={}",
                 traceId, request.getRequestURI(), code.getCode(),ex.getMessage());
+
+        CommonResponse<Void> response = CommonResponse.onFailure(
+                code.getMessage(),
+                code.getCode()
+        );
+
+        return ResponseEntity.status(code.getStatus()).body(response);
+    }
+
+
+    @ExceptionHandler(NoResourceFoundException.class)
+    public ResponseEntity<CommonResponse<Void>> handleNoResourceFoundException(
+            HttpServletRequest request, NoResourceFoundException ex
+    ) {
+        String traceId = request.getHeader("X-Request-ID");
+        String requestUri = request.getRequestURI();
+
+        if ("/favicon.ico".equals(requestUri)) {
+            return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
+        }
+
+        BaseErrorCode code = GeneralErrorCode.NOT_FOUND;
+
+        log.warn("[traceId: {}] [NoResourceFoundException] uri={} msg={}",
+                traceId, requestUri, ex.getMessage());
 
         CommonResponse<Void> response = CommonResponse.onFailure(
                 code.getMessage(),
