@@ -1,4 +1,4 @@
-package com.capstone.be.chat.domain;
+package com.capstone.be.global.api.error.domain;
 
 import com.capstone.be.global.api.error.BaseErrorCode;
 import lombok.Getter;

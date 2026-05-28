@@ -12,7 +12,7 @@ import com.capstone.be.chat.domain.ChatRoom;
 import com.capstone.be.chat.domain.ChatRoomUser;
 import com.capstone.be.chat.domain.enums.ChatRoomType;
 import com.capstone.be.chat.domain.enums.ChatType;
-import com.capstone.be.chat.domain.ChatErrorCode;
+import com.capstone.be.global.api.error.domain.ChatErrorCode;
 import com.capstone.be.chat.infrastructure.ChatRepository;
 import com.capstone.be.chat.infrastructure.ChatRoomRepository;
 import com.capstone.be.chat.infrastructure.ChatRoomUserRepository;
