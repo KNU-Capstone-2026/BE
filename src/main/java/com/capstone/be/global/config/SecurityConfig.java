@@ -2,8 +2,9 @@ package com.capstone.be.global.config;
 
 import com.capstone.be.global.security.oauth.application.CustomOAuth2UserService;
 import com.capstone.be.global.security.oauth.handler.OAuth2AuthenticationSuccessHandler;
+import com.capstone.be.global.security.filter.JwtAuthenticationFilter;
 import lombok.RequiredArgsConstructor;
-
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.boot.security.autoconfigure.web.servlet.PathRequest;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -34,10 +35,13 @@ public class SecurityConfig {
 
     private final CorsConfigurationSource corsConfigurationSource;
 
+    private final JwtAuthenticationFilter jwtAuthenticationFilter;
+
     private static final String[] PUBLIC_URLS = {
             "/", "/v3/api-docs/**", "/swagger-ui.html",
             "/swagger-ui/**", "/api/auth/**",
-            "/login/oauth2/**", "/oauth2/**","/favicon.ico"
+            "/login/oauth2/**", "/oauth2/**","/favicon.ico",
+            "/ws", "/ws/**"
     };
 
     @Bean
@@ -71,12 +75,14 @@ public class SecurityConfig {
                                 .userService(customOAuth2UserService)
                         )
                         .successHandler(oAuth2AuthenticationSuccessHandler)
+                )
+                .addFilterBefore(jwtAuthenticationFilter, 
+                        UsernamePasswordAuthenticationFilter.class
                 );
 //                )
 //                .exceptionHandling(securityExceptionConfig::configure)
 //                .apply(jwtSecurityConfig)
 //                .addFilterBefore(securityAuditLogger, AuthorizationFilter.class)
-
         return http.build();
     }
 }
